@@ -1084,6 +1084,11 @@ cleared it. False for a deleted message. Listed in <code>serverInfo.capabilities
 never-edited message and for a deleted one. Listed in <code>serverInfo.capabilities</code> as
 <code>message_edited_at</code>.</p>
 </td></tr>
+<tr><td><code>postedVia</code></td><td><code><a href="enums.html#MessagePostedVia">MessagePostedVia</a></code></td><td><p>How the message was posted when not by the person&#39;s own client: <code>AGENT</code> when an agent&#39;s
+call posted it (the initiator is the client&#39;s word, as on every <a href="mutation.html#executeCommand"><code>executeCommand</code></a> call);
+null otherwise and for a deleted message. Kept when the message is edited. Listed in
+<code>serverInfo.capabilities</code> as <code>message_posted_via</code>.</p>
+</td></tr>
 <tr><td><code>author</code></td><td><code><a href="objects.html#User">User</a></code></td><td></td></tr>
 <tr><td><code>reactions</code></td><td><code>[<a href="objects.html#ReactionGroup">ReactionGroup</a>!]!</code></td><td></td></tr>
 <tr><td><code>isPinned</code></td><td><code><a href="scalars.html#Boolean">Boolean</a>!</code></td><td></td></tr>
@@ -2054,7 +2059,7 @@ server asks for none (<code>RIM_MINIMUM_AGE</code>). A signup sends it back as
 <code>read_marker</code> (<code>UnreadCount.unreadAfter</code>, <a href="mutation.html#markAsUnread"><code>markAsUnread</code></a>, the <code>ReadMarkerRewound</code> event),
 <code>bot_events</code> (<code>Bot.seesMemberJoins</code>, the same field of <a href="inputs.html#CreateBotInput"><code>CreateBotInput</code></a> and <a href="inputs.html#UpdateBotInput"><code>UpdateBotInput</code></a>,
 and <code>/api/bot/v1/events</code>), <code>pipeline_post_as_bot</code> (<code>PipelineActionGql.postAsBot</code>,
-<code>PipelineActionInput.postAsBot</code>).
+<code>PipelineActionInput.postAsBot</code>), <code>message_posted_via</code> (<code>Message.postedVia</code>).
 A client ignores names it does not know.</p>
 </td></tr>
 </tbody></table></div>
@@ -2549,7 +2554,7 @@ shares no conversation with them.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/4dc6a3ddd00369928c3fd9f4633814cfc6dadb13/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>4dc6a3d</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>bcefe82</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 <script>
 (() => {

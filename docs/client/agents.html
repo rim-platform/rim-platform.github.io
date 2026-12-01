@@ -132,7 +132,7 @@ pressing Escape also refuses. A request nobody answers ends after two minutes.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/4dc6a3ddd00369928c3fd9f4633814cfc6dadb13/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -212,11 +212,14 @@ the key is <code>httpUrl</code>; <code>url</code> there means SSE.</li>
 <li>A wrong or disconnected token gets 401. opencode then starts its sign-in flow, which can&#39;t work
 with RIM: connect again and paste the new token.</li>
 <li>RIM must be running and unlocked. A locked account answers 423.</li>
+<li>After a restart the agent gets 401 and Settings &gt; Agents lists nothing: RIM couldn&#39;t save the
+connection on this device. See
+<a href="install.html#when-rim-cant-save-on-this-device">When RIM can&#39;t save on this device</a>.</li>
 </ul>
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/4dc6a3ddd00369928c3fd9f4633814cfc6dadb13/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -375,9 +378,13 @@ list above with the others, and you choose what it may read the same way.</li>
 </ol>
 <p>A program that RIM can&#39;t find on your <code>PATH</code> any more shows <strong>Not found</strong>: install it from its
 row, or <strong>Edit</strong> it to point at the one you installed.</p>
-<p><strong>Sign in.</strong> Each agent needs you to sign in to its own service once. Choose <strong>Sign in</strong> next to
-an agent in <strong>Your agent programs</strong>, or right after installing it. RIM starts the agent for a
-moment, asks how it signs in, and shows each way it offers, with its name and description:</p>
+<p><strong>Sign in.</strong> Each agent needs you to sign in to its own service once on this computer. RIM can&#39;t
+tell whether you already have, so right after installing an agent its row says: &quot;If you haven&#39;t
+used it on this computer before, sign in once.&quot; If you already use the agent here, skip it: a
+session tells you when the agent needs you to sign in. Choose <strong>Sign in</strong> next to an agent in
+<strong>Your agent programs</strong>, or right after installing it. RIM starts the agent for a moment, asks
+how it signs in, and shows each way it offers, with its name and description. The dialog says
+you can close it when you&#39;re already signed in.</p>
 <ul>
 <li><strong>Open terminal</strong> opens your computer&#39;s terminal running the agent&#39;s own sign-in, after a
 system dialog that shows the exact command. Finish signing in there, then come back. When RIM
@@ -419,12 +426,19 @@ is shown as plain text: nothing the agent sends runs in RIM.</p>
 <p><strong>Approve or refuse.</strong> When the agent asks before a step, a card shows what it wants to do and a
 button for each answer it offers, such as <strong>Allow once</strong>, <strong>Always allow</strong> or <strong>Reject</strong>. Only
 those buttons answer it: no command, keybind, macro, plugin or agent can. What &quot;always&quot; means is up
-to the agent and its own settings.</p>
+to the agent and its own settings. When the request names a RIM workspace or channel by its id, the
+card, and later the tool call&#39;s card, also says which one it is, such as &quot;In RIM: #backend in Demo
+Team&quot;, above what the agent sent.</p>
 <p><strong>Cancel or stop.</strong> <strong>Cancel turn</strong> stops what the agent is doing now and refuses its waiting
 requests; the session stays open for your next prompt. <strong>Stop</strong> ends the agent program, after
 asking while a turn is running; <strong>Stop Agent Session</strong> does the same for the session that&#39;s open.
 Quitting RIM stops every session. Closing the window to the tray keeps them running, and signing
 out stops them.</p>
+<p><strong>Leave it.</strong> Leaving a session&#39;s page keeps the session running. The arrow beside the agent&#39;s
+name goes to <strong>Agent sessions</strong>. <strong>Back</strong> in the top bar goes to where you were before: the list
+for a session opened from it, the channel for one opened with <strong>Ask agent about</strong>. Home, <strong>Direct
+messages</strong> or a workspace on the rail opens that place, a workspace with its conversations
+(<a href="navigation.html#the-top-bar">Navigation</a>).</p>
 <p><strong>The agent&#39;s settings.</strong> Under the header, the session shows the settings the agent offers, such
 as its model, reasoning effort or mode, each as a list with the agent&#39;s name for it, the model
 first. Changing one asks the agent, which answers with all its settings as they now are; when it
@@ -456,10 +470,17 @@ and opens that list under the bar.</p>
 never stores it. The recent list keeps only the agent, the folder, the agent&#39;s id for the session,
 the title and the times, sealed with your account on this device. The agent may keep its own
 history, in its own way.</p>
-<p><strong>Reopen one.</strong> Choosing a recent session that isn&#39;t running starts its program again and asks
-the agent to open that session, when the agent can: it shows the history it kept. An agent that
-can&#39;t says &quot;&lt;agent&gt; can&#39;t reopen past sessions. Start a new one.&quot; <strong>Remove</strong> only takes a session
-off the list.</p>
+<p><strong>Reopen one.</strong> A session you stopped keeps its transcript in memory until you close it or the
+app quits. Choosing it in the recent list shows that transcript as it ended, with <strong>Reopen</strong>.
+Once it is no longer in memory, as after the app restarts, its row in <strong>Agent sessions</strong> says
+<strong>Reopen</strong> and choosing it reopens it at once; from Home or the top bar, its page offers
+<strong>Reopen</strong>. Reopening starts the agent&#39;s program again and asks the agent to open that session,
+when the agent can: it shows the history it kept, with your earlier prompts as the agent kept
+them and the &quot;About:&quot; chip where you attached a channel or a message. When the agent kept only
+the channel&#39;s ids, RIM names the channel in the chip if you can see it, and otherwise says
+&quot;About: a RIM channel&quot; or &quot;About: a message in a RIM channel&quot;. An agent that can&#39;t says
+&quot;&lt;agent&gt; can&#39;t reopen past sessions. Start a new one.&quot; <strong>Remove</strong> only takes a session off the
+list.</p>
 <h2 id="ask-agent-about-a-message-or-channel">Ask agent about a message or channel <a class="anchor" href="#ask-agent-about-a-message-or-channel" aria-label="Link to this section">#</a></h2>
 <p>In the desktop app, a channel&#39;s menu has <strong>Ask agent about #channel</strong>, and a message&#39;s menu has
 <strong>Ask agent…</strong>. The commands <strong>Ask Agent About Conversation…</strong> and <strong>Ask Agent About Message…</strong> do
@@ -538,9 +559,11 @@ something else can&#39;t send it.</li>
 <li>If you don&#39;t answer within 60 seconds, the card closes and nothing is sent.</li>
 </ul>
 <p>After you throw a message away, or let it expire, the same agent can&#39;t ask again for 10 seconds.</p>
-<p>The message goes out under your name. Other people in the channel aren&#39;t told that a program wrote
-it. The workspace&#39;s audit log records that an agent started it, and the workspace&#39;s Owner and
-Moderators can read that log.</p>
+<p>The message goes out under your name. On a server that supports it, the message shows a small ✦
+mark next to its time, and hovering or focusing the mark says &quot;Sent by an agent, approved by&quot; and
+your name. The mark stays when the message is edited. It is what the app shows, so a modified app
+could leave it out. The workspace&#39;s audit log records that an agent started it, and the
+workspace&#39;s Owner and Moderators can read that log.</p>
 <p>On a server whose operator switched off AI commands, posting is refused before you&#39;re asked.</p>
 <h2 id="rim-commands">RIM commands <a class="anchor" href="#rim-commands" aria-label="Link to this section">#</a></h2>
 <p>An agent can ask to run RIM&#39;s own commands, such as pinning a message or setting a channel&#39;s
@@ -634,7 +657,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/4dc6a3ddd00369928c3fd9f4633814cfc6dadb13/docs/agents.md">rim-ui/docs/agents.md</a> at <code>4dc6a3d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/docs/agents.md">rim-ui/docs/agents.md</a> at <code>bcefe82</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
