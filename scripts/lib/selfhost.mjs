@@ -29,13 +29,18 @@ export function selfhostRelease(sources) {
   return { server: releaseVersion(sources.server), web: releaseVersion(sources.ui) };
 }
 
-/** The block between the markers, markers included. */
+/** The block between the markers, markers included: checkout, settings, start and first account. */
 export function selfhostBlock({ server, web }) {
-  return `${START}<pre aria-label="Preparing a self-hosted RIM checkout"><code>git clone --branch v${server} https://github.com/rim-platform/rim-server.git
+  return `${START}<pre aria-label="Starting a self-hosted RIM server and creating the first account"><code>git clone --branch v${server} https://github.com/rim-platform/rim-server.git
 cd rim-server
 cp deploy/.env.example deploy/.env
 # Set POSTGRES_PASSWORD and RIM_DOMAIN.
-# Set RIM_VERSION=${server} and RIM_WEB_VERSION=${web}.</code></pre>${END}`;
+# Set RIM_VERSION=${server} and RIM_WEB_VERSION=${web}.
+docker compose -f deploy/compose.yml pull
+docker compose -f deploy/compose.yml up -d
+# Invite yourself: use your RIM_DOMAIN, then open the link it prints.
+docker compose -f deploy/compose.yml exec rim \\
+  /app/rim-server invite create --public-url https://rim.example.org</code></pre>${END}`;
 }
 
 /** Rewrites the block in index.html for `release`; returns whether the file changed. */
@@ -60,7 +65,7 @@ export function checkSelfhost(release, root = SITE_ROOT) {
   let want = release;
   if (!want) {
     const server = found.match(/RIM_VERSION=(\S+) and /)?.[1];
-    const web = found.match(/RIM_WEB_VERSION=(\S+?)\.<\/code>/)?.[1];
+    const web = found.match(/RIM_WEB_VERSION=(\S+?)\.$/m)?.[1];
     if (!server || !web) return ["index.html: the selfhost block names no RIM_VERSION or RIM_WEB_VERSION"];
     const downloads = html.match(/\/releases\/download\/v([^/]+)\//)?.[1];
     if (downloads && downloads !== web) {
