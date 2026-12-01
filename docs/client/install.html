@@ -45,6 +45,7 @@
 <li><a href="#verify-a-download">Verify a download</a></li>
 <li><a href="#where-the-app-keeps-its-data">Where the app keeps its data</a></li>
 <li><a href="#logs">Logs</a></li>
+<li><a href="#when-rim-cant-save-on-this-device">When RIM can't save on this device</a></li>
 <li><a href="#remove-the-app">Remove the app</a></li>
 <li><a href="#updates">Updates</a></li>
 <li><a href="#build-from-source">Build from source</a></li>
@@ -207,6 +208,10 @@ itself, and you do not need it.</p>
 </tbody></table></div>
 <p>The vault and its key belong together: the vault does not open without the key, and the key is
 of no use without the vault. <a href="secret-vault.html"><code>secret-vault.md</code></a> describes both.</p>
+<p>A build in debug mode, such as <code>npm run tauri dev</code>, uses the identifier <code>com.rim.rim-ui.dev</code>
+instead: its app data and log folders end in <code>.dev</code>, and so does the credential store service of
+its vault key. On Linux its web engine storage moves to <code>~/.local/share/com.rim.rim-ui.dev/</code> too,
+so it shares no data with the installed app.</p>
 <h2 id="logs">Logs <a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
 <p>The desktop app writes <code>rim.log</code> in its log folder. Settings &gt; About has <strong>Open log folder</strong>.</p>
 <div class="tablewrap"><table>
@@ -236,6 +241,33 @@ and short message, web addresses lose their query, long token-like strings are r
 those of the libraries it uses.</li>
 </ul>
 <p>In the web app, the browser&#39;s developer console (F12) shows the client&#39;s errors.</p>
+<h2 id="when-rim-cant-save-on-this-device">When RIM can&#39;t save on this device <a class="anchor" href="#when-rim-cant-save-on-this-device" aria-label="Link to this section">#</a></h2>
+<p>A red bar across the top that says &quot;RIM can&#39;t save on this device&quot; means the app could not open
+or write its own storage in the web engine. It keeps working from memory, but what it saves
+there is gone when RIM restarts: connected agents, drafts, assistant conversations and the state
+of workspaces on other servers. On the desktop, <code>rim.log</code> (<a href="#logs">Logs</a>) has a line starting
+with <code>[RIM:storage]</code> that names the store and the error, and connecting an agent says that the
+connection couldn&#39;t be saved. An agent connected while the bar shows gets 401 after the next
+restart, and Settings &gt; Agents lists nothing.</p>
+<p>The known causes:</p>
+<ul>
+<li><strong>Linux, a newer web engine wrote the storage.</strong> A build that uses a newer WebKitGTK than the
+one bundled with RIM, such as a build from source on the system&#39;s WebKit, converts the app&#39;s
+web storage to a format the older bundled WebKit can&#39;t open. Builds in debug mode keep
+their own folders (see <a href="#where-the-app-keeps-its-data">Where the app keeps its data</a>), but a
+release build made from source, or storage converted before, can still cause it.</li>
+<li><strong>Web app.</strong> A private window, a browser set to block site data, or site data cleared while
+the app was open.</li>
+</ul>
+<p>What to do on the desktop (Linux):</p>
+<ol>
+<li>Quit RIM fully with Ctrl+Q; closing the window leaves it running in the tray.</li>
+<li>Move <code>~/.local/share/com.rim.rim-ui/databases/indexeddb</code> aside, for example
+<code>mv ~/.local/share/com.rim.rim-ui/databases/indexeddb ~/rim-indexeddb-old</code>.</li>
+<li>Start RIM and sign in. The bar is gone once the storage opens again.</li>
+<li>Connect your agents again. Drafts and assistant conversations saved before are lost.</li>
+</ol>
+<p>In the web app, use a normal window and allow site data for the RIM address.</p>
 <h2 id="remove-the-app">Remove the app <a class="anchor" href="#remove-the-app" aria-label="Link to this section">#</a></h2>
 <ol>
 <li><p>Uninstall it:</p>
@@ -319,7 +351,7 @@ server that serves it.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/4dc6a3ddd00369928c3fd9f4633814cfc6dadb13/docs/install.md">rim-ui/docs/install.md</a> at <code>4dc6a3d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/docs/install.md">rim-ui/docs/install.md</a> at <code>bcefe82</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

@@ -2070,6 +2070,12 @@ ids it was granted in <code>runs_commands</code> (Who Can Run Commands).</li>
 to an older server it omits the initiator, which that server records as <code>palette</code>. The initiator
 is the client&#39;s word: the server does not check where a call came from. Only the bot API sets
 <code>BOT</code>, which GraphQL has no value for.</p>
+<p>A message an <code>AGENT</code> call posts, with <code>chat.post_message</code> or <code>chat.reply_to_selected_message</code>,
+directly, in a pipe or as a step of a macro the agent ran, carries <code>Message.postedVia = AGENT</code>,
+so the others in the channel can see an agent posted it. The mark stays when the message is
+edited. A call with any other initiator posts an unmarked message, and so do pipelines and bots.
+Like the initiator it rests on, the mark is the client&#39;s word. A server with it lists
+<code>message_posted_via</code> in <code>serverInfo.capabilities</code> (<a href="messaging.html"><code>docs/messaging.md</code></a>, Timeline And Threads).</p>
 <p><code>admin.ban</code> takes a <code>minutes</code> argument that ends the ban that many minutes from now, and
 <code>notifications.mute_conversation</code> the duration <code>minutes</code> with a <code>minutes</code> count. A server that
 lacks them ignores <code>minutes</code> on a ban, which would then never end, so a client offers a duration
@@ -2340,7 +2346,7 @@ still need a fresh invite after unban.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/f984dc62e25bbe96c8ff2c0319af1faa5ebbc595/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>f984dc6</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/2dd12c86b5394e98ec24aeb585fd0daf82794df4/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>2dd12c8</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

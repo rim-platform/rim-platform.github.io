@@ -944,6 +944,16 @@ in <code>serverInfo.capabilities</code>.</p>
 for a never-edited or deleted message, the value <code>MessageChange.editedAt</code> carries.
 <code>MessageUpdated</code> events carry it as <code>message.edited_at</code>. A server with it lists
 <code>message_edited_at</code> in <code>serverInfo.capabilities</code>.</li>
+<li><code>Message.postedVia</code> says how a message was posted when not by the person&#39;s own client: <code>AGENT</code>
+for a message an <code>executeCommand</code> call with the initiator <code>AGENT</code> posted (<code>chat.post_message</code>
+or <code>chat.reply_to_selected_message</code>, directly or as a step of a macro the agent ran), null
+otherwise and for a deleted message. The message is still the person&#39;s and carries their name;
+a client shows a small mark next to it. The initiator is the client&#39;s word, so the mark is too:
+a client that does not say it is the agent posts unmarked. The mark stays when the message is
+edited. <code>sendMessage</code>, the bot API, pipelines and a forward post unmarked messages, and an
+encrypted message is never marked. <code>NewMessage</code> and <code>MessageUpdated</code> events carry it as
+<code>message.posted_via</code> (<code>&quot;agent&quot;</code> or null), and the change feed&#39;s <code>MessageChange.message</code> as
+<code>postedVia</code>. A server with it lists <code>message_posted_via</code> in <code>serverInfo.capabilities</code>.</li>
 </ul>
 <h2 id="reply-semantics">Reply Semantics <a class="anchor" href="#reply-semantics" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -1035,7 +1045,7 @@ and the next query, without a scheduled event.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/f984dc62e25bbe96c8ff2c0319af1faa5ebbc595/docs/messaging.md">rim-server/docs/messaging.md</a> at <code>f984dc6</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/2dd12c86b5394e98ec24aeb585fd0daf82794df4/docs/messaging.md">rim-server/docs/messaging.md</a> at <code>2dd12c8</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

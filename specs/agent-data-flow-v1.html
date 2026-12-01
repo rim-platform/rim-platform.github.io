@@ -59,7 +59,7 @@
 </details></aside>
     <main id="content" class="prose">
 <h1 id="where-agents-may-move-data-v1">Where agents may move data, v1</h1>
-<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/f984dc62e25bbe96c8ff2c0319af1faa5ebbc595/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/f984dc62e25bbe96c8ff2c0319af1faa5ebbc595">f984dc6</a></span></p>
+<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/2dd12c86b5394e98ec24aeb585fd0daf82794df4/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/2dd12c86b5394e98ec24aeb585fd0daf82794df4">2dd12c8</a></span></p>
 <p><strong>Status: draft.</strong> This is the contract for what RIM hands to an agent that runs on your machine and
 reaches RIM through the desktop app, and for what RIM records about it. <a href="../docs/vision.html"><code>docs/vision.md</code></a> (&quot;Working
 with agents&quot;) says why. <a href="../docs/command_model.html"><code>docs/command_model.md</code></a> is the gate every call goes through. Bots follow
@@ -177,8 +177,12 @@ agent cannot keep a dialog in front of the person.</li>
 <li>When the account locks or the agents switch goes off, a dialog that is open ends as discarded.</li>
 <li>The record gets an entry when the agent asks and another with the outcome, with the message id if one
 was sent and never the text.</li>
-<li>The message is the person&#39;s: it carries their name, and the others in the channel are not told an agent
-wrote it. The audit log records the <code>AGENT</code> initiator, which an Owner or Moderator can read.</li>
+<li>The message is the person&#39;s: it carries their name. The server marks it <code>Message.postedVia = AGENT</code>,
+because the call&#39;s initiator is <code>AGENT</code>, and keeps the mark when the message is edited, so the
+others in the channel can see an agent posted it; a step of a macro the agent ran is marked the
+same way. No agent name is stored. The mark rests on the initiator, which is the client&#39;s word. A
+server with it lists <code>message_posted_via</code> in <code>serverInfo.capabilities</code>. The audit log records the
+<code>AGENT</code> initiator too, which an Owner or Moderator can read.</li>
 </ul>
 <h2 id="runs">Runs <a class="anchor" href="#runs" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -302,7 +306,7 @@ under their own contract, <a href="bots-v1.html"><code>docs/specs/bots-v1.md</co
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/f984dc62e25bbe96c8ff2c0319af1faa5ebbc595/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>f984dc6</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/2dd12c86b5394e98ec24aeb585fd0daf82794df4/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>2dd12c8</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
