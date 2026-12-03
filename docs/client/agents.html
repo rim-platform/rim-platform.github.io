@@ -41,6 +41,7 @@
   <div class="page with-toc">
     <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ol>
+<li><a href="#the-short-way">The short way</a></li>
 <li><a href="#which-one-do-i-need">Which one do I need?</a></li>
 <li><a href="#before-you-start">Before you start</a></li>
 <li><a href="#turn-it-on">Turn it on</a></li>
@@ -56,6 +57,7 @@
 <li><a href="#plugin-commands">Plugin commands</a></li>
 <li><a href="#see-what-it-was-given">See what it was given</a></li>
 <li><a href="#disconnect-it">Disconnect it</a></li>
+<li><a href="#on-a-computer-other-people-sign-in-to">On a computer other people sign in to</a></li>
 <li><a href="#what-rim-cant-promise">What RIM can't promise</a></li>
 <li><a href="#next">Next</a></li>
 </ol>
@@ -65,6 +67,25 @@
 <p>An outside agent is a program on your computer that works with its own AI model, such as Claude
 Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve
 each message before it posts. This page shows how. It is for the person using RIM.</p>
+<h2 id="the-short-way">The short way <a class="anchor" href="#the-short-way" aria-label="Link to this section">#</a></h2>
+<p>This is the quickest route, with an agent RIM starts itself; the rest of the page is the detail
+and the other ways.</p>
+<ol>
+<li>Install the desktop app and sign in (<a href="install.html">Install</a>). Agents need the desktop app; the
+web app can&#39;t start or connect them.</li>
+<li>Open <strong>Settings &gt; Agents</strong> and turn on <strong>Let agents on this computer connect</strong>. Under <strong>Agents
+RIM starts</strong>, choose <strong>Install</strong> next to an agent such as Claude Code, or <strong>Add</strong> next to one
+that shows <strong>Found on this computer</strong>. Sign in to the agent itself if it asks.</li>
+<li>Choose <strong>Open agent sessions</strong>, then <strong>Start a session</strong>: pick the agent and the folder it
+works in.</li>
+<li>In a channel&#39;s menu choose <strong>Ask agent about #channel</strong>, pick the session, and answer <strong>Let it
+read #channel</strong>. Until you do, the agent can read nothing in RIM.</li>
+<li>Tell it what to do. When it wants to post, RIM shows you the whole message, and it is sent
+under your name only after you press <strong>Send</strong>.</li>
+</ol>
+<p>The detail: <a href="#agents-rim-starts">Agents RIM starts</a>, <a href="#sessions">Sessions</a>,
+<a href="#choose-what-it-can-read">Choose what it can read</a>, <a href="#when-it-wants-to-post">When it wants to post</a>
+and <a href="#what-rim-cant-promise">What RIM can&#39;t promise</a>.</p>
 <h2 id="which-one-do-i-need">Which one do I need? <a class="anchor" href="#which-one-do-i-need" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>The <strong>Assistant</strong> is built into RIM, uses your own AI provider key and answers in a panel
@@ -88,23 +109,8 @@ listens on a port that only this computer can reach. If another program already 
 the tab says so.</p>
 <p>While the switch is off, nothing listens. Agents you connected earlier stay in the list, but they
 can&#39;t reach RIM until you turn it on again.</p>
-<p><strong>On a computer other people sign in to.</strong> The port, 47821, is the same for everyone, and every
-account on the computer can reach it. Nothing proves to an agent that RIM is the program
-answering there: an agent sends its token to whatever holds the port. If another account&#39;s
-program takes the port first, RIM&#39;s tab says the port is in use, and an agent you set up with a
-token (the setups below, or Claude Code&#39;s plugin) would send its token to that program and
-take its answers as RIM&#39;s. That program could later use the token against RIM. On such a
-computer:</p>
-<ul>
-<li>When the tab says the port is in use, don&#39;t start agents set up for RIM. Find out what holds
-the port before you do.</li>
-<li>If an agent may have run while the port was in use, disconnect it in RIM and connect it again,
-so its old token stops working.</li>
-<li>Agents RIM starts itself (<a href="#agents-rim-starts">Agents RIM starts</a>) get their token only while
-RIM is listening, so they never send it elsewhere.</li>
-</ul>
-<p>On a computer only you use, this doesn&#39;t apply: a program running as you can already do what you
-can.</p>
+<p>If other people sign in to this computer, read
+<a href="#on-a-computer-other-people-sign-in-to">On a computer other people sign in to</a> first.</p>
 <h2 id="connect-claude-code">Connect Claude Code <a class="anchor" href="#connect-claude-code" aria-label="Link to this section">#</a></h2>
 <p>RIM ships a plugin for Claude Code. Claude Code fetches it from GitHub itself, so there is nothing
 to clone or download by hand. Install it once: open a terminal and run</p>
@@ -132,7 +138,7 @@ pressing Escape also refuses. A request nobody answers ends after two minutes.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -219,7 +225,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -631,6 +637,23 @@ agent and leaves one line saying you did.</p>
 <p>Disconnecting can&#39;t take anything back. What the agent already read stays with it.</p>
 <p>Removing RIM from Claude Code, or the setup from any other tool, doesn&#39;t end its access, and neither does connecting it again: the
 older entry keeps working. <strong>Disconnect</strong> in RIM is what ends it.</p>
+<h2 id="on-a-computer-other-people-sign-in-to">On a computer other people sign in to <a class="anchor" href="#on-a-computer-other-people-sign-in-to" aria-label="Link to this section">#</a></h2>
+<p>The port, 47821, is the same for everyone, and every account on the computer can reach it.
+Nothing proves to an agent that RIM is the program answering there: an agent sends its token to
+whatever holds the port. If another account&#39;s program takes the port first, RIM&#39;s tab says the
+port is in use, and an agent you set up with a token (the setups above, or Claude Code&#39;s plugin)
+would send its token to that program and take its answers as RIM&#39;s. That program could later use
+the token against RIM. On such a computer:</p>
+<ul>
+<li>When the tab says the port is in use, don&#39;t start agents set up for RIM. Find out what holds
+the port before you do.</li>
+<li>If an agent may have run while the port was in use, disconnect it in RIM and connect it again,
+so its old token stops working.</li>
+<li>Agents RIM starts itself (<a href="#agents-rim-starts">Agents RIM starts</a>) get their token only while
+RIM is listening, so they never send it elsewhere.</li>
+</ul>
+<p>On a computer only you use, this doesn&#39;t apply: a program running as you can already do what you
+can.</p>
 <h2 id="what-rim-cant-promise">What RIM can&#39;t promise <a class="anchor" href="#what-rim-cant-promise" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Where the content goes after RIM hands it over.</strong> What an agent reads goes to its model. A
@@ -657,7 +680,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/bcefe82d178043609a7ede7f982a007cd78d22fc/docs/agents.md">rim-ui/docs/agents.md</a> at <code>bcefe82</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/docs/agents.md">rim-ui/docs/agents.md</a> at <code>03444de</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
