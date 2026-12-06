@@ -85,3 +85,20 @@ explanatory diagrams. They are not application screenshots or agent output.
 
 `../social-preview.jpg` is a 1200 × 630 JPEG: the headline and `home.webp`, scaled, set in the
 site's colours. Nothing in the application image was changed.
+
+## The agent workflow captures
+
+`workflow-1-channel.webp`, `workflow-2-hand-over.webp`, `workflow-3-works.webp` and
+`workflow-4-approve.webp` were taken on 2026-12-01 in an isolated sandbox from a release-profile
+desktop build of `rim-platform/rim-ui` commit `4e35c0e8` (0.0.13 plus five fixes, all released in
+0.0.14), against `rim-server` 0.0.10, with Claude Code through claude-agent-acp 0.113.0 on
+Haiku 5.5. The account "RIM Demo", the workspace "Demo Team", its channels and messages, and the
+test project are made up. The captures are 1280 × 800, the size of the sandbox display, converted
+to lossless WebP without edits.
+
+| File | Shows |
+|---|---|
+| `workflow-1-channel.webp` | The `#backend` channel with the problem written in it |
+| `workflow-2-hand-over.webp` | The question RIM asks once before the agent can read `#backend` |
+| `workflow-3-works.webp` | The agent's session after it edited the project and ran the check |
+| `workflow-4-approve.webp` | The confirmation card for the update the agent wants to post |

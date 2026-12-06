@@ -17,7 +17,7 @@ kbd { display: inline-block; color: var(--fg); background: var(--panel-soft); bo
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 .hero { padding: 84px 0 0; }
 .hero-top { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: end; }
-h1 { font-size: clamp(50px, 6.6vw, 88px); font-weight: 600; letter-spacing: -.065em; margin-top: 24px; }
+h1 { font-size: clamp(46px, 5vw, 66px); font-weight: 600; letter-spacing: -.065em; margin-top: 24px; }
 h1 span { display: block; }
 h1 .accent { color: var(--accent); }
 .hero-copy { padding-bottom: 8px; }
@@ -317,4 +317,14 @@ figcaption { color: var(--faint); font-size: 11px; text-align: center; margin-to
   .hiw-row { grid-template-columns: 1fr; gap: 6px; }
   .hiw-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hiw-lede { font-size: 16px; }
+}
+.workflow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; counter-reset: wf; }
+.workflow-steps li { counter-increment: wf; min-width: 0; }
+.workflow-steps .shot-frame { margin: 0 0 14px; }
+.workflow-steps h3 { font-size: 19px; }
+.workflow-steps h3::before { content: counter(wf, decimal-leading-zero); font: 11px var(--font-mono); color: var(--accent); margin-right: 10px; vertical-align: 2px; }
+.workflow-steps p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.workflow-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 36px; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) {
+  .workflow-steps { grid-template-columns: 1fr; gap: 26px; }
 }
