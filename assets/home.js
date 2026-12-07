@@ -1,4 +1,4 @@
-const demo = document.querySelector("#agent-demo");
+const demo = document.querySelector("#agent-demo-video");
 const demoPlay = document.querySelector(".demo-play");
 if (demo && demoPlay) {
   demoPlay.hidden = false;
