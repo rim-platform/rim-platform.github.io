@@ -92,7 +92,7 @@ export function check(root = SITE_ROOT, release, selfhost) {
     const seen = new Map();
     for (const m of page.matchAll(/\sid="([^"]+)"/g)) seen.set(m[1], (seen.get(m[1]) ?? 0) + 1);
     for (const [id, n] of seen) if (n > 1) errors.push(`${f}: id "${id}" used ${n} times`);
-    for (const m of page.matchAll(/\s(?:href|src|srcset)="([^"]*)"/g)) {
+    for (const m of page.matchAll(/\s(?:href|src|srcset|poster)="([^"]*)"/g)) {
       const url = m[1].replace(/&amp;/g, "&");
       if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//")) continue;
       const [pathPart, frag] = url.split("#");

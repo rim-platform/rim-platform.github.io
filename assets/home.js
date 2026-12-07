@@ -1,3 +1,16 @@
+const demo = document.querySelector("#agent-demo");
+const demoPlay = document.querySelector(".demo-play");
+if (demo && demoPlay) {
+  demoPlay.hidden = false;
+  demoPlay.addEventListener("click", () => {
+    demo.play().catch(() => demo.focus());
+  });
+  demo.addEventListener("play", () => {
+    if (document.activeElement === demoPlay) demo.focus();
+    demoPlay.hidden = true;
+  }, { once: true });
+}
+
 const tabs = [...document.querySelectorAll("[data-workflow-tab]")];
 const panels = [...document.querySelectorAll("[data-workflow-panel]")];
 function selectTab(tab, focus = false) {
