@@ -78,8 +78,9 @@ RIM starts</strong>, choose <strong>Install</strong> next to an agent such as Cl
 that shows <strong>Found on this computer</strong>. Sign in to the agent itself if it asks.</li>
 <li>Choose <strong>Open agent sessions</strong>, then <strong>Start a session</strong>: pick the agent and the folder it
 works in.</li>
-<li>In a channel&#39;s menu choose <strong>Ask agent about #channel</strong>, pick the session, and answer <strong>Let it
-read #channel</strong>. Until you do, the agent can read nothing in RIM.</li>
+<li>In a channel&#39;s header choose <strong>Ask an agent</strong> (or <strong>Ask agent about #channel</strong> in its menu),
+pick the session, and answer <strong>Let it read #channel</strong>. Until you do, the agent can read
+nothing in RIM.</li>
 <li>Tell it what to do. When it wants to post, RIM shows you the whole message, and it is sent
 under your name only after you press <strong>Send</strong>.</li>
 </ol>
@@ -131,14 +132,17 @@ instead: <code>claude plugin marketplace add /path/to/rim-ui</code>. <code>--spa
 <li>Start Claude Code (<code>claude</code> in a terminal) and type &quot;connect to RIM&quot; in its chat.</li>
 <li>Claude Code shows a code. RIM comes to the front and shows a dialog with a code too.</li>
 <li>Check that the two codes are the same. Then choose <strong>The code matches, connect</strong>.</li>
+<li>RIM says the program is connected and offers <strong>Choose what it can read</strong>.</li>
 <li>Restart Claude Code, or type <code>/mcp</code> in its chat.</li>
 </ol>
 <p>If the codes differ, or you didn&#39;t ask for this, choose <strong>Don&#39;t connect</strong>. Closing the dialog or
 pressing Escape also refuses. A request nobody answers ends after two minutes.</p>
+<p>Until you choose, the agent sees no workspaces: its <code>rim_list_workspaces</code> comes back empty and
+says how you grant one. The same holds for an agent connected from RIM, below.</p>
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -154,8 +158,9 @@ Agent…</strong> opens the same dialog.</li>
 <li>a tab for each tool, with the setup to paste, the token already in it, and where it goes.</li>
 </ul>
 </li>
-<li>Paste the setup into the tool, then choose <strong>Done</strong>. The agent is in the list like one that
-paired, and can read nothing until you choose what.</li>
+<li>Paste the setup into the tool, then choose <strong>Choose what it can read</strong> to pick its channels,
+or <strong>Later</strong>. The agent is in the list like one that paired, and can read nothing until you
+choose what.</li>
 </ol>
 <p>There is no code to compare: you started it inside RIM. While <strong>Let agents on this computer
 connect</strong> is off, the dialog says so and offers the switch, and connects nothing.</p>
@@ -225,7 +230,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -450,10 +455,21 @@ as its model, reasoning effort or mode, each as a list with the agent&#39;s name
 first. Changing one asks the agent, which answers with all its settings as they now are; when it
 refuses, the session says why. They can&#39;t change while a turn is running. An agent that offers no
 such settings but has a list of models gets a <strong>Model</strong> list, and one with only modes a <strong>Mode</strong>
-list. RIM remembers the model you chose last for each agent program, and a new session of it
+list. When the agent&#39;s default entry says which model it uses, the list shows that model, such
+as <strong>Opus 5.5 · Default</strong>, and a line under the list says what the selected entry does: that it
+follows the agent&#39;s default model, or the model&#39;s own description. RIM remembers the model you
+chose last for each agent program, and a new session of it
 switches to that model before your first prompt when the agent still offers it; otherwise the
 agent&#39;s own default stays. Only you change these, from the session: nothing an agent or a message
 sends does.</p>
+<p><strong>Context use.</strong> Next to its status, the session bar shows how much of the agent&#39;s context is in
+use, when the agent reports it: a small bar and a percentage, with the tokens on hover. The bar
+turns warm from 80% and red from 95%. An agent that reports nothing by the end of its first turn
+gets the note &quot;Context not reported&quot;. Two switches in <strong>Settings &gt; Agents &gt; Agent sessions</strong>
+change what is shown: the percentage in the <strong>Agent sessions</strong> list for running sessions (on), and
+the cost the agent reports, on hover (off). On a subscription plan that cost can be a price at API
+rates rather than what you pay. RIM doesn&#39;t save the figures: a reopened session shows them after
+the agent&#39;s next report. The switches stay on this device.</p>
 <p><strong>RIM&#39;s tools.</strong> When <strong>Let agents on this computer connect</strong> is on and the agent can reach an
 MCP server over HTTP, the session gets RIM&#39;s tools under the agent RIM connected for the program,
 with what you granted it and nothing more. Otherwise the session says that RIM&#39;s tools are off, or
@@ -488,12 +504,13 @@ the channel&#39;s ids, RIM names the channel in the chip if you can see it, and 
 &quot;&lt;agent&gt; can&#39;t reopen past sessions. Start a new one.&quot; <strong>Remove</strong> only takes a session off the
 list.</p>
 <h2 id="ask-agent-about-a-message-or-channel">Ask agent about a message or channel <a class="anchor" href="#ask-agent-about-a-message-or-channel" aria-label="Link to this section">#</a></h2>
-<p>In the desktop app, a channel&#39;s menu has <strong>Ask agent about #channel</strong>, and a message&#39;s menu has
-<strong>Ask agent…</strong>. The commands <strong>Ask Agent About Conversation…</strong> and <strong>Ask Agent About Message…</strong> do
-the same for the open channel and the selected message; the web app says &quot;Starting agents needs
-the desktop app&quot;. Direct messages, groups and encrypted conversations can&#39;t be given to agents yet,
-so their menus don&#39;t offer it, and the commands say &quot;Agents can&#39;t be given direct messages or
-groups yet.&quot; or &quot;Agents can&#39;t read encrypted conversations yet.&quot;</p>
+<p>In the desktop app, a channel&#39;s header has an <strong>Ask an agent</strong> button and its menu has <strong>Ask agent
+about #channel</strong>, which do the same; a message&#39;s menu has <strong>Ask agent…</strong>. The commands <strong>Ask Agent
+About Conversation…</strong> and <strong>Ask Agent About Message…</strong> do the same for the open channel and the
+selected message; the web app says &quot;Starting agents needs the desktop app&quot;. Direct messages, groups
+and encrypted conversations can&#39;t be given to agents yet, so their menus don&#39;t offer it, and the
+commands say &quot;Agents can&#39;t be given direct messages or groups yet.&quot; or &quot;Agents can&#39;t read encrypted
+conversations yet.&quot;</p>
 <ol>
 <li><strong>Choose a session.</strong> RIM lists the sessions that are ready or working, with the agent, the
 title and the folder, and <strong>New session…</strong>, which opens <strong>Start an agent session</strong> and goes on
@@ -680,7 +697,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/03444de9711a1e9b55e9e338a7cb0b554ffd5a20/docs/agents.md">rim-ui/docs/agents.md</a> at <code>03444de</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/docs/agents.md">rim-ui/docs/agents.md</a> at <code>b6a3aab</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
