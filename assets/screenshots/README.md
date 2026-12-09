@@ -102,3 +102,29 @@ to lossless WebP without edits.
 | `workflow-2-hand-over.webp` | The question RIM asks once before the agent can read `#backend` |
 | `workflow-3-works.webp` | The agent's session after it edited the project and ran the check |
 | `workflow-4-approve.webp` | The confirmation card for the update the agent wants to post |
+
+## The how-to captures
+
+The eight `howto-*.webp` files on `how-to/` were taken on 2026-12-09 in the web client of a
+throwaway local instance: the published images `rim-server` 0.0.13 and `rim-web` 0.0.15, run with
+`deploy/compose.yml` at `v0.0.13` on `https://localhost`, with `RIM_PROBATION_HOURS=0` and the
+picture and text art checks off. Chromium's headless shell, driven by Playwright 1.65.2, at
+1280 × 800 and device scale factor 1, converted to lossless WebP without edits. The account
+Maya Chen, the workspace Fernhill, its channels and messages, and the repository
+`fernhill-demo/app` are made up, created through the application.
+
+| File | Application steps |
+|---|---|
+| `howto-webhook-1-bot.webp` | Settings → Bots & webhooks → New bot for webhooks, name `GitHub`. |
+| `howto-webhook-2-new.webp` | Add bot, Done on the token dialog, New webhook: channel `deploys`, bot GitHub, format GitHub. |
+| `howto-webhook-3-url.webp` | Create webhook: the dialog that shows the URL once. |
+| `howto-webhook-4-posted.webp` | `#deploys` after the `curl` command on `how-to/` was sent to that URL with `X-GitHub-Event: release`. |
+| `howto-macro-1-command.webp` | Settings → Macros → New macro, title `Heads down`, the description, Choose a command, type `mark all`. |
+| `howto-macro-2-steps.webp` | Pick Mark All Notifications Read, Add step, Pause Notifications, For a set length, 2 hours. |
+| `howto-macro-3-palette.webp` | Save, close Settings, Ctrl+K, type `heads`. |
+| `howto-macro-4-paused.webp` | Enter, then Settings → Notifications. |
+
+The delivery answered `{"ok":true}` and posted; the macro answered `Macro "Heads down" ran`. The
+webhook URL in `howto-webhook-3-url.webp` belonged to that instance, which was destroyed with its
+volumes after the captures. The agent walkthrough on `how-to/` reuses the four `workflow-*`
+captures above; its step that starts an agent session has no capture.

@@ -48,7 +48,8 @@ same files, so a rebuild without upstream changes leaves no diff. Commit the out
 with the commits it names in each page's footer.
 
 `index.html` contains the handwritten homepage content, with its stylesheet and progressive enhancement in
-`assets/home.css` and `assets/home.js`. All pages share the header and footer rendered by
+`assets/home.css` and `assets/home.js`. `how-it-works/index.html` is handwritten too, and so is
+`how-to/index.html`, the step-by-step walkthroughs; both use the same two files. All pages share the header and footer rendered by
 `scripts/lib/chrome.mjs`, styled by `assets/site-chrome.css`, with the mobile navigation in
 `assets/site.js`. Documentation pages add a local navigation bar, breadcrumbs and a table of
 contents through `templates/layout.html` and `templates/site.css`. The homepage's application images are real local
