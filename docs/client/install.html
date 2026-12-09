@@ -318,10 +318,15 @@ runtime, which Windows 10 and 11 already have.</li>
 <p>Then, in a checkout of this repository:</p>
 <pre><code class="language-sh">npm ci
 npm run licenses
-VITE_GRAPHQL_ENDPOINT=https://relay.rim-platform.org/api npm run tauri build</code></pre>
+VITE_GRAPHQL_ENDPOINT=https://relay.rim-platform.org/api \
+  npm run tauri build -- --config src-tauri/tauri.release.conf.json</code></pre>
 <p><code>VITE_GRAPHQL_ENDPOINT</code> is the server the app starts with; without it the app expects one at
 <code>http://localhost:8080/api</code>. Either way, Use another server at sign-in moves it later. A release
 build stops with an error when <code>npm run licenses</code> has not run.</p>
+<p><code>--config src-tauri/tauri.release.conf.json</code> gives the app the content security policy of the
+published installers, which lets it connect to any <code>https:</code> and <code>wss:</code> server. Without it the
+app keeps the development policy, which allows only <code>localhost</code>, and the sign-in page says it
+can&#39;t reach the server even though the server is up.</p>
 <p>The bundles land in <code>src-tauri/target/release/bundle/</code>: <code>deb/</code>, <code>rpm/</code> and <code>appimage/</code> on
 Linux, <code>nsis/</code> and <code>msi/</code> on Windows, <code>macos/RIM.app</code> and <code>dmg/</code> on macOS.</p>
 <p>On macOS the app you build is signed ad hoc and carries no quarantine flag, so it opens on the
@@ -352,7 +357,7 @@ server that serves it.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c14af9f14245cf93e0c1443374dba1789f42f6c0/docs/install.md">rim-ui/docs/install.md</a> at <code>c14af9f</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/docs/install.md">rim-ui/docs/install.md</a> at <code>058a57c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
