@@ -335,3 +335,39 @@ figcaption { color: var(--faint); font-size: 11px; text-align: center; margin-to
 @media (max-width: 720px) {
   .workflow-steps { grid-template-columns: 1fr; gap: 26px; }
 }
+.howto-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 38px; }
+.howto-cards a { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); transition: border-color .18s, background .18s; }
+.howto-cards a:hover { color: inherit; border-color: var(--accent); background: var(--panel-soft); }
+.howto-cards strong { font-size: 17px; font-weight: 550; line-height: 1.25; letter-spacing: -.02em; }
+.howto-where { font: 10px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; color: var(--accent); }
+.howto-end { margin-top: auto; color: var(--muted); font-size: 12px; }
+.howto-need { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.howto-need > div { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 20px 22px; }
+.howto-need h3 { font: 500 11px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+.howto-need ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.howto-need li + li { margin-top: 7px; }
+.howto-need b, .howto-text b, .howto-done b { color: var(--fg); font-weight: 550; }
+.howto-steps { list-style: none; margin: 0; padding: 0; counter-reset: howto; }
+.howto-steps > li { counter-increment: howto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; padding-block: 40px; border-bottom: 1px solid var(--line); }
+.howto-steps > li:last-child { border-bottom: 0; }
+.howto-steps > li > .howto-text:only-child { grid-column: 1 / -1; max-width: 760px; }
+.howto-steps .shot-frame { margin-top: 0; }
+.howto-text h3::before { content: counter(howto, decimal-leading-zero); display: block; font: 11px var(--font-mono); color: var(--accent); letter-spacing: 0; margin-bottom: 10px; }
+.howto-text p { color: var(--muted); font-size: 15px; margin-top: 12px; }
+.howto-text .howto-aside { font-size: 13px; color: var(--faint); border-left: 2px solid var(--line-strong); padding-left: 12px; }
+.howto-text pre { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow-x: auto; font: 12px/1.7 var(--font-mono); }
+.howto-text pre code { font-size: inherit; overflow-wrap: normal; }
+.howto-text { min-width: 0; }
+.howto-text code, .howto-text pre { font-variant-ligatures: none; }
+.howto-example { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--panel); color: var(--fg); font-size: 14px; }
+.howto-example span { display: block; font: 10px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); margin-bottom: 6px; }
+.howto-done { margin-top: 8px; padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--green) 35%, var(--line)); border-radius: 8px; color: var(--muted); font-size: 15px; }
+.howto-done strong { color: var(--green); font-weight: 550; margin-right: 6px; }
+#start, #agent, #webhook, #macro, #more { scroll-margin-top: 12px; }
+@media (max-width: 1000px) {
+  .howto-cards { grid-template-columns: 1fr 1fr; }
+  .howto-steps > li { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 32px; }
+}
+@media (max-width: 720px) {
+  .howto-cards, .howto-need { grid-template-columns: 1fr; }
+}

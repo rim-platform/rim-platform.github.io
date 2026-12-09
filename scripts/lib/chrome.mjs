@@ -10,6 +10,7 @@ const PRIMARY_NAV = [
   ["What it's for", "index.html#uses"],
   ["Privacy", "index.html#privacy"],
   ["How it works", "how-it-works/index.html"],
+  ["How to use RIM", "how-to/index.html"],
   ["Download", "index.html#download"],
   ["Community", "index.html#community"],
   ["Get started", "docs/client/getting-started.html"],
@@ -23,6 +24,7 @@ const PRIMARY_NAV = [
 export const HANDWRITTEN = [
   { file: "index.html", current: null },
   { file: "how-it-works/index.html", current: "How it works" },
+  { file: "how-to/index.html", current: "How to use RIM" },
 ];
 
 const DOCS_NAV = [
