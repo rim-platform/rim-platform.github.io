@@ -51,6 +51,7 @@
 <li><a href="#agents-rim-starts">Agents RIM starts</a></li>
 <li><a href="#sessions">Sessions</a></li>
 <li><a href="#ask-agent-about-a-message-or-channel">Ask agent about a message or channel</a><ol><li><a href="#the-reference-an-agent-is-given">The reference an agent is given</a></li></ol></li>
+<li><a href="#cloud-agents">Cloud agents</a></li>
 <li><a href="#choose-what-it-can-read">Choose what it can read</a></li>
 <li><a href="#when-it-wants-to-post">When it wants to post</a></li>
 <li><a href="#rim-commands">RIM commands</a></li>
@@ -92,7 +93,9 @@ and <a href="#what-rim-cant-promise">What RIM can&#39;t promise</a>.</p>
 <li>The <strong>Assistant</strong> is built into RIM, uses your own AI provider key and answers in a panel
 (<kbd>Ctrl+Shift+A</kbd>). It is set up in Settings &gt; Assistant (<a href="ai-agent.html">The assistant</a>).</li>
 <li><strong>Agents</strong> are programs on your computer, such as Claude Code or Codex, that you connect to RIM
-or that RIM starts, and they see only what you grant. This page is about them.</li>
+or that RIM starts, and they see only what you grant. This page is about them, and about
+<strong>cloud agents</strong>, which work on your repositories in their provider&#39;s cloud
+(<a href="#cloud-agents">Cloud agents</a>).</li>
 <li>Both are in the desktop app only, and RIM works the same without either.</li>
 </ul>
 <p>The two are separate: what you allow one doesn&#39;t carry over to the other. Settings &gt; Agents
@@ -142,12 +145,12 @@ says how you grant one. The same holds for an agent connected from RIM, below.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/c14af9f14245cf93e0c1443374dba1789f42f6c0/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
-<p>Codex, opencode, Gemini CLI, Cursor, VS Code and other MCP tools connect from inside RIM. Claude
-Code can too, if you&#39;d rather not use the plugin.</p>
+<p>Codex, opencode, Gemini CLI, GitHub Copilot, Cursor, VS Code and other MCP tools connect from
+inside RIM. Claude Code can too, if you&#39;d rather not use the plugin.</p>
 <ol>
 <li>Open <strong>Settings &gt; Agents</strong> and choose <strong>Connect an agent</strong>. The command palette&#39;s <strong>Connect an
 Agent…</strong> opens the same dialog.</li>
@@ -194,6 +197,11 @@ connect</strong> is off, the dialog says so and offers the switch, and connects 
 <td><code>mcpServers.rim</code> with <code>httpUrl</code> and <code>headers</code></td>
 </tr>
 <tr>
+<td>Copilot CLI</td>
+<td><code>~/.copilot/mcp-config.json</code></td>
+<td><code>mcpServers.rim</code> with <code>&quot;type&quot;: &quot;http&quot;</code>, <code>url</code>, <code>headers</code> and <code>&quot;tools&quot;: [&quot;*&quot;]</code></td>
+</tr>
+<tr>
 <td>Cursor</td>
 <td><code>~/.cursor/mcp.json</code></td>
 <td><code>mcpServers.rim</code> with <code>url</code> and <code>headers</code></td>
@@ -230,7 +238,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/c14af9f14245cf93e0c1443374dba1789f42f6c0/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -334,12 +342,12 @@ context.</p>
 Agents</strong>, <strong>Agents RIM starts</strong>. The web app can&#39;t: it says &quot;Starting agents needs the desktop
 app&quot;. Each one is a program that speaks the Agent Client Protocol, and RIM starts it as you, with
 access to your files.</p>
-<p><strong>The supported agents.</strong> The section lists Claude Code, opencode, Goose, Codex and Gemini CLI,
-one row each, with what RIM finds for it on this computer:</p>
+<p><strong>The supported agents.</strong> The section lists Claude Code, opencode, Goose, Codex, Gemini CLI and
+GitHub Copilot, one row each, with what RIM finds for it on this computer:</p>
 <ul>
 <li><strong>Install</strong>, with the version and licence RIM would install, how big it is and where it comes
 from, when it isn&#39;t installed and isn&#39;t on your <code>PATH</code>. The size is the download for Claude
-Code, opencode and Goose, and what npm puts on disk for Codex and Gemini CLI.</li>
+Code, opencode and Goose, and what npm puts on disk for Codex, Gemini CLI and GitHub Copilot.</li>
 <li><strong>Installed by RIM</strong> and its version, with what its files use, <strong>Update to</strong> a newer version
 when there is one, and <strong>Remove files</strong>.</li>
 <li><strong>Found on this computer</strong>, when it&#39;s on your <code>PATH</code> because you installed it yourself.</li>
@@ -353,13 +361,13 @@ it is and what Node.js adds. Only <strong>Install</strong> goes on:</p>
 <ul>
 <li>RIM takes the version from the Agent Client Protocol registry, and downloads only from the
 source fixed for each agent: the agent&#39;s own release on GitHub for Claude Code, opencode and
-Goose, the npm package for Codex and Gemini CLI. A registry entry that points elsewhere is
-refused.</li>
+Goose, the npm package for Codex, Gemini CLI and GitHub Copilot. A registry entry that points
+elsewhere is refused.</li>
 <li>It checks each download against its checksum before it unpacks it, and npm checks its packages
 itself.</li>
-<li>Codex and Gemini CLI run on Node.js. RIM downloads its own Node.js once, from nodejs.org, and
-uses it even when your computer has its own. Their packages install without running their
-install scripts.</li>
+<li>Codex, Gemini CLI and GitHub Copilot run on Node.js. RIM downloads its own Node.js once, from
+nodejs.org, and uses it even when your computer has its own. Their packages install without
+running their install scripts.</li>
 <li>Everything goes into RIM&#39;s own folder; nothing is installed for the whole computer. RIM keeps
 no download cache: each download and npm&#39;s cache are deleted once the install ends.</li>
 <li>RIM may then start the program it installed, so no second dialog asks. RIM adds it to
@@ -374,7 +382,8 @@ while one of its sessions runs.</p>
 <ol>
 <li>Choose <strong>Add</strong>, then a preset or <strong>Custom…</strong>.<ul>
 <li>The presets are Claude Code (<code>claude-agent-acp</code>), Codex (<code>codex-acp</code>), Gemini CLI
-(<code>gemini --acp</code>), opencode (<code>opencode acp</code>) and Goose (<code>goose acp</code>).</li>
+(<code>gemini --acp</code>), GitHub Copilot (<code>copilot --acp</code>), opencode (<code>opencode acp</code>) and Goose
+(<code>goose acp</code>).</li>
 <li><strong>Custom…</strong> asks for a name, the program (a full path, or a name found on your <code>PATH</code>) and
 its arguments, one per line.</li>
 <li>Each can have a default folder, the full path of the folder its sessions start in. Write it,
@@ -428,10 +437,21 @@ settings. The session says so under its header.</p>
 <p><strong>Tell it what to do.</strong> Write in the box at the bottom and press Enter; Shift+Enter adds a line.
 Only what you write there is sent to the agent: nothing it reads in RIM, no message from someone
 else, no macro, plugin or command, and nothing the agent itself sends becomes a prompt. The box
-waits while the agent works, and says why.</p>
+waits while the agent starts, and says so.</p>
+<p><strong>Queued messages.</strong> While the agent works or waits for your answer, you can keep writing: Enter
+adds the message to a <strong>Queued</strong> list above the box, with the &quot;About:&quot; chip you attached. When the
+turn ends, RIM sends everything queued as one prompt, the messages in order with a blank line
+between them. After <strong>Cancel turn</strong>, or a turn that ended with an error or a request to sign in,
+the queue is held instead, and <strong>Send</strong> sends it; pressing Enter then sends the queue with your
+new message at its end. <strong>Edit</strong> puts a queued message, and its chip, back in the box, once the
+box is empty; <strong>Remove</strong> drops it. The queue lives only while the session runs: stopping the
+session drops it, and the Stop dialog says so.</p>
 <p><strong>Follow it.</strong> The agent&#39;s answer appears as it writes it. Its thinking is folded under
 <strong>Thinking</strong>. Each tool call is a card with its kind, title and status (pending, running, done,
-failed or cancelled); open it to see the files it changed, as removed and added lines, the text it
+failed or cancelled). Two or more actions in a row fold into one line with their count and
+kinds, such as &quot;14 actions · 8 commands, 4 reads, 2 edits&quot;, or with what is running now; open it
+to show each action, and a failed action or a wait for your answer shows on the line. Open a
+card to see the files it changed, as removed and added lines, the text it
 returned, the files it touched and what it was called with. A plan shows as a checklist. All of it
 is shown as plain text: nothing the agent sends runs in RIM.</p>
 <p><strong>Approve or refuse.</strong> When the agent asks before a step, a card shows what it wants to do and a
@@ -470,6 +490,11 @@ change what is shown: the percentage in the <strong>Agent sessions</strong> list
 the cost the agent reports, on hover (off). On a subscription plan that cost can be a price at API
 rates rather than what you pay. RIM doesn&#39;t save the figures: a reopened session shows them after
 the agent&#39;s next report. The switches stay on this device.</p>
+<p><strong>Plan limits.</strong> After the context use, the session bar shows how much of your plan&#39;s 5-hour and
+weekly limits is used (&quot;5h 12%&quot;, &quot;Week 3%&quot;), with the reset times on hover. They turn warm from 80%
+and red from 95%, and say so when a limit is reached. Only Claude Code reports them today; for an
+agent that doesn&#39;t, nothing is shown. The limits belong to your plan and are shared by all your
+sessions. <strong>Show plan limits</strong> in <strong>Settings &gt; Agents &gt; Agent sessions</strong> turns them off.</p>
 <p><strong>RIM&#39;s tools.</strong> When <strong>Let agents on this computer connect</strong> is on and the agent can reach an
 MCP server over HTTP, the session gets RIM&#39;s tools under the agent RIM connected for the program,
 with what you granted it and nothing more. Otherwise the session says that RIM&#39;s tools are off, or
@@ -539,6 +564,48 @@ rim://workspace/&lt;workspaceId&gt;/conversation/&lt;conversationId&gt;/message/
 conversation &lt;id&gt;, message &lt;id&gt;. Use RIM&#39;s tools to read it.&quot; The ids are the ones RIM&#39;s tools
 take: <code>workspaceId</code> and <code>channelId</code> for <code>rim_read_messages</code>, and the message&#39;s <code>id</code> in what it
 returns. RIM doesn&#39;t resolve <code>rim://</code> links itself; an agent reads them with its RIM tools.</p>
+<h2 id="cloud-agents">Cloud agents <a class="anchor" href="#cloud-agents" aria-label="Link to this section">#</a></h2>
+<p>A cloud agent works on your repositories in its provider&#39;s cloud, with your account there, and
+can open a pull request: GitHub Copilot&#39;s cloud agent, or a Claude Code routine you made at
+claude.ai. It never reaches RIM. You hand it one task, with the messages you choose, and the work
+happens on GitHub or claude.ai. The desktop app only; the web app says &quot;Cloud agents need the
+desktop app.&quot;</p>
+<p><strong>Set it up once,</strong> in Settings &gt; Agents &gt; <strong>Cloud agents</strong>. The tokens stay in this computer&#39;s
+vault, the webview never holds them, and they never reach a RIM server.</p>
+<ul>
+<li><strong>GitHub Copilot.</strong> <strong>Connect…</strong> asks for a fine-grained personal access token with the
+repository permission <strong>Agent tasks: Read and write</strong>, for the repositories you want to use.
+RIM checks it with GitHub and shows &quot;Connected as &lt;login&gt;&quot;. You need a Copilot plan that
+includes the cloud agent. <strong>Check</strong> asks GitHub again; <strong>Remove</strong> forgets the token, and tasks
+already started keep running.</li>
+<li><strong>Claude Code.</strong> Make the routine at claude.ai/code/routines first, with its prompt and
+repositories, then add an API trigger to it. <strong>Add a routine…</strong> takes a name, a note of its
+repositories (only for you), the trigger URL and its token. RIM can start a routine but can&#39;t
+see its progress. Starting one uses your Claude plan, up to 30 starts an hour per routine.</li>
+</ul>
+<p><strong>Send a task.</strong> A message&#39;s menu has <strong>Send to a cloud agent…</strong>, a channel&#39;s menu <strong>Send #channel
+to a cloud agent…</strong>, and the commands <strong>Send Message to a Cloud Agent…</strong>, <strong>Send Channel to a
+Cloud Agent…</strong> and <strong>New Cloud Agent Task…</strong> do the same. Direct messages, groups and encrypted
+conversations can&#39;t be sent, as with <strong>Ask agent</strong>.</p>
+<ol>
+<li><strong>Choose the agent and where.</strong> For Copilot, the repository (<code>owner/repo</code>) and a branch, or
+the default branch, and whether it opens a pull request. For Claude Code, the routine. RIM
+remembers the choice for the channel on this computer.</li>
+<li><strong>Say what it should do,</strong> and check the messages that go with it: from a message, that one
+and the four before it; from a channel, the last ten. Remove any with ×, or add earlier ones,
+up to 50.</li>
+<li><strong>Review.</strong> RIM shows the whole text exactly as it is sent, with hidden characters made
+visible, and says that it goes to GitHub or Anthropic, naming the others whose messages are in
+it. Send stays disabled for a second. Nothing leaves RIM before you send it.</li>
+</ol>
+<p><strong>Post a link in #channel when it starts</strong> (off by default) sends an ordinary message from you,
+&quot;Sent to &lt;agent&gt;: &lt;first line&gt;&quot; with the link. The pull request comes back through the channel&#39;s
+GitHub webhook, if it has one.</p>
+<p><strong>Follow it</strong> on <strong>Agent sessions &gt; Cloud</strong>: the tasks you sent, from this computer only, newest
+first, each with <strong>Open on GitHub</strong> or <strong>Open on claude.ai</strong> and <strong>Remove</strong>. While the app runs,
+RIM asks GitHub about each active Copilot task every 30 seconds and tells you when it waits for
+you, opens a pull request, finishes or fails. A Claude Code routine shows <strong>Started</strong>: its
+progress is on claude.ai. RIM keeps no copy of the text you sent.</p>
 <h2 id="choose-what-it-can-read">Choose what it can read <a class="anchor" href="#choose-what-it-can-read" aria-label="Link to this section">#</a></h2>
 <p>A new agent can read nothing. In <strong>Settings &gt; Agents</strong>, pick the agent, then <strong>Choose what it can
 read</strong>:</p>
@@ -697,7 +764,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b6a3aabd1b41ad3369722c2732674810b186a0c0/docs/agents.md">rim-ui/docs/agents.md</a> at <code>b6a3aab</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c14af9f14245cf93e0c1443374dba1789f42f6c0/docs/agents.md">rim-ui/docs/agents.md</a> at <code>c14af9f</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

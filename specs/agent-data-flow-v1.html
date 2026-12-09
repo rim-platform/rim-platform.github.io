@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where agents may move data, v1 · RIM</title>
-<meta name="description" content="Status: draft. This is the contract for what RIM hands to an agent that runs on your machine and reaches RIM through the desktop app, and for what RIM records about it. docs/vision.md (&quot;Working with agents&quot;) says why. …">
+<meta name="description" content="Status: draft. This is the contract for what RIM hands to an agent that runs on your machine and reaches RIM through the desktop app, and for what RIM records about it. It also covers a task the person hands to a coding …">
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -50,6 +50,7 @@
 <li><a href="#sending">Sending</a></li>
 <li><a href="#runs">Runs</a></li>
 <li><a href="#agents-rim-starts">Agents RIM starts</a></li>
+<li><a href="#cloud-agents">Cloud agents</a></li>
 <li><a href="#encrypted-conversations">Encrypted conversations</a></li>
 <li><a href="#plugin-commands">Plugin commands</a></li>
 <li><a href="#rims-own-commands">RIM's own commands</a></li>
@@ -59,11 +60,12 @@
 </details></aside>
     <main id="content" class="prose">
 <h1 id="where-agents-may-move-data-v1">Where agents may move data, v1</h1>
-<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/c9835f088bbb1fbaf54398239055e8f6f707b19c/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/c9835f088bbb1fbaf54398239055e8f6f707b19c">c9835f0</a></span></p>
+<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/5442438e308a38c9733ebe4f9e5d619b8ba15730/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/5442438e308a38c9733ebe4f9e5d619b8ba15730">5442438</a></span></p>
 <p><strong>Status: draft.</strong> This is the contract for what RIM hands to an agent that runs on your machine and
-reaches RIM through the desktop app, and for what RIM records about it. <a href="../docs/vision.html"><code>docs/vision.md</code></a> (&quot;Working
-with agents&quot;) says why. <a href="../docs/command_model.html"><code>docs/command_model.md</code></a> is the gate every call goes through. Bots follow
-their own contract, which builds on this one.</p>
+reaches RIM through the desktop app, and for what RIM records about it. It also covers a task the
+person hands to a coding agent in a provider&#39;s cloud (&quot;Cloud agents&quot;), which never reaches RIM.
+<a href="../docs/vision.html"><code>docs/vision.md</code></a> (&quot;Working with agents&quot;) says why. <a href="../docs/command_model.html"><code>docs/command_model.md</code></a> is the gate every call
+goes through. Bots follow their own contract, which builds on this one.</p>
 <p>The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.</p>
 <h2 id="what-rim-controls">What RIM controls <a class="anchor" href="#what-rim-controls" aria-label="Link to this section">#</a></h2>
 <p>RIM controls the handover: what an agent is given, whether a change it asks for runs, and the record
@@ -237,6 +239,38 @@ reaches no server. Reopening a session asks the agent to replay it.</li>
 outside what RIM controls. See &quot;What RIM controls&quot;.</li>
 <li>The web app cannot start agents.</li>
 </ul>
+<h2 id="cloud-agents">Cloud agents <a class="anchor" href="#cloud-agents" aria-label="Link to this section">#</a></h2>
+<p>A cloud agent is a coding agent that runs in its provider&#39;s cloud and works on the person&#39;s
+repositories with the person&#39;s account there, such as GitHub Copilot&#39;s cloud agent or a Claude Code
+routine. It never reaches RIM: RIM hands it one task and keeps a note that it did.</p>
+<ul>
+<li>The desktop app MAY hand a task to a cloud agent of a provider it names, with the person&#39;s own
+account at that provider. It names no provider the RIM project runs.</li>
+<li><strong>Only the person starts a task, through the app&#39;s own controls.</strong> Messages from other people
+or bots, macros, plugin actions, pipelines and agents MUST NOT start one or add to one.</li>
+<li>A task may quote messages from a channel. The person sees which messages go with it and can
+remove any of them before the last step.</li>
+<li>The last step MUST name the provider and the repository or routine, and show the whole text the
+provider will receive, with invisible and direction-changing characters made visible. It MUST
+say that the text, including what other people wrote, goes to that provider and that RIM cannot
+take it back. Confirm stays disabled for one second after it opens.</li>
+<li>Nothing is sent from an encrypted conversation, a direct message or a group, nor from anything
+in a direct space.</li>
+<li>The person&#39;s credentials for the provider stay in the desktop app&#39;s vault on that device. The
+webview never holds them, and they never reach a RIM server. The calls to the provider go out
+from the desktop app.</li>
+<li>RIM keeps no transcript, diff or copy of the task&#39;s text. The list of tasks (the provider, the
+repository or routine, the provider&#39;s task id and link, the first line of the text, the channel
+it came from, times and the last state RIM saw) stays on this device, sealed with the account
+vault, and reaches no server.</li>
+<li>RIM shows a task&#39;s state only when the provider reports it, and only while the app is running.
+Where the provider reports nothing, the app says so and links to the provider.</li>
+<li>The person MAY post a link to the task in the channel it came from. That is an ordinary message
+from the person, sent only when they choose it.</li>
+<li>What the provider does with the text and the repository is outside RIM. See &quot;What RIM
+controls&quot;.</li>
+<li>The web app cannot hand tasks to cloud agents in this version.</li>
+</ul>
 <h2 id="encrypted-conversations">Encrypted conversations <a class="anchor" href="#encrypted-conversations" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>They are closed by default, and &quot;all channels you can see&quot; never includes one.</li>
@@ -306,7 +340,7 @@ under their own contract, <a href="bots-v1.html"><code>docs/specs/bots-v1.md</co
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/c9835f088bbb1fbaf54398239055e8f6f707b19c/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>c9835f0</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/5442438e308a38c9733ebe4f9e5d619b8ba15730/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>5442438</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
