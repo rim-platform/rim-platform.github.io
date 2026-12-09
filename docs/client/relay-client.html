@@ -54,6 +54,7 @@
 <li><a href="#delegations">Delegations</a></li>
 <li><a href="#revocation">Revocation</a></li>
 <li><a href="#direct-connection">Direct connection</a></li>
+<li><a href="#the-desktops-session-with-its-server">The desktop's session with its server</a></li>
 <li><a href="#switching-relays">Switching relays</a></li>
 <li><a href="#signing-up-on-a-public-relay">Signing up on a public relay</a></li>
 <li><a href="#what-needs-two-servers">What needs two servers</a></li>
@@ -78,95 +79,99 @@ as before.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/api/documents.ts"><code>src/features/relay/api/documents.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/api/documents.ts"><code>src/features/relay/api/documents.ts</code></a></td>
 <td>Every GraphQL document of the relay (<code>relayInfo</code>, <code>remoteServer</code>, <code>remoteIdentity</code>, contacts, <code>dmRequests</code> and its mutations, <code>myBlockedPrincipals</code>, <code>relayItems</code>, <code>ackRelayItems</code>, <code>streamHeads</code>, the <code>relayStream</code> subscription, a conversation&#39;s predecessor)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/crypto/serverStatements.ts"><code>src/features/relay/crypto/serverStatements.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/crypto/serverStatements.ts"><code>src/features/relay/crypto/serverStatements.ts</code></a></td>
 <td>The statements in the browser: server key log replay, descriptor, discovery document, device request, host response, host event</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/crypto/relayCrypto.ts"><code>src/features/relay/crypto/relayCrypto.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/crypto/relayCrypto.ts"><code>src/features/relay/crypto/relayCrypto.ts</code></a></td>
 <td>The same work per platform: the Tauri <code>relay_*</code> commands and <code>key_identity_sign_device_request</code> on the desktop, WebCrypto and the browser&#39;s device key in the web app</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/relay"><code>src-tauri/src/relay/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay"><code>src-tauri/src/relay/</code></a></td>
 <td>The desktop&#39;s checks of server statements (<code>server.rs</code>) and their commands</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/key_identity/statement.rs"><code>src-tauri/src/key_identity/statement.rs</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/key_identity/statement.rs"><code>src-tauri/src/key_identity/statement.rs</code></a></td>
 <td><code>device_request</code>: the payload in the spec&#39;s field order, signed by the device key; <code>verified_card</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/state"><code>src/features/relay/state/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/state"><code>src/features/relay/state/</code></a></td>
 <td><code>relayDb.ts</code> (IndexedDB <code>rim-relay</code>), <code>serverPins.ts</code>, <code>spaces.ts</code> (which space lives on which host), <code>useRelayStore.ts</code>, <code>serverOrigin.ts</code> (the origin this app&#39;s server is known by)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/transport"><code>src/features/relay/transport/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/transport"><code>src/features/relay/transport/</code></a></td>
 <td><code>remoteFetch.ts</code> (signed requests, verified answers), <code>requestSeq.ts</code>, <code>relayHealth.ts</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/stream"><code>src/features/relay/stream/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/stream"><code>src/features/relay/stream/</code></a></td>
 <td><code>relayStream.ts</code> (the queue on the WebSocket), <code>sequencer.ts</code>, <code>streamRules.ts</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/contacts"><code>src/features/relay/contacts/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/contacts"><code>src/features/relay/contacts/</code></a></td>
 <td>Contact links, fingerprints, verified identities, aliases, relays seen in invites</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/inbox/autoAccept.ts"><code>src/features/relay/inbox/autoAccept.ts</code></a>, <code>inbox/requestWorkspace.ts</code>, <code>components/DmRequestInbox.tsx</code>, <code>components/DmRequestsPage.tsx</code>, <code>components/DmRequestsRow.tsx</code>, <code>components/BlockedPeople.tsx</code>, <code>components/BlockConfirmDialog.tsx</code>, <code>components/BlockPersonDialog.tsx</code>, <code>blocking/blockPerson.ts</code>, <code>blocking/useBlockPersonStore.ts</code></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/inbox/autoAccept.ts"><code>src/features/relay/inbox/autoAccept.ts</code></a>, <code>inbox/requestWorkspace.ts</code>, <code>components/DmRequestInbox.tsx</code>, <code>components/DmRequestsPage.tsx</code>, <code>components/DmRequestsRow.tsx</code>, <code>components/BlockedPeople.tsx</code>, <code>components/BlockConfirmDialog.tsx</code>, <code>components/BlockPersonDialog.tsx</code>, <code>blocking/blockPerson.ts</code>, <code>blocking/useBlockPersonStore.ts</code></td>
 <td>Message requests</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/inbox/blockedCreators.ts"><code>src/features/relay/inbox/blockedCreators.ts</code></a>, <code>state/useBlockedConversations.ts</code>, <code>runtime/useBlockedConversationsRuntime.ts</code></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/inbox/blockedCreators.ts"><code>src/features/relay/inbox/blockedCreators.ts</code></a>, <code>state/useBlockedConversations.ts</code>, <code>runtime/useBlockedConversationsRuntime.ts</code></td>
 <td>Conversations started by someone blocked</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/dm-policy"><code>src/features/dm-policy/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/dm-policy"><code>src/features/dm-policy/</code></a></td>
 <td>Who may start a DM: the person&#39;s settings, a workspace&#39;s policy, the operator&#39;s settings in About</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/conversations"><code>src/features/relay/conversations/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/conversations"><code>src/features/relay/conversations/</code></a></td>
 <td>New DMs and groups in the direct space, successors</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/runtime/relayRuntime.ts"><code>src/features/relay/runtime/relayRuntime.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/runtime/relayRuntime.ts"><code>src/features/relay/runtime/relayRuntime.ts</code></a></td>
 <td>Start-up and wiring (<code>useRelayRuntime</code>, mounted in <code>AppShell</code>)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/runtime/useDirectSpaceRuntime.ts"><code>src/features/relay/runtime/useDirectSpaceRuntime.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/runtime/useDirectSpaceRuntime.ts"><code>src/features/relay/runtime/useDirectSpaceRuntime.ts</code></a></td>
 <td>This relay&#39;s direct space from sign-in (<code>useDirectSpaceRuntime</code>, mounted in <code>AppShell</code>)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/remote"><code>src/features/relay/remote/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/remote"><code>src/features/relay/remote/</code></a></td>
 <td>Workspaces on other servers: invite links, joining, delegations and their renewal, the relay&#39;s own key, a revocation&#39;s fan-out, switching relays</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/direct"><code>src/features/relay/direct/</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/direct"><code>src/features/relay/direct/</code></a></td>
 <td>Talking to a server directly: the transport (<code>directTransport.ts</code>), GraphQL over it, the socket shim for <code>graphql-ws</code>, the direct connection and its runtime, one-off calls</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/relay/direct.rs"><code>src-tauri/src/relay/direct.rs</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/direct.rs"><code>src-tauri/src/relay/direct.rs</code></a></td>
 <td>The desktop&#39;s direct sessions: discovery fetches, GraphQL with each server&#39;s own cookie jar, WebSockets with that cookie</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/tree/058a57c05e3bd20e4dffed97752bc018f5267d76/src/features/relay/pow"><code>src/features/relay/pow/</code></a>, <a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/relay/pow.rs"><code>src-tauri/src/relay/pow.rs</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/core/graphql/serverFetch.ts"><code>src/core/graphql/serverFetch.ts</code></a>, <a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/home.rs"><code>src-tauri/src/relay/home.rs</code></a></td>
+<td>Every request and the WebSocket to the app&#39;s own server: plain <code>fetch</code> in the web app, the Tauri side with its own cookie jar on the desktop (<a href="#the-desktops-session-with-its-server">The desktop&#39;s session with its server</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rim-platform/rim-ui/tree/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/features/relay/pow"><code>src/features/relay/pow/</code></a>, <a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/pow.rs"><code>src-tauri/src/relay/pow.rs</code></a></td>
 <td>The signup proof-of-work: reading a relay&#39;s registration mode, the search in a web worker and on the desktop&#39;s cores</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/core/graphql/client.ts"><code>src/core/graphql/client.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/core/graphql/client.ts"><code>src/core/graphql/client.ts</code></a></td>
 <td><code>setSpaceRouter</code>: the GraphQL client&#39;s <code>fetch</code> sends a request about a space elsewhere to its host</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src/core/graphql/config.ts"><code>src/core/graphql/config.ts</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/core/graphql/config.ts"><code>src/core/graphql/config.ts</code></a></td>
 <td><code>setRelayEndpoint</code>: the relay the desktop moved to after a switch</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/protocol/relay-vectors.json"><code>protocol/relay-vectors.json</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/protocol/relay-vectors.json"><code>protocol/relay-vectors.json</code></a></td>
 <td>Known answers both platforms reproduce, including the delegation and the revocation acknowledgement and their conformance cases</td>
 </tr>
 <tr>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/protocol/pow-vectors.json"><code>protocol/pow-vectors.json</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/protocol/pow-vectors.json"><code>protocol/pow-vectors.json</code></a></td>
 <td>Proof-of-work known answers both platforms find, and a relay descriptor in <code>pow</code> mode</td>
 </tr>
 </tbody></table></div>
@@ -219,7 +224,7 @@ directly from the origin the app talks to (<code>readOwnDiscovery</code>) and ch
 it for itself through <code>remoteServer</code> would need the server to reach its own public address,
 which a server behind NAT or on a local domain may not. This is the pin a request from someone on
 the same server needs, and the one a key rotation of this server refreshes.</p>
-<p>Both verifiers (<code>serverStatements.ts</code> in the browser, <a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/relay/server.rs"><code>src-tauri/src/relay/server.rs</code></a> on the
+<p>Both verifiers (<code>serverStatements.ts</code> in the browser, <a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/server.rs"><code>src-tauri/src/relay/server.rs</code></a> on the
 desktop) read the descriptor as strictly as its signature: a field they do not know refuses it.
 They know the two optional fields a server signs when its operator sets them, and check them as
 rim-server&#39;s <code>rim_s2s</code> does: <code>handleDomain</code> (before <code>issuedAt</code>), the domain of the server&#39;s
@@ -245,7 +250,8 @@ a space bound to a host it sends the exact body to <code>/api/remote/&lt;host se
 <ul>
 <li><code>Rim-Device-Request</code>: the base64url of a <code>device-request</code> payload (method, host-relative path,
 <code>seq</code>, the body&#39;s SHA-256), and <code>Rim-Device-Signature</code>: its signature by this device&#39;s key;</li>
-<li>the session cookie and <code>X-CSRF-Token</code>, as for any request to the relay.</li>
+<li>the session cookie and <code>X-CSRF-Token</code>, as for any request to the relay (on the desktop the
+Tauri side adds the cookie, <a href="#the-desktops-session-with-its-server">below</a>).</li>
 </ul>
 <p><code>seq</code> is <code>max(previous + 1, Unix time in µs)</code>, written to IndexedDB per (device, host) before the
 request is signed, one at a time per host. The answer must carry <code>Rim-Host-Response</code> and
@@ -511,13 +517,59 @@ it knows there, takes them as the baseline, runs the held relay items (those at 
 head are dropped, so nothing applied directly is applied again), and closes the session and
 its sockets.</li>
 </ul>
-<p>The Tauri side (<a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/src-tauri/src/relay/direct.rs"><code>src-tauri/src/relay/direct.rs</code></a>) keeps one cookie jar per server, adds the
+<p>The Tauri side (<a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/direct.rs"><code>src-tauri/src/relay/direct.rs</code></a>) keeps one cookie jar per server, adds the
 <code>X-CSRF-Token</code> header from that server&#39;s <code>rim_csrf</code> cookie, and lets a session point only at
 <code>/api</code> and <code>/api/ws</code> of an origin whose discovery document it fetched. The webview never sees
-those cookies, and its own session stays with its relay.</p>
+those cookies, and the session with the relay stays in its own jar
+(<a href="#the-desktops-session-with-its-server">below</a>).</p>
 <p>The web app cannot hold a session with another origin, so it fetches discovery documents and
 sends <code>applyRemoteRevocation</code> with plain <code>fetch</code> and nothing else; its &quot;Connect directly&quot; button
 is disabled with the reason beside it.</p>
+<h2 id="the-desktops-session-with-its-server">The desktop&#39;s session with its server <a class="anchor" href="#the-desktops-session-with-its-server" aria-label="Link to this section">#</a></h2>
+<p>The desktop app&#39;s page runs on its own origin (<code>tauri://localhost</code>, <code>http://tauri.localhost</code> on
+Windows), another site than its server, and a webview may refuse the session cookie such a
+server sets: WKWebView on macOS does, so a sign-in there was never followed by a signed-in
+request. So on every desktop platform nothing of the session lives in the webview. Every request
+to the app&#39;s own server (GraphQL, uploads, downloads, media, the forwarded requests to hosts
+above, the upgrade probe, the health check) goes through <code>serverFetch</code>
+(<a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src/core/graphql/serverFetch.ts"><code>src/core/graphql/serverFetch.ts</code></a>), and its WebSocket through <code>HomeSocket</code>, both carried by
+the Tauri side (<a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/src-tauri/src/relay/home.rs"><code>src-tauri/src/relay/home.rs</code></a>). The web app is served by its server and uses
+plain <code>fetch</code> with the cookies and the browser&#39;s <code>WebSocket</code>; nothing changes there, and nothing
+changes on the server.</p>
+<ul>
+<li><strong>Opening.</strong> Before its first request to a base (<code>getApiOrigin</code>, such as
+<code>https://relay.rim-platform.org</code> or <code>https://api.example/rim</code>) the page calls <code>home_open</code>
+once; every request and socket waits for that call. A new base, after <strong>Use another server</strong>
+or a relay switch, opens again. The Tauri side starts the base&#39;s jar with the cookies the
+secret vault keeps for it, else the <code>rim_session</code> and <code>rim_csrf</code> cookies the webview still
+holds for it from an earlier version of the app (kept in the vault, then deleted from the
+webview&#39;s store, so one place holds the session and nobody signs in again), else none.</li>
+<li><strong>Requests.</strong> <code>home_fetch</code> takes the body as raw bytes over the IPC (no base64 or JSON around
+it) and its URL, method and headers in the <code>x-rim-args</code> header; it answers the head&#39;s JSON
+length (big-endian u32), the head (<code>status</code>, <code>headers</code>) and the body, which the page turns
+back into a <code>Response</code>. Only <code>&lt;base&gt;/api</code>, the paths below it and
+<code>&lt;base&gt;/.well-known/rim-server</code> can be reached; anything else is refused on both sides. The
+request keeps only <code>Content-Type</code>, <code>Accept</code>, <code>X-CSRF-Token</code>, <code>X-RIM-Session-Secret</code>,
+<code>X-Request-Id</code>, <code>Range</code>, <code>Rim-Device-Request</code> and <code>Rim-Device-Signature</code>; the Tauri side adds
+<code>Cookie</code>, and <code>X-CSRF-Token</code> from the <code>rim_csrf</code> cookie when the page sent none. The answer
+keeps <code>Content-Type</code>, <code>Content-Disposition</code>, <code>Content-Length</code>, <code>Retry-After</code>,
+<code>Cache-Control</code>, <code>ETag</code>, <code>Last-Modified</code>, <code>Rim-Host-Response</code> and <code>Rim-Host-Signature</code>.
+Redirects are answered, not followed. A body over 40 MiB is refused either way (the server
+takes attachments up to 25 MiB and relays a host&#39;s answers up to 32 MiB).</li>
+<li><strong>The socket.</strong> <code>home_socket_open</code> opens <code>&lt;base as ws(s)&gt;/api/ws</code> only, with the jar&#39;s
+cookie, and pumps frames to the page as the direct sockets do.</li>
+<li><strong>Cookies.</strong> A cookie without <code>Max-Age</code> or <code>Expires</code> (an unkept session) lives in memory until
+the app quits. A persistent one (a kept session) is written to the secret vault as
+<code>home-session:&lt;base&gt;</code> whenever it changes, and dropped once it expires
+(<a href="secret-vault.html#the-apps-server-session">secret-vault.md</a>).</li>
+<li><strong>Sign-out.</strong> Signing out, offline too, and a session the server ended call <code>home_clear</code>: the
+jar empties and the vault record goes.</li>
+<li><strong>Files on the desktop.</strong> Images and videos are downloaded with the session and shown as object
+URLs (<code>shared/media/serverMedia.ts</code>); a file attachment&#39;s link downloads it the same way and
+hands the object URL to the system, since the page cannot link to the server&#39;s download URL.</li>
+</ul>
+<p>The CSRF token and the session secret travel as before: the page sends the token the sign-in
+returned and the session secret, the Tauri side passes them on.</p>
 <h2 id="switching-relays">Switching relays <a class="anchor" href="#switching-relays" aria-label="Link to this section">#</a></h2>
 <p>Settings &gt; Security &gt; &quot;Switch relays&quot; (desktop: it signs cards with the identity key) moves the
 account to another relay in six steps, saved after each (<code>remote/relaySwitch.ts</code>):</p>
@@ -577,7 +629,7 @@ sign-in and signup pages and the desktop&#39;s server choice read <code>serverIn
 and say the same before anyone starts, and a signup the server refuses with
 <code>REGISTRATION_FULL</code> says it too.</li>
 <li><strong>The search.</strong> Both platforms find the smallest counter that meets the difficulty, as an 8-byte
-big-endian nonce, so they send the same nonce; <a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/protocol/pow-vectors.json"><code>protocol/pow-vectors.json</code></a> holds known answers
+big-endian nonce, so they send the same nonce; <a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/protocol/pow-vectors.json"><code>protocol/pow-vectors.json</code></a> holds known answers
 both reproduce (the server&#39;s own vector among them). The desktop runs it on every core
 (<code>relay_solve_pow</code>, cancelled with <code>relay_cancel_pow</code>); the web app in a dedicated worker
 (<code>pow/pow.worker.ts</code>) with a SHA-256 that hashes everything before the nonce once, terminated to
@@ -613,7 +665,7 @@ throughout, then restarting on the new relay.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/058a57c05e3bd20e4dffed97752bc018f5267d76/docs/relay-client.md">rim-ui/docs/relay-client.md</a> at <code>058a57c</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/ae41680e5f87a124e995998937eb9d1ef1e17ffb/docs/relay-client.md">rim-ui/docs/relay-client.md</a> at <code>ae41680</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
