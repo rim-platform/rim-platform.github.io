@@ -150,13 +150,14 @@ Run it manually from the plugin and confirm that run. It suggests <kbd>Ctrl+Alt+
 <strong>Pods: Refresh</strong>.</li>
 </ul>
 <h2 id="installing">Installing <a class="anchor" href="#installing" aria-label="Link to this section">#</a></h2>
-<p>Settings → Plugins has three install buttons.</p>
+<p>Settings → Plugins installs from a link. In the desktop app, Settings → Plugin development, in
+the folded Advanced group, installs from a local folder or a git URL.</p>
 <ul>
-<li><strong>Install from local folder</strong> (desktop) opens a folder picker. The app copies the plugin from
-the chosen folder into its plugins folder; for a sandboxed plugin it copies only the bundle&#39;s
-files.</li>
-<li><strong>Install from git URL</strong> (desktop) takes an <code>https://</code>, <code>ssh://</code> or <code>user@host:owner/repo</code>
-URL, then <strong>Install</strong>. For a sandboxed plugin the app keeps only <code>rim-plugin.json</code>, the entry
+<li><strong>Install from local folder</strong> (desktop, Plugin development) opens a folder picker. The app
+copies the plugin from the chosen folder into its plugins folder; for a sandboxed plugin it
+copies only the bundle&#39;s files.</li>
+<li><strong>Install from git URL</strong> (desktop, Plugin development) takes an <code>https://</code>, <code>ssh://</code> or
+<code>user@host:owner/repo</code> URL, then <strong>Install</strong>. For a sandboxed plugin the app keeps only <code>rim-plugin.json</code>, the entry
 module and <code>panels/</code> from the checkout. For a plugin that runs on this computer, a
 <code>package.json</code> that declares dependencies or a <code>requirements.txt</code> means install steps. Before
 any of them runs, the <strong>Run plugin install scripts?</strong> dialog lists each command exactly as it
@@ -193,6 +194,11 @@ same dialog, with <strong>Approve and turn on</strong>, whenever a permission th
 granted, and turns the plugin on only once it is approved. If the plugin does not start, the
 dialog says why and its permissions stay saved.</p>
 <h3 id="workspace-registry">Workspace registry <a class="anchor" href="#workspace-registry" aria-label="Link to this section">#</a></h3>
+<p>In a channel, choose <strong>Plugins</strong> in the top bar, then <strong>Discover plugins…</strong>, to see the
+workspace&#39;s plugins and the panels already available on your device. <strong>Set up</strong> opens the workspace&#39;s install flow. After you review
+the permissions and turn on a plugin that can show a panel, the panel opens. Use <strong>Open</strong>
+to return to it later. On a narrow screen, <strong>Back to #channel</strong> returns to the conversation.
+For a walkthrough using public GitHub repositories, see <a href="../docs/client/getting-started.html#what-do-you-want-to-do">Use your first plugin</a>.</p>
 <p>Each workspace keeps a registry of plugins it recommends or requires, managed by its Owners and
 Moderators. An entry pins one exact version through a statement its publisher signed with their
 identity key. Every client verifies that statement against the publisher&#39;s key log before it
@@ -259,8 +265,7 @@ permissions and data, then install the new folder.</li>
 and state (Running, Stopped, Crashed or Timed out), the first two lines of its description,
 and chips for its kind, its signature and where it came from. Beside them are <strong>Update</strong> (a
 plugin from git), <strong>Settings</strong> (a plugin that declares settings), the switch, and <strong>⋯</strong>, a
-menu with <strong>Permissions</strong>, <strong>Activity</strong>, <strong>Sign and publish…</strong> (where offered) and
-<strong>Uninstall…</strong>. <strong>View details</strong> under the description opens a dialog named after the plugin with the whole
+menu with <strong>Permissions</strong>, <strong>Activity</strong> and <strong>Uninstall…</strong>. <strong>View details</strong> under the description opens a dialog named after the plugin with the whole
 description under &quot;From the plugin author:&quot;, shown as the author wrote it, as plain text
 with no formatting or links; its id, version, author, kind, source (the git repository, the
 link with its SHA-256, the workspace registry, or a folder) and signature; each permission
@@ -291,8 +296,8 @@ per account in that browser: signing out stops them and signing in starts those 
 turned on.</li>
 <li><strong>Panels.</strong> <strong>Plugins</strong> in the top bar opens a menu with one row per panel of every
 running plugin granted Render UI Panels, showing the plugin&#39;s name and the panel&#39;s title, and
-below them, set apart, <strong>Manage plugins…</strong>, which opens Settings → Plugins. Choosing a row
-opens the panel. While no such plugin has a panel, the top bar shows no <strong>Plugins</strong>. A panel left open stops showing when its plugin loses that permission. A plugin&#39;s
+below them, <strong>Discover plugins…</strong> and <strong>Manage plugins…</strong>, which opens Settings → Plugins.
+Choosing a panel row opens the panel. A panel left open stops showing when its plugin loses that permission. A plugin&#39;s
 settings are not in this menu: they open from the places listed under <strong>Settings</strong>. The entry
 stays marked while a plugin panel is open. A panel opens over the page shown, whichever it is:
 as a narrow column at its left, next to the tool panel beside a conversation, which stays
@@ -312,8 +317,8 @@ needs arguments is not listed; its plugin&#39;s panel runs it. A dangerous comma
 confirm.&quot;, shows the arguments, and offers <strong>Run it</strong> or <strong>Cancel</strong>.</li>
 <li><strong>Context actions.</strong> A plugin&#39;s context actions appear at the end of a message&#39;s context menu.
 None of the official plugins declares one.</li>
-<li><strong>Keybinds.</strong> On the desktop, Settings → Keybinds lists the suggestions of turned-on plugins
-that are not bound yet under <strong>Plugin Suggestions</strong>; <strong>Assign</strong> binds one. A plugin command
+<li><strong>Keybinds.</strong> On the desktop, the keybinds in Settings → Keyboard &amp; shortcuts list the
+suggestions of turned-on plugins that are not bound yet under <strong>Plugin suggestions</strong>; <strong>Assign</strong> binds one. A plugin command
 marked keybind-capable can also be bound like any other command. Bindings to plugin commands
 stay on this device, marked <strong>This device</strong>; <a href="../docs/client/keyboard.html">Keyboard</a> explains the layers.</li>
 <li><strong>The assistant and agents.</strong> On the desktop, Settings &gt; Assistant lists, under &quot;Plugin
@@ -323,7 +328,7 @@ all</strong>, asks in <strong>Let the assistant run these commands?</strong>; th
 command without asking each time. <strong>Revoke all</strong> on a plugin and <strong>Revoke all grants</strong> for
 every plugin take the approvals back. A plugin&#39;s row in Settings &gt; Plugins has the same under
 &quot;What the assistant and agents can do with it&quot;. Programs connected from outside are approved per
-agent, in Settings &gt; Agents (<a href="../docs/client/agents.html">Connect an AI agent</a>).</li>
+agent, in Settings &gt; Agents (<a href="../docs/client/agents.html">Connect an agent</a>).</li>
 </ul>
 <h2 id="trust-and-permissions">Trust and permissions <a class="anchor" href="#trust-and-permissions" aria-label="Link to this section">#</a></h2>
 <p>The <strong>Plugin Permissions</strong> dialog opens after every install and from <strong>Permissions</strong> in a
@@ -413,7 +418,8 @@ it. If the publisher later recovers their key, the installed copy keeps running,
 &quot;The publisher recovered their key: ask for a re-signed version&quot;, and nothing new installs from
 that statement.</p>
 <p><strong>Signing and publishing.</strong> On a desktop that holds the account&#39;s identity key (Settings →
-Security shows it), each row&#39;s <strong>⋯</strong> menu has <strong>Sign and publish…</strong>. It signs the plugin as installed. An
+Security shows it), Settings → Plugin development has <strong>Sign and publish…</strong> for each installed
+plugin. It signs the plugin as installed. An
 Owner or Moderator of the open workspace then picks Recommended or Required and chooses
 <strong>Publish</strong>; anyone can <strong>Export…</strong> a <code>.rimsig.json</code> to send to one of them, who adds it in
 Workspace settings → Plugins with &quot;Add from files&quot;.</p>
@@ -467,7 +473,7 @@ permissions, data, settings and files. To use it again, install it again.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/plugins.md">rim-ui/docs/plugins.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/plugins.md">rim-ui/docs/plugins.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

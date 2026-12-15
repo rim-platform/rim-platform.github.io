@@ -150,8 +150,8 @@ on other servers.
 Its badge counts unread messages before you open it. The rail shows once a workspace is open.</p>
 <h2 id="what-do-you-want-to-do">What do you want to do? <a class="anchor" href="#what-do-you-want-to-do" aria-label="Link to this section">#</a></h2>
 <p>Eight things people come to RIM for, each as a few steps. Every step uses the name the app shows;
-the page at the end of each task says more. The <strong>Getting started</strong> box on <strong>Home</strong> has a button
-for several of them.</p>
+the page at the end of each task says more. The <strong>Getting started</strong> box on <strong>Home</strong> ticks off the first three steps (a workspace, an
+invite, a first message) and lists more to try.</p>
 <p><strong>Bring GitHub or Grafana alerts into a channel.</strong> You need to be the workspace&#39;s Owner or a
 Moderator.</p>
 <ol>
@@ -176,8 +176,7 @@ sharing notice.</li>
 <li>Open <strong>Settings &gt; Agents</strong> and turn on <strong>Let agents on this computer connect</strong>.</li>
 <li>In a terminal, install RIM&#39;s plugin for Claude Code, then type &quot;connect to RIM&quot; in Claude Code
 and check that the two codes match.</li>
-<li>Select the agent under <strong>Agents on this computer</strong>, choose <strong>Choose what it can read</strong> and pick
-the channels.</li>
+<li>Find the agent in the list and choose <strong>Choose what it reads</strong>, then pick the channels.</li>
 </ol>
 <p>To give a conversation to an agent session started from RIM instead, choose <strong>Ask an agent</strong> in
 a channel&#39;s header.</p>
@@ -186,7 +185,7 @@ a channel&#39;s header.</p>
 <ol>
 <li>Open <strong>Settings &gt; Macros</strong> and choose <strong>New macro</strong>.</li>
 <li>Give it a <strong>Title</strong> and add <strong>Steps</strong>, each a command with its arguments.</li>
-<li>Run it from the command palette (<strong>Run Macro…</strong>), with <code>/macro</code> in the composer, or from a
+<li>Run it from the command palette (<strong>Run macro…</strong>), with <code>/macro</code> in the composer, or from a
 keybind or a Quick actions box on Home.</li>
 </ol>
 <p>More: <a href="commands-and-automation.html#macros">Macros</a>.</p>
@@ -194,7 +193,7 @@ keybind or a Quick actions box on Home.</li>
 <ol>
 <li>Make a bot in <strong>Settings &gt; Bots &amp; webhooks</strong> if the workspace has none.</li>
 <li>Open <strong>Settings &gt; Pipelines</strong> and choose <strong>New Pipeline</strong>.</li>
-<li>Set the <strong>Trigger</strong> to Member Joined and add an action that posts as the bot in a channel, with
+<li>Set the <strong>Trigger</strong> to Member joined and add an action that posts as the bot in a channel, with
 text such as &quot;Welcome, {name}!&quot;. Only commands that need no confirmation run.</li>
 </ol>
 <p>More: <a href="commands-and-automation.html#pipelines">Pipelines</a>.</p>
@@ -206,13 +205,21 @@ replies</strong> and <strong>Unread</strong>.</li>
 <li>Open the bell for <strong>Notifications</strong>.</li>
 </ol>
 <p>More: <a href="home.html">Home</a>.</p>
-<p><strong>Add a tool beside the conversation, with a plugin.</strong></p>
+<p><strong>Use your first plugin.</strong> Open a channel and choose <strong>Plugins</strong> to see tools for your
+workspace. For example, when your team discusses a change on GitHub, you can look up the pull
+request while you read the conversation.</p>
 <ol>
-<li>Open <strong>Settings &gt; Plugins</strong> and install one, from a git URL or folder in the desktop app or from
-a link in either app.</li>
-<li>Read the <strong>Plugin Permissions</strong> dialog and choose <strong>Approve and turn on</strong>.</li>
-<li>Choose <strong>Plugins</strong> in the top bar and pick a panel. It opens next to your chat.</li>
+<li>If your workspace recommends <strong>GitHub Pull Requests</strong>, choose <strong>Set up</strong> for that plugin.</li>
+<li>Review the publisher and version, choose <strong>Install</strong>, then review the permissions. This
+plugin needs a panel to display the list and access to GitHub to fetch it. Choose
+<strong>Approve and turn on</strong> to continue.</li>
+<li>The <strong>Pull requests</strong> panel starts with RIM&#39;s public repositories. To follow one of yours,
+enter its GitHub <code>owner/name</code> in the panel. Next time, open <strong>Plugins</strong> and choose the
+panel again.</li>
 </ol>
+<p>You can also use a plugin through an ordinary message. If someone starts a poll in the
+channel, reply <code>/vote 1</code> to choose the first option. Only the person starting the poll
+needs to install Poll for that vote to count.</p>
 <p>More: <a href="../../plugins/index.html">Plugins</a>.</p>
 <p><strong>Catch up after a day away.</strong></p>
 <ol>
@@ -392,14 +399,15 @@ workspace&#39;s name, and its badge on the rail updates.</p>
 <h2 id="find-your-way-around">Find your way around <a class="anchor" href="#find-your-way-around" aria-label="Link to this section">#</a></h2>
 <p>From left to right:</p>
 <ul>
-<li><strong>Top bar</strong>, across the top: <strong>Back</strong> and <strong>Forward</strong> on the left, the search box in the
-middle, which says what it searches, and <strong>Plugins</strong> and <strong>Notifications</strong> on the right. In the
-desktop app it is also the window&#39;s title bar. In a narrow window a menu button at its left
-opens the rail and the conversation list.</li>
-<li><strong>Workspace rail</strong>, down the left edge: <strong>Home</strong>, <strong>Direct messages</strong> under it, one button per
-workspace with its unread count, and <strong>Add workspace</strong>. At its foot: <strong>Audit log</strong> while a
-workspace is open, <strong>Settings</strong>, and your avatar, whose menu has <strong>Set status...</strong>, <strong>Settings</strong>
-and <strong>Sign out</strong>.</li>
+<li><strong>Top bar</strong>, across the top: <strong>Back</strong> and <strong>Forward</strong> on the left, the search box in the middle,
+which says what it searches, and on the right <strong>Agent sessions</strong> (the desktop app, once an agent
+program is set up), <strong>Plugins</strong> and <strong>Notifications</strong>. In the desktop app it is also the
+window&#39;s title bar. In a narrow window a menu button at its left opens the rail and the
+conversation list.</li>
+<li><strong>Workspace rail</strong>, down the left edge: <strong>Home</strong>, <strong>Projects</strong> under it in the desktop app,
+<strong>Direct messages</strong> after that, one button per workspace with its unread count, and <strong>Add
+workspace</strong>. At its foot: <strong>Audit log</strong> while a workspace is open, <strong>Settings</strong>, and your
+avatar, whose menu has <strong>Set status...</strong>, <strong>Settings</strong> and <strong>Sign out</strong>.</li>
 <li><strong>Conversation list</strong>: the open workspace&#39;s channels, archived channels and your DMs and groups,
 with <strong>Workspace members</strong> and <strong>New message</strong> at the top, and <strong>Unreads</strong> above the channels
 while something is unread. A <strong>Bots</strong> section under the channels lists the workspace&#39;s bots.
@@ -408,12 +416,12 @@ Member lists take its place while open.</li>
 requests and some plugin panels take its place, and a thread opens in a pane to its right. A
 plugin panel opens over whichever page is shown.</li>
 </ul>
-<p><strong>Home</strong> shows what matters to you across your workspaces: what waits for you, mentions and
-replies, and what&#39;s unread, until you change it. <strong>Edit Home</strong> adds boxes such as a channel you
-watch, your direct messages or buttons for your most-used commands, and every device shows the
-same Home (<a href="home.html">Home</a>). <strong>See all unread</strong> on Home, or <strong>Unreads</strong> in the conversation list,
-opens every unread message on one page. Looking at it marks nothing read: <strong>Mark as read</strong> on a
-conversation does, and a conversation&#39;s menu also has <strong>Mark as unread</strong>.</p>
+<p><strong>Home</strong> shows what matters to you across your workspaces: <strong>Getting started</strong>, what waits for
+you, mentions and replies, and what&#39;s unread, until you change it. <strong>Edit Home</strong> adds boxes such
+as a channel you watch, your direct messages or buttons for your most-used commands, and every
+device shows the same Home (<a href="home.html">Home</a>). <strong>See all unread</strong> on Home, or <strong>Unreads</strong> in the
+conversation list, opens every unread message on one page. Looking at it marks nothing read:
+<strong>Mark as read</strong> on a conversation does, and a conversation&#39;s menu also has <strong>Mark as unread</strong>.</p>
 <p>A person has one menu wherever they appear: right-click their name or avatar on a message, an
 @mention of them, or their row in a conversation&#39;s members or in <strong>Workspace members</strong> (the row&#39;s
 <strong>⋮</strong> button opens the same menu). It offers <strong>View profile</strong>, <strong>Send message</strong> and
@@ -423,6 +431,13 @@ may act on them also gets a <strong>Moderation</strong> section: <strong>Change 
 1 hour, 1 day, 1 week or a custom end) or <strong>Clear timeout</strong>, <strong>Delete messages…</strong>, <strong>Kick…</strong> and
 <strong>Ban…</strong>, each behind its confirmation. On yourself the menu has <strong>View profile</strong>, <strong>Set
 status…</strong>, <strong>Copy @username</strong> and <strong>Settings</strong>.</p>
+<p><strong>Projects.</strong> In the desktop app, <strong>Projects</strong> on the workspace rail keeps the workspaces,
+channels, folder and links of one piece of work together, so that what is new in it is on one page.
+A project stays on your device. <a href="projects.html">Projects</a> covers making one, its sessions and what
+agents can read in it.</p>
+<p><strong>Agent sessions.</strong> In the desktop app, an agent program such as Claude Code can be started from
+RIM in a folder you choose, and you direct it there. <strong>Agent sessions</strong> in the top bar lists the
+running ones, and the Agent sessions box on Home shows them with <strong>New session</strong>. See <a href="agents.html#sessions">Connect an agent</a> for starting one and <a href="home.html">Home</a> for the box.</p>
 <p>Right-click a workspace, a conversation or a section heading of the sidebar for its actions;
 the conversation&#39;s are also under <strong>…</strong> in its header.</p>
 <p>The keys that matter on the first day, as a new device has them:</p>
@@ -443,7 +458,7 @@ the conversation&#39;s are also under <strong>…</strong> in its header.</p>
 </tr>
 <tr>
 <td><kbd>Ctrl+F</kbd></td>
-<td>Search in this conversation</td>
+<td>Search in this conversation; in Settings, go to the settings search</td>
 </tr>
 <tr>
 <td><kbd>Ctrl+Shift+G</kbd></td>
@@ -474,8 +489,8 @@ the conversation&#39;s are also under <strong>…</strong> in its header.</p>
 command...&quot;) lists every command you can run here, built in, from a plugin or your own, with its
 keybind. Search takes filters such as <code>from:@user</code> (or a whole handle, <code>from:@user:domain</code>),
 <code>in:#channel</code>, <code>has:link</code> and
-<code>before:2026-01-01</code>. The shortcuts panel lists the bindings as they stand; Settings &gt; Keybinds and
-Settings &gt; Keyboard change them, and <a href="keyboard.html">Keyboard</a> explains profiles and the Vim layer.</p>
+<code>before:2026-01-01</code>. The shortcuts panel lists the bindings as they stand; Settings &gt; Keyboard &amp;
+shortcuts changes them, and <a href="keyboard.html">Keyboard</a> explains profiles and the Vim layer.</p>
 <p>In the desktop app, closing the window asks whether RIM keeps running in the system tray or quits.
 In the tray you keep getting messages and notifications, and the tray icon&#39;s menu brings the window
 back. Settings &gt; Desktop changes the answer later. <kbd>Ctrl+Q</kbd> quits, after a confirmation.
@@ -484,33 +499,32 @@ The icon shows a dot, never a number, while you have unread notifications, and i
 and opens that conversation.</p>
 <p>Settings &gt; Desktop can also start RIM when you sign in to the computer. It is off by default, and
 the window always opens, so an account that needs its password asks for it right away.</p>
-<p><strong>Plugins</strong> in the top bar opens a menu of the panels of your running plugins and <strong>Manage
-plugins</strong>; it shows while a running plugin has a panel. <a href="../../plugins/index.html">Plugins</a> covers installing and trusting one, and
+<p><strong>Plugins</strong> in the top bar lists running panels, <strong>Discover plugins…</strong> and <strong>Manage plugins…</strong>.
+<a href="../../plugins/index.html">Plugins</a> covers installing and trusting one, and
 <a href="ui-shell.html">UI shell</a> describes the shell&#39;s design.</p>
 <h2 id="keep-your-account-safe">Keep your account safe <a class="anchor" href="#keep-your-account-safe" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Save the recovery phrase.</strong> If you chose <strong>Later</strong>, <strong>Show recovery kit</strong> in the bar at the
 top of the app shows it again until you confirm.</li>
 <li><strong>Link a second device.</strong> A device that holds the identity key shows <strong>Link a device</strong> in
-Settings &gt; Security, with a QR code and a text code. On the new device&#39;s sign-in page, choose
-&quot;Have another device signed in? Link this device with its code&quot; (in a browser, &quot;Signed in on the
-desktop app? Link this browser with its code&quot;), paste the text code, name the device and choose
-<strong>Link this device</strong>. Check that the first device shows the same fingerprint, then choose
+Settings &gt; Account &amp; devices, with a QR code and a text code. On the new device&#39;s sign-in page,
+choose &quot;Have another device signed in? Link this device with its code&quot; (in a browser, &quot;Signed in
+on the desktop app? Link this browser with its code&quot;), paste the text code, name the device and
+choose <strong>Link this device</strong>. Check that the first device shows the same fingerprint, then choose
 <strong>Confirm</strong> there. The new device gets a key of its own and signs in with it; managing devices
-stays with the device that holds the identity key. <a href="device-linking-desktop.html">Device linking</a> and
-<a href="web-linked-device.html">The web app as a linked device</a> have the details.</li>
-<li><strong>Back up the identity key</strong> (desktop app). With the history archive set up in
-Settings &gt; History, the computer that holds the identity key keeps a sealed copy of it there,
-which Settings &gt; Security reports under <strong>Identity key backup</strong>. Another of your computers can
-then choose <strong>Take over the identity key...</strong> and type the recovery phrase
-(<a href="identity-key-backup.html">Identity key backup</a>). An identity key held by a browser is never
-backed up.</li>
+stays with the device that holds the identity key. <a href="device-linking-desktop.html">Device linking</a>
+and <a href="web-linked-device.html">The web app as a linked device</a> have the details.</li>
+<li><strong>Back up the identity key</strong> (desktop app). With the history archive set up in Settings &gt; History,
+the computer that holds the identity key keeps a sealed copy of it there, which Settings &gt; Relay &amp;
+identity reports under <strong>Identity key backup</strong>. Another of your computers can then choose <strong>Take
+over the identity key...</strong> and type the recovery phrase (<a href="identity-key-backup.html">Identity key
+backup</a>). An identity key held by a browser is never backed up.</li>
 </ul>
 <p>When a device is lost:</p>
 <ol>
-<li><strong>You still have the device with the identity key.</strong> In Settings &gt; Security, under Devices,
-choose <strong>Remove</strong> beside the lost one, then <strong>Remove device</strong>. It is signed out at once and its
-key never signs in again.</li>
+<li><strong>You still have the device with the identity key.</strong> In Settings &gt; Account &amp; devices, under
+Devices, choose <strong>Remove</strong> beside the lost one, then <strong>Remove device</strong>. It is signed out at
+once and its key never signs in again.</li>
 <li><strong>You lost the device with the identity key, but another computer of yours has the backup.</strong>
 Take the identity key over there, then remove the lost device.</li>
 <li><strong>You lost every device.</strong> On the sign-in page, choose &quot;Lost your devices? Recover an account
@@ -522,7 +536,7 @@ account, not its encrypted messages: those come back only from the history archi
 <h2 id="next">Next <a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><a href="home.html">Home</a>: making Home your own.</li>
-<li><a href="agents.html">Connect an AI agent</a>: letting a program such as Claude Code read the channels you
+<li><a href="agents.html">Connect an agent</a>: letting a program such as Claude Code read the channels you
 choose and post with your approval.</li>
 <li><a href="webhooks.html">Post alerts from other services</a>: GitHub, Grafana or any service posting into a
 channel.</li>
@@ -537,7 +551,7 @@ default workspace for new accounts.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/getting-started.md">rim-ui/docs/getting-started.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/getting-started.md">rim-ui/docs/getting-started.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

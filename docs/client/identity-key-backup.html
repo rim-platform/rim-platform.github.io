@@ -83,25 +83,26 @@ how to try it.</p>
 </tbody></table></div>
 <p>The code:</p>
 <ul>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src-tauri/src/key_identity/backup.rs"><code>src-tauri/src/key_identity/backup.rs</code></a>: the backup record&#39;s plaintext, the archive key wrap
+<li><a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src-tauri/src/key_identity/backup.rs"><code>src-tauri/src/key_identity/backup.rs</code></a>: the backup record&#39;s plaintext, the archive key wrap
 key, and the takeover against the replayed key log. <code>recovery_kit.rs</code> derives the backup key
 from a phrase or a <code>RK1-</code> key.</li>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src-tauri/src/history_archive/identity.rs"><code>src-tauri/src/history_archive/identity.rs</code></a>: writes and reads the backup files and the wrap
+<li><a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src-tauri/src/history_archive/identity.rs"><code>src-tauri/src/history_archive/identity.rs</code></a>: writes and reads the backup files and the wrap
 files, and unlocks the archive from a wrap.</li>
-<li><a href="https://github.com/rim-platform/rim-ui/tree/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src-tauri/src/identity_backup"><code>src-tauri/src/identity_backup/</code></a>: joins the two and holds the <code>identity_backup_*</code> commands. The
+<li><a href="https://github.com/rim-platform/rim-ui/tree/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src-tauri/src/identity_backup"><code>src-tauri/src/identity_backup/</code></a>: joins the two and holds the <code>identity_backup_*</code> commands. The
 webview passes the server&#39;s key log and, for a takeover or turning the backup on, the phrase
 once; seeds, the backup key and the wrap key never reach it.</li>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/features/key-identity/api/identityBackup.ts"><code>src/features/key-identity/api/identityBackup.ts</code></a> and <code>components/IdentityKeyBackup.tsx</code>:
-Settings &gt; Security, &quot;Identity key backup&quot;.</li>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/features/history-archive/components/HistoryArchiveSettings.tsx"><code>src/features/history-archive/components/HistoryArchiveSettings.tsx</code></a>: &quot;Unlock with this
+<li><a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/features/key-identity/api/identityBackup.ts"><code>src/features/key-identity/api/identityBackup.ts</code></a> and <code>components/IdentityKeyBackup.tsx</code>:
+Settings &gt; Relay &amp; identity (in the Advanced group), &quot;Identity key backup&quot;.</li>
+<li><a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/features/history-archive/components/HistoryArchiveSettings.tsx"><code>src/features/history-archive/components/HistoryArchiveSettings.tsx</code></a>: &quot;Unlock with this
 device&#39;s keys&quot; when the archive is locked here and this computer&#39;s identity key opens a wrap,
 and a backup right after the archive is set up or unlocked.</li>
 </ul>
 <h2 id="when-the-backup-is-written">When the backup is written <a class="anchor" href="#when-the-backup-is-written" aria-label="Link to this section">#</a></h2>
-<p>Whenever Settings &gt; Security checks the key log on the computer that holds the identity key,
-and right after the archive is set up, joined or unlocked there. Nothing that is already in the
-archive is written again, so a rewrite happens only after enrollment, a rotation (the backup
-then carries the new key, and the wrap under the old key is replaced), a recovery or a takeover.
+<p>Whenever Settings &gt; Security or Settings &gt; Relay &amp; identity checks the key log on the computer
+that holds the identity key, and right after the archive is set up, joined or unlocked there.
+Nothing that is already in the archive is written again, so a rewrite happens only after
+enrollment, a rotation (the backup then carries the new key, and the wrap under the old key is
+replaced), a recovery or a takeover.
 A computer that holds the identity key but enrolled before the backup existed asks for the
 recovery phrase once (&quot;Turn on backup&quot;) and keeps the backup key from then on.</p>
 <h2 id="trying-it">Trying it <a class="anchor" href="#trying-it" aria-label="Link to this section">#</a></h2>
@@ -110,11 +111,11 @@ both can reach (a shared folder, the same Google Drive, Dropbox or OneDrive acco
 bucket, or the same backup endpoint):</p>
 <ol>
 <li>On computer A, sign up and save the recovery kit.</li>
-<li>On A, set up the history archive in Settings &gt; History. Back in Settings &gt; Security,
+<li>On A, set up the history archive in Settings &gt; History. In Settings &gt; Relay &amp; identity,
 &quot;Identity key backup&quot; says the archive holds a copy.</li>
 <li>Link computer B from A (&quot;Link a device&quot;), and on B join the same archive with its passphrase
 in Settings &gt; History.</li>
-<li>On B, open Settings &gt; Security, choose &quot;Take over the identity key...&quot;, and type the
+<li>On B, open Settings &gt; Relay &amp; identity, choose &quot;Take over the identity key...&quot;, and type the
 recovery phrase. B now says it holds the identity key: &quot;Link a device&quot;, &quot;Replace identity
 key...&quot; and the profile card are available there. A keeps its copy.</li>
 </ol>
@@ -137,7 +138,7 @@ them replaces it.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/identity-key-backup.md">rim-ui/docs/identity-key-backup.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/identity-key-backup.md">rim-ui/docs/identity-key-backup.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

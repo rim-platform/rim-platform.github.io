@@ -60,12 +60,12 @@
 <li><a href="#group-key">Key (7)</a></li>
 <li><a href="#group-device">Device (7)</a></li>
 <li><a href="#group-relay">Relay (2)</a></li>
-<li><a href="#group-other">Other (65)</a></li>
+<li><a href="#group-other">Other (67)</a></li>
 </ol>
 </details></aside>
     <main id="content" class="prose">
 <h1>Mutation</h1>
-<p class="lede">152 mutations, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
+<p class="lede">154 mutations, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
 <input id="filter" class="search" type="search" placeholder="Filter fields by name" aria-label="Filter fields by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <section data-group>
@@ -872,7 +872,7 @@ contacts and blocks on this relay.</p>
 </section>
 </section>
 <section data-group>
-<h2 id="group-other">Other <span class="faint">65</span></h2>
+<h2 id="group-other">Other <span class="faint">67</span></h2>
 <section class="entry" id="logout" data-name="logout">
 <h3><code>logout</code></h3>
 <div class="sig">logout: <a href="scalars.html#Boolean">Boolean</a>!</div>
@@ -1550,13 +1550,33 @@ whether one was stored. <code>FORBIDDEN</code> for a person from another server.
 </div>
 
 </section>
+<section class="entry" id="saveProject" data-name="saveProject">
+<h3><code>saveProject</code></h3>
+<div class="sig">saveProject(project: <a href="inputs.html#ProjectInput">ProjectInput</a>!, editedAt: <a href="scalars.html#DateTime">DateTime</a>!): <a href="objects.html#SaveProjectAnswer">SaveProjectAnswer</a>!</div>
+<div class="desc"><p>Save one of the signed-in person&#39;s projects, edited at <code>editedAt</code> on their device. The
+stored project is kept instead when its <code>editedAt</code> is later, a deleted one included, an
+<code>editedAt</code> later than the server&#39;s clock counting as the clock; <code>stored</code> says which.
+<code>VALIDATION</code> names the check a project fails, and refuses a save past the limits;
+<code>FORBIDDEN</code> for a person from another server.</p>
+</div>
+
+</section>
+<section class="entry" id="deleteProject" data-name="deleteProject">
+<h3><code>deleteProject</code></h3>
+<div class="sig">deleteProject(id: <a href="scalars.html#ID">ID</a>!, editedAt: <a href="scalars.html#DateTime">DateTime</a>!): <a href="objects.html#SaveProjectAnswer">SaveProjectAnswer</a>!</div>
+<div class="desc"><p>Delete one of the signed-in person&#39;s projects, deleted at <code>editedAt</code> on their device, by
+the same rule as <a href="mutation.html#saveProject"><code>saveProject</code></a>: the deletion is kept until an edit made later replaces
+it. <code>FORBIDDEN</code> for a person from another server.</p>
+</div>
+
+</section>
 </section>
 
     </main>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>9eef1d5</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 <script>
 (() => {

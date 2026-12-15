@@ -43,7 +43,7 @@
     <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ol>
 <li><a href="#make-home-your-own">Make Home your own</a></li>
-<li><a href="#the-boxes">The boxes</a><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#channel">Channel</a></li><li><a href="#direct-messages">Direct messages</a></li><li><a href="#quick-actions">Quick actions</a></li></ol></li>
+<li><a href="#the-boxes">The boxes</a><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#channel">Channel</a></li><li><a href="#direct-messages">Direct messages</a></li><li><a href="#project">Project</a></li><li><a href="#quick-actions">Quick actions</a></li></ol></li>
 <li><a href="#editing-home">Editing Home</a></li>
 <li><a href="#what-each-device-keeps">What each device keeps</a></li>
 <li><a href="#two-devices">Two devices</a></li>
@@ -61,7 +61,7 @@ follows are in rim-server&#39;s <code>docs/home-layout.md</code>; this page is h
 <li>Open <strong>Home</strong>, the house at the top of the workspace rail.</li>
 <li>Choose <strong>Edit Home</strong>.</li>
 <li><strong>Add a box</strong>, such as a channel you watch, your direct messages, or buttons for the commands
-you run most. A Channel or Quick actions box asks for its settings first.</li>
+you run most. A Channel, Project or Quick actions box asks for its settings first.</li>
 <li>Drag a box by its header to put it in order, or use its <strong>⋯</strong> menu: <strong>Move up</strong> and <strong>Move
 down</strong>. <strong>Make full</strong> and <strong>Make half</strong> set how wide each one is.</li>
 <li>Choose <strong>Done</strong>. Your other devices show the same Home.</li>
@@ -79,7 +79,7 @@ nothing read.</p>
 </thead>
 <tbody><tr>
 <td>Getting started</td>
-<td>A short list of first things to try, each row a click away, and <strong>I&#39;m done with this</strong></td>
+<td>Up to three first steps that tick themselves off, an optional agent panel, <strong>More to try</strong> and <strong>I&#39;m done with this</strong>; it leaves Home once the steps are done</td>
 <td>everywhere</td>
 </tr>
 <tr>
@@ -118,14 +118,49 @@ nothing read.</p>
 <td>everywhere</td>
 </tr>
 <tr>
+<td>Project</td>
+<td>One project: its brief or note, and what is new</td>
+<td>everywhere; New session in the desktop app</td>
+</tr>
+<tr>
 <td>Quick actions</td>
 <td>1 to 6 buttons, each running a command you chose</td>
 <td>where the command runs</td>
 </tr>
 </tbody></table></div>
 <h3 id="getting-started">Getting started <a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h3>
-<p>Getting started is the first box of a new Home, full width. Each row runs a command, as a button on
-Home does:</p>
+<p>Getting started is the first box of a new Home, full width. It shows &quot;1 of 3 done&quot; and these steps,
+each ticked off by the app when it sees the thing happen:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Ticks when</th>
+<th>Button</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Your workspace</td>
+<td>You are in a workspace: one you created or joined (a direct space does not count)</td>
+<td><strong>Create a workspace</strong>, hidden where the workspace limit is reached, which the hint says instead</td>
+</tr>
+<tr>
+<td>Invite your team</td>
+<td>Only for a workspace you own. An invite was sent, the join link is on, or a second member is in.</td>
+<td><strong>Invite people</strong>, which opens that workspace&#39;s invite dialog</td>
+</tr>
+<tr>
+<td>Say hello</td>
+<td>You posted a message from this device, a message of yours is loaded, or you have saved a Home layout</td>
+<td><strong>Open #channel</strong>, the first channel of the workspace in view that is not archived; no button where there is none</td>
+</tr>
+</tbody></table></div>
+<p>The first step reads &quot;You created &lt;name&gt;&quot; or &quot;You&#39;re in &lt;name&gt;&quot; once done. A person who owns no
+workspace sees two steps, so &quot;of 3&quot; is &quot;of 2&quot;.</p>
+<p>In the desktop app an <strong>Optional</strong> panel sits under the steps and is not counted. It offers <strong>Add an
+agent</strong>, which starts connecting an agent, until a connected agent has been seen; then it says
+&quot;Your agent is connected&quot;.</p>
+<p><strong>More to try</strong> is folded away. Its rows, each running a command:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -134,14 +169,6 @@ Home does:</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>Say hello</td>
-<td>Opens the first channel under Channels in the workspace in view; shown only where it has a channel</td>
-</tr>
-<tr>
-<td>Give your coding agent a conversation</td>
-<td>Opens Settings &gt; Agents; the desktop app, shown second, or first where there is no Say hello</td>
-</tr>
-<tr>
 <td>Search and run anything</td>
 <td>Opens the search box, which finds messages and channels and runs commands; the hint shows its keystroke, except at phone width</td>
 </tr>
@@ -150,8 +177,12 @@ Home does:</p>
 <td>Opens Unreads</td>
 </tr>
 <tr>
+<td>Keep a piece of work together</td>
+<td>Opens Projects; only where the app offers Projects</td>
+</tr>
+<tr>
 <td>Add a tool beside the conversation</td>
-<td>Opens Settings &gt; Plugins</td>
+<td>Opens plugin discovery, with the workspace&#39;s recommendations and panels you can use</td>
 </tr>
 <tr>
 <td>Bring alerts into a channel</td>
@@ -166,11 +197,15 @@ Home does:</p>
 <td>Runs Edit Home</td>
 </tr>
 </tbody></table></div>
-<p><strong>I&#39;m done with this</strong> takes the box off Home and saves the layout, as <strong>Remove</strong> does. <strong>Add a
-box</strong> puts it back. A layout you saved before this box existed is left as it is.</p>
+<p>Once every counted step is done the box is no longer on Home. <strong>I&#39;m done with this</strong> takes it off
+sooner and saves the layout, as <strong>Remove</strong> does; Edit Home brings it back. A layout you saved before
+this box existed is left as it is.</p>
+<p>The <strong>Invite your team</strong> card at the top of an empty channel, shown to the workspace&#39;s owners, hides
+itself by the same signal: once someone is invited it is gone. <strong>Hide</strong> on the card keeps it away
+for that workspace on this device.</p>
 <p><strong>Add a box</strong> doesn&#39;t list a box the device can&#39;t run: the web app leaves out Your agents&#39; runs
 and Agent sessions. A saved layout that already holds one still shows it, with its reason.</p>
-<p>Channel and Quick actions can be on Home more than once, each with its own settings; the other
+<p>Channel, Project and Quick actions can be on Home more than once, each with its own settings; the other
 boxes once.</p>
 <h3 id="channel">Channel <a class="anchor" href="#channel" aria-label="Link to this section">#</a></h3>
 <p>A channel box is named after its channel and workspace, such as &quot;#deploys in Platform&quot;. It reads
@@ -186,18 +221,39 @@ which takes the box off Home on every device.</p>
 <h3 id="direct-messages">Direct messages <a class="anchor" href="#direct-messages" aria-label="Link to this section">#</a></h3>
 <p>The latest conversations of the direct messages list, from what that list already loads, each
 with its unread count. A row opens its conversation; nothing is marked read.</p>
+<h3 id="project">Project <a class="anchor" href="#project" aria-label="Link to this section">#</a></h3>
+<p>A project box is named after its project and shows, in one line, the brief the project&#39;s agent
+gave today, as plain text, or else the headline of the newest handoff note (Next, else Open, else
+Done), or &quot;No brief or note yet.&quot; Under it come what is new in the project&#39;s channels, such as &quot;2
+mentions, 22 new messages&quot;, or &quot;Nothing new&quot;, and the buttons: <strong>Read brief</strong> when the project
+keeps a brief, otherwise <strong>Open project</strong>, which open the project&#39;s page, and <strong>New session</strong> in
+the desktop app, which starts one in the project. A chip in the header says what needs you:
+<strong>Needs you</strong> when a session of the project waits for an answer, <strong>Working</strong> while a session
+runs a turn or a brief is being made, and <strong>Brief ready</strong> for a brief you have not yet seen on
+the project&#39;s page. A full-width box shows the brief&#39;s start and the note, with the fields that
+have text, side by side.</p>
+<p>Showing a project box marks nothing read and reads no messages for an agent. A project is kept on
+one device, so the layout holds only which project a box shows, never its name, channels or text.
+On a device without the project the box is one line, &quot;This project isn&#39;t on this device.&quot;, with
+<strong>Don&#39;t show on this device</strong>, which hides it there only, and <strong>Remove</strong>, which takes it off Home
+on every device. Deleting a project takes its boxes off Home. A project can be on Home more than
+once, and the box asks which project when you add it, or offers <strong>New project…</strong> when this device
+has none.</p>
 <h3 id="quick-actions">Quick actions <a class="anchor" href="#quick-actions" aria-label="Link to this section">#</a></h3>
 <p>Each button runs its command as a click in the command palette does: a command that asks for
 confirmation still asks, and its outcome shows as it would from the palette. The commands offered
 are those a key can be bound to, with optional arguments as for a personal keybind: a server
-command&#39;s in the same fields as Settings &gt; Keybinds, with a required one left empty asked for when
-the button is pressed, and a plugin command&#39;s, or saved arguments the fields cannot show, as a
-JSON object of at most 4096 bytes. Saved arguments are used as given, as a keybind&#39;s are. Edit Home is never one of them. A command not offered on this device,
-such as one of a plugin that isn&#39;t installed here or one that needs the desktop app, is a
-disabled button with the reason beneath it.</p>
-<p>Until you change it, Home shows today&#39;s default: Waiting for you, Mentions and replies, Unread,
-Your agents&#39; runs where agents are connected, and Agent sessions in the desktop app. The default comes from the app and is not
-saved: opening Home saves nothing, and your first Done is what saves a layout to your account.</p>
+command&#39;s in the same fields as Settings &gt; Keyboard &amp; shortcuts, with a required one left empty
+asked for when the button is pressed, and a plugin command&#39;s, or saved arguments the fields cannot
+show, as a JSON object of at most 4096 bytes. Saved arguments are used as given, as a keybind&#39;s are.
+Edit Home is never one of them. A command not offered on this device, such as one of a plugin that
+isn&#39;t installed here or one that needs the desktop app, is a disabled button with the reason beneath
+it.</p>
+<p>Until you change it, Home shows the default layout, in this order: Getting started (full width),
+then Waiting for you, Mentions and replies and Unread, then Your agents&#39; runs where agents are
+connected and Agent sessions in the desktop app (each half width). The default comes from the app
+and is not saved: opening Home saves nothing, and your first Done is what saves a layout to your
+account.</p>
 <p>The workspace filter above the boxes still limits every box to one workspace while Home is open.</p>
 <h2 id="editing-home">Editing Home <a class="anchor" href="#editing-home" aria-label="Link to this section">#</a></h2>
 <p>Edit Home, on Home or in the command palette, turns each box into one you can change:</p>
@@ -217,7 +273,7 @@ messages or conversations is 3, 5 or 10.</li>
 <li><strong>Remove</strong>, also its own ✕ on each box, takes it off Home. A box this device can&#39;t run asks
 first, since it is removed from every device.</li>
 <li><strong>Add a box</strong> lists the boxes that can be added: a panel beside the boxes, or a sheet in a
-narrow window. Adding a Channel or Quick actions box opens its settings first, and Cancel
+narrow window. Adding a Channel, Project or Quick actions box opens its settings first, and Cancel
 there adds nothing.</li>
 <li><strong>Done</strong> saves, <strong>Cancel</strong> drops the changes, and <strong>Escape</strong> is Cancel, asking first when
 something changed. <strong>Reset to default</strong> asks first, then deletes your saved layout, so every
@@ -270,7 +326,7 @@ itself lives on your own server only.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/home.md">rim-ui/docs/home.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/home.md">rim-ui/docs/home.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

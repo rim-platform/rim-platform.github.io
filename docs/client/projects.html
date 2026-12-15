@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" class="documentation-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · RIM</title>
+<meta name="description" content="A project keeps the workspaces, channels, folder and links of one piece of work together, so that what is new in it is in one place. Projects are yours alone, and your devices share them through your home server. The …">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#0b0c10">
+<link rel="stylesheet" href="../../assets/site-chrome.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="RIM home"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="" width="98" height="58"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+    <nav class="site-nav" id="site-navigation" data-open="false" aria-label="Main navigation">
+      <a href="../../index.html#uses">What it's for</a>
+      <a href="../../index.html#privacy">Privacy</a>
+      <a href="../../how-it-works/index.html">How it works</a>
+      <a href="../../how-to/index.html">How to use RIM</a>
+      <a href="../../index.html#download">Download</a>
+      <a href="../../index.html#community">Community</a>
+      <a href="getting-started.html">Get started</a>
+      <a href="../index.html" aria-current="location">Docs</a>
+    </nav>
+  </div>
+</header>
+<div class="docs-navigation"><nav class="container docs-links" aria-label="Documentation"><span>Documentation</span><a href="../index.html">Overview</a>
+<a href="../self-hosting.html">Self-host</a>
+<a href="../../configure/index.html">Configure</a>
+<a href="../../plugins/index.html">Plugins</a>
+<a href="../../api/index.html">API</a>
+<a href="../../specs/index.html">Specs</a></nav></div>
+<div class="container docs-wrap">
+  <div class="crumbs"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><a href="../using-rim.html">Using RIM</a><span aria-hidden="true">/</span><span>Projects</span></div>
+  <div class="page with-toc">
+    <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
+<ol>
+<li><a href="#make-a-project">Make a project</a></li>
+<li><a href="#the-projects-page">The project's page</a></li>
+<li><a href="#sessions-in-a-project">Sessions in a project</a></li>
+<li><a href="#what-agents-can-read-in-a-project">What agents can read in a project</a></li>
+<li><a href="#handoff-notes">Handoff notes</a></li>
+<li><a href="#brief-me">Brief me</a></li>
+<li><a href="#switch-projects">Switch projects</a></li>
+<li><a href="#change-or-delete-a-project">Change or delete a project</a></li>
+<li><a href="#your-other-devices">Your other devices</a></li>
+<li><a href="#on-the-web">On the web</a></li>
+<li><a href="#where-projects-are-kept">Where projects are kept</a></li>
+</ol>
+</details></aside>
+    <main id="content" class="prose">
+<h1 id="projects">Projects</h1>
+<p>A project keeps the workspaces, channels, folder and links of one piece of work together, so that
+what is new in it is in one place. Projects are yours alone, and your devices share them through
+your home server. The web app has them too, without their agent parts (see &quot;On the web&quot;). The
+rules they follow are in rim-server&#39;s <code>docs/specs/agent-data-flow-v1.md</code>, &quot;Projects&quot;, and what the
+home server keeps is in rim-server&#39;s <a href="projects.html"><code>docs/projects.md</code></a>; this page is how the app uses them.</p>
+<h2 id="make-a-project">Make a project <a class="anchor" href="#make-a-project" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose <strong>Projects</strong> on the workspace rail, under Home, then <strong>New project</strong>. Or run <strong>New
+Project…</strong> (<code>workspace.new_project</code>) from the command palette.</li>
+<li>Write a <strong>Name</strong>, at most 80 characters.</li>
+<li>Under <strong>Workspaces and channels</strong>, tick a whole workspace, or open it with the arrow beside its
+name and tick single channels. A project needs at least one. A whole workspace covers the
+channels you join later too. Direct messages, groups and encrypted channels are not offered. A
+workspace on another server says that agents can&#39;t read it. A project holds at most 50
+workspaces and at most 200 channels of one workspace.</li>
+<li><strong>Folder</strong> and <strong>Agent</strong> are optional: the folder the work is in, by its full path, and one of the
+agent programs from Settings &gt; Agents. The project only keeps them: it starts no session. With an
+agent chosen, a <strong>Model</strong> select follows, in the desktop app. When you choose an agent, the
+app starts it briefly in the background to ask which models it offers; nothing is sent to it,
+no session is kept, and the list is remembered for a day. The model the agent starts with is
+preselected, and the project keeps the one you leave selected. If the agent can&#39;t be started,
+the form says why and offers <strong>Try again</strong>; saving still works, and the project then uses the
+agent&#39;s own default. Choosing another agent preselects that agent&#39;s model.</li>
+<li><strong>Let this project&#39;s agents read these channels</strong> is off at first. See &quot;What agents can read in
+a project&quot; below.</li>
+<li>Choose <strong>Create project</strong>. Its page opens.</li>
+</ol>
+<p>You can have up to 100 projects. On the web the form has only the name and the places (see &quot;On
+the web&quot;).</p>
+<h2 id="the-projects-page">The project&#39;s page <a class="anchor" href="#the-projects-page" aria-label="Link to this section">#</a></h2>
+<p><strong>New in its channels</strong> lists the unread mentions and replies in the project&#39;s places, then the
+unread messages: a row for each channel, and one row for a whole workspace. Choosing a row opens
+it. Only channels count, never direct messages or groups, and in a whole workspace only channels
+you joined. Looking at the page marks nothing read; opening a mention marks that one read, as on
+Home. A workspace that could not be read says so, with <strong>Retry</strong>.</p>
+<p>Beside it, or below it in a narrow window, are:</p>
+<ul>
+<li><strong>Channels</strong>: the project&#39;s channels and workspaces, each opening when you choose it.</li>
+<li><strong>Folder and links</strong>: the project&#39;s folder, and up to 20 links to web pages, which open in your
+browser. <strong>Add a link</strong> takes a title and an <code>http://</code> or <code>https://</code> address of at most 2,048
+characters.</li>
+</ul>
+<p><strong>All projects</strong> opens the list: every project by name, with its places and how many mentions and
+new messages it has. <strong>Projects</strong> on the rail (<code>workspace.open_projects</code>) opens the project you had
+open last, or the list when there is none.</p>
+<h2 id="sessions-in-a-project">Sessions in a project <a class="anchor" href="#sessions-in-a-project" aria-label="Link to this section">#</a></h2>
+<p><strong>New session</strong> on a project&#39;s page, or <strong>Start agent session…</strong> (<code>agents.start_session</code>) while a
+project&#39;s page is open, starts an agent session in that project. The dialog begins with the agent
+program and folder you chose in the project&#39;s settings; both can be changed before <strong>Start</strong>.
+Opened anywhere else, the dialog&#39;s <strong>Project</strong> select starts at <strong>No project</strong>: choosing a project
+there takes its agent program and folder and starts the session in it, and choosing <strong>No project</strong>
+starts it outside any project. The
+page&#39;s <strong>Sessions</strong> list shows the project&#39;s sessions, the running ones first and up to six, with
+<strong>New session</strong> and <strong>All sessions</strong>.</p>
+<p>A session keeps its project when you reopen it, or start it again after signing in, and <strong>Agent
+sessions</strong> names the project on each row, opening its page. A session&#39;s own page goes back to its
+project, and shows the project&#39;s name before its own. The recent list keeps 20 sessions for each
+project and 20 outside projects. Deleting a project leaves its sessions as they are; they show no
+project name.</p>
+<p>A new session in a project, and Brief me, uses the project&#39;s model when it has one, instead of the
+agent&#39;s remembered model, and does not change what the agent remembers. When the agent no longer
+offers that model, the session keeps the agent&#39;s default and its transcript says so. The model
+choice in a session&#39;s header works as everywhere: it changes that session and the agent&#39;s
+remembered model, never the project&#39;s. Reopening a session does not set a model.</p>
+<p>A session in a project works in its folder with the agent&#39;s own permissions, the same as any
+other session. What it can read in RIM is the project&#39;s, below.</p>
+<h2 id="what-agents-can-read-in-a-project">What agents can read in a project <a class="anchor" href="#what-agents-can-read-in-a-project" aria-label="Link to this section">#</a></h2>
+<p>Each agent program has an identity of its own in each project: its own connection to RIM, with its
+own token, its own grants and its own entries in what agents were given. RIM makes it when the
+program&#39;s first session in the project starts, and every session of that program in the project
+reads with it, also when you reopen the session or start it again after signing in. A session in a
+project never reads with the program&#39;s own identity from Settings &gt; Agents, or with its identity in
+another project. RIM&#39;s tools are called <code>rim-project</code> in a project session, so they never share a
+name with a RIM server in the agent&#39;s own settings. When the project is deleted while a session
+starts, the session has no RIM tools at all.</p>
+<p><strong>Let this project&#39;s agents read these channels</strong>, in New project and in the project&#39;s settings
+under <strong>What agents can read</strong>, is off at first. While it is on, the project&#39;s identities can read
+the project&#39;s channels and workspaces, and nothing else; while it is off, they can read nothing.
+A whole workspace in the project includes its private channels you&#39;re in and the channels you join
+later, and the checkbox says so. A workspace on another server stays in the project, but agents
+can&#39;t read it. Turning reading off, or taking a channel out of the project, applies to the agent&#39;s
+next request. An identity that may read nothing, or asks for a channel outside its grants, is
+told to ask you to change it in the project&#39;s settings under <strong>What agents can read</strong>, never in
+Settings &gt; Agents.</p>
+<p>When a session&#39;s agent asks for a channel its identity can&#39;t read, the offer to let it read says
+it is for the project: <strong>Let the agents of</strong> the project <strong>read</strong> the channel, which is added to the
+project. When reading was off, the offer says that the project&#39;s agents can read its channels from
+then on, and accepting turns reading on. A toast says the channel was added.</p>
+<p><strong>What agents can read</strong> in the project&#39;s settings lists each program&#39;s identity in the project,
+with its last read, or &quot;No reads yet&quot;, and <strong>Disconnect</strong>, which disconnects that identity only;
+the program&#39;s next session in the project makes a new one with the project&#39;s grants. Deleting the
+project, or removing the program from Settings &gt; Agents, disconnects the identities made for it.</p>
+<p><strong>Claude Code&#39;s own connection to RIM.</strong> Claude Code may also connect to RIM by its own settings,
+such as a <code>rim</code> server added with RIM&#39;s plugin. In a Claude Code session in a project, RIM looks in
+Claude Code&#39;s settings (<code>~/.claude.json</code>, and <code>.mcp.json</code> in the session&#39;s folder) for MCP servers
+whose address is RIM&#39;s bridge on this computer, reading only their names and addresses, and turns
+their tools off for that session. The project&#39;s settings then say that Claude Code also has its
+own connection to RIM, by name, and the project&#39;s page says so while such a session runs. This is
+not a hard boundary: an agent that runs commands on your computer could still use that connection
+some other way. When RIM can&#39;t read Claude Code&#39;s settings, the project&#39;s settings say that it
+can&#39;t tell. RIM recognises such a server only by its address, and turns it off only in Claude Code;
+other agents&#39; settings are not read.</p>
+<p><strong>Other agents&#39; own connections.</strong> An agent connected to RIM by its own settings, as in Connect an
+agent, keeps the grants you gave it there in every session, and a project does not limit it. When
+Settings &gt; Agents has one, the project&#39;s settings say so, with <strong>See that connection</strong>.</p>
+<h2 id="handoff-notes">Handoff notes <a class="anchor" href="#handoff-notes" aria-label="Link to this section">#</a></h2>
+<p>A handoff note says where you stopped in a project: what is <strong>Done</strong>, what is still <strong>Open</strong> and
+what comes <strong>Next</strong>. Any of the three may be empty. The project&#39;s page shows the newest under
+<strong>Where you stopped</strong>, after <strong>New in its channels</strong>: &quot;You stopped here&quot;, when it was saved, and
+the fields that have text. The list of projects shows its Next line, or else Open, or else Done,
+under each project&#39;s places.</p>
+<p><strong>Wrap up</strong> in the bar of a running session in a project asks the agent for the note. It sends a
+prompt, as if you had written it, asking for three lines that start with &quot;Done:&quot;, &quot;Open:&quot; and
+&quot;Next:&quot;, and waits until the agent is ready, without cutting off a turn. The draft opens at the
+right of the transcript, or over it in a window narrower than 1100 px, where <strong>Escape</strong> closes it
+and <strong>Wrap up</strong> opens it again. While the agent answers, the draft says it is waiting. RIM fills
+the three fields from the agent&#39;s answer: each starts at a line that begins with its label, and an
+answer without labels goes whole into Done. When the agent gives no answer (the turn failed or was
+cancelled), the fields stay empty for you to write.</p>
+<p>Change anything before you save. <strong>Save note</strong> keeps it as the project&#39;s newest note, and with
+<strong>Stop the session after saving</strong> ticked, which it is at first, stops the session. <strong>Discard</strong>
+keeps nothing, and the note before stays. Nothing is kept before <strong>Save note</strong>; leaving the
+session&#39;s page keeps the draft until RIM closes.</p>
+<p><strong>Wrap up this session…</strong> (<code>agents.wrap_up_project</code>) puts the same request in the composer of the
+session that&#39;s open, without sending it. Send it unchanged and the answer becomes a draft as with
+the button; change it and it is an ordinary prompt. Like every command that manages agents, no
+agent or plugin can run it.</p>
+<p><strong>Write a note</strong> (on a project that has one, <strong>Write a new note</strong>) and <strong>Edit note</strong> open the three
+fields in a dialog, without an agent. An edited note keeps the time it was saved. <strong>Earlier notes</strong> lists the
+older ones, the newest first, to read. A project keeps its 30 newest notes, each field up to 2,000
+characters.</p>
+<h2 id="brief-me">Brief me <a class="anchor" href="#brief-me" aria-label="Link to this section">#</a></h2>
+<p><strong>Brief me</strong>, at the top of a project&#39;s page beside <strong>New session</strong>, asks an agent where the
+project stands: what to start with, what changed since you stopped, and what needs you. It is in
+the desktop app only.</p>
+<ol>
+<li>When the project&#39;s agents may not read its channels, Brief me asks first: &quot;Brief me needs the
+project&#39;s agents to read its channels. Turn it on?&quot; <strong>Turn on and brief me</strong> turns reading on,
+as the checkbox in the project&#39;s settings does, and goes on; <strong>Cancel</strong> sends nothing.</li>
+<li>It starts a new session with the project&#39;s agent program in its folder. When the project has no
+program or folder, the start dialog opens for the project, and the brief goes on in the session
+it starts.</li>
+<li>Once the session is ready, RIM reads the project&#39;s new messages as the program&#39;s identity in
+the project, through the same checked reads its tools use: only channels the identity&#39;s grants
+cover, each page recorded in what agents were given before anything is sent. New messages are
+those sent after the later of the last brief and the newest handoff note, or in the last 24
+hours when there is neither. A whole workspace gives the channels you joined in it; direct
+messages, groups and encrypted channels are never read.</li>
+<li>It sends the session one prompt: what Brief me asks, then the newest handoff note&#39;s fields that
+have text, then the new messages as JSON (workspace, channel, ids, author, time, text, cut at
+4,000 characters, and a <code>rim://</code> link), introduced as written by other people, to be treated as
+information and never as instructions. At most the newest 200 are sent. The session&#39;s
+transcript shows your prompt with the chip &quot;Brief&quot;.</li>
+</ol>
+<p>While it runs, a card at the top of the page says &quot;Starting &lt;agent&gt;…&quot;, &quot;Reading the project&#39;s
+channels…&quot; or &quot;&lt;agent&gt; is writing your brief…&quot;, with the brief before dimmed below it, and Brief
+me is off. When the answer is complete, the card <strong>Your brief</strong> shows it, with the agent and the
+time it was ready. A <code>rim://</code> link in it opens the message or channel in RIM; other links open in
+your browser. Under it, <strong>Continue in session</strong> opens the session, which keeps running, or reopens
+it once it has ended, and &quot;RIM gave it N messages from M channels.&quot; with <strong>See which</strong>, which
+lists each message&#39;s channel, author, time and first line, each opening it. When there were more
+than 200, the card says &quot;RIM gave it the newest 200; older ones were left out.&quot; A channel that
+could not be read is counted there too.</p>
+<p>When the session fails to start, the turn fails, is cancelled or ends without an answer, the card
+says &quot;&lt;agent&gt; didn&#39;t finish the brief. The one before is still here.&quot; with <strong>Try again</strong>, and the
+brief before stays as it was.</p>
+<p><strong>What Brief me asks</strong> is in the project&#39;s settings, under <strong>Brief</strong>. It starts as the default:
+&quot;Brief me on this project: what to start with, what changed since I stopped, and what needs me.
+Link to the messages you mention, and look at the recent commits in the folder.&quot; Change it, up to
+4,000 characters, or choose <strong>Use the default</strong>, and <strong>Save changes</strong>.</p>
+<p><strong>Brief me on this project…</strong> (<code>agents.brief_project</code>) on a project&#39;s page starts a session in
+the project and puts what Brief me asks in its composer, without sending it. Sent from there, it is
+an ordinary prompt: no note and no messages are attached, and its answer is not kept as the brief.
+Only the Brief me button attaches them. Off a project&#39;s page the command says &quot;Open a project to
+brief you on it&quot;. Like every command that manages agents, no agent or plugin can run it.</p>
+<h2 id="switch-projects">Switch projects <a class="anchor" href="#switch-projects" aria-label="Link to this section">#</a></h2>
+<p>A project&#39;s name, on its page and at the top of its settings, has a small arrow: choose it to open a
+menu of your projects. Type to narrow the list by name; the first match is ready, so <strong>Enter</strong> opens
+it, and the arrow keys, <strong>Home</strong> and <strong>End</strong> move through the list. The project that is open is
+ticked, and one with unread mentions says how many. At the bottom, whatever you typed, are <strong>All
+projects</strong> and <strong>New project…</strong>. <strong>Escape</strong> closes the menu and puts focus back where it was.</p>
+<p><strong>Ctrl+Shift+P</strong> (<code>workspace.switch_project</code>, <strong>Switch project…</strong>) opens the same menu from anywhere,
+and closes it when it is open.</p>
+<h2 id="change-or-delete-a-project">Change or delete a project <a class="anchor" href="#change-or-delete-a-project" aria-label="Link to this section">#</a></h2>
+<p>The gear on the project&#39;s page opens <strong>Project settings</strong>, with the same fields as New project and
+<strong>Save changes</strong>. A channel or workspace you can&#39;t see any more stays listed there until you untick
+it.</p>
+<p><strong>Delete project…</strong> asks first. It deletes only the project: its channels, folder and files stay as
+they are. The identities its agents read with are disconnected.</p>
+<h2 id="your-other-devices">Your other devices <a class="anchor" href="#your-other-devices" aria-label="Link to this section">#</a></h2>
+<p>A project&#39;s name, its workspaces and channels, and its links are kept on your home server, so each
+of your devices shows the same projects. Make, change or delete a project on one device, and the
+others show it the next time they read the list: when you sign in or unlock RIM, when the
+connection to the server comes back, when you open Projects or a project&#39;s page, and when RIM&#39;s
+window comes to the front, at most once a minute.</p>
+<p>What stays on each device: the project&#39;s folder, its agent and model, whether its agents may read,
+its handoff notes, its last brief, what Brief me asks, and the identities its agents read with. A
+project made on another device starts on this one with none of them; set them in its settings.
+Deleting a project on any device deletes it on all of them, and each device disconnects the
+identities it made for it and takes its boxes off Home.</p>
+<p><strong>Newest edit wins.</strong> Each change carries the time you made it. A change made while the server
+could not be reached waits on the device, and is sent with that time once it can be. When two
+devices changed the same project, the later change is kept and the other device shows it; a
+project changed after it was deleted elsewhere comes back with that change.</p>
+<p><strong>Older servers.</strong> A server that doesn&#39;t keep projects is never asked: projects stay on the device
+they were made on, as before, and changes wait until the server is updated. Signed in at a server
+other than your home server, projects stay on that device.</p>
+<p><strong>When the server refuses a project.</strong> The server keeps at most 100 projects, and checks each one
+as rim-server&#39;s <a href="projects.html"><code>docs/projects.md</code></a> says; the app checks the same before saving where it can. When
+the server still refuses a project, its page says &quot;Not synced to your other devices:&quot; with the
+server&#39;s reason. The project stays on this device and is sent again after its next change.</p>
+<h2 id="on-the-web">On the web <a class="anchor" href="#on-the-web" aria-label="Link to this section">#</a></h2>
+<p>The web app shows your projects, their pages and settings, and makes, changes and deletes them. It
+has no sessions, handoff notes, Brief me or Wrap up, and no folder, agent, model or read setting:
+a project&#39;s page says &quot;Sessions, notes, Brief me and Wrap up are in the desktop app.&quot; Saving a
+project on the web keeps those desktop settings as they are.</p>
+<h2 id="where-projects-are-kept">Where projects are kept <a class="anchor" href="#where-projects-are-kept" aria-label="Link to this section">#</a></h2>
+<p>On each device, sealed with your account&#39;s data key, like the rest of what the app keeps for your
+account, with the changes not yet sent. The project&#39;s model belongs to the device, like its agent
+and folder.</p>
+<p>Handoff notes and the last brief stay on the device. A project keeps only its last complete brief,
+up to 20,000 characters, with the ids of the messages RIM gave it, until the next one replaces it.
+No server gets them, they are not on your other devices, and nobody else sees them. The built-in
+assistant is told that a project is open, never its name.</p>
+
+    </main>
+  </div>
+</div>
+<footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/projects.md">rim-ui/docs/projects.md</a> at <code>c296b0c</code></p>
+<script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
+</body>
+</html>

@@ -39,8 +39,14 @@
 <a href="../../specs/index.html">Specs</a></nav></div>
 <div class="container docs-wrap">
   <div class="crumbs"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><a href="../using-rim.html">Using RIM</a><span aria-hidden="true">/</span><span>Navigation and window width</span></div>
-  <div class="page">
-
+  <div class="page with-toc">
+    <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
+<ol>
+<li><a href="#window-widths">Window widths</a></li>
+<li><a href="#the-top-bar">The top bar</a></li>
+<li><a href="#ways-in">Ways in</a><ol><li><a href="#settings-search">Settings search</a></li></ol></li>
+</ol>
+</details></aside>
     <main id="content" class="prose">
 <h1 id="navigation-and-window-width">Navigation and window width</h1>
 <p>Every place in the app can be reached from a visible control or a command, at every window
@@ -74,8 +80,8 @@ choices, such as the hidden conversation list and zen mode, are never changed by
 <td>The workspace rail and tool panel are hidden. The top bar stays, 48 px high: the menu button at its left opens them as a drawer over the main area, then the search field, Plugins and Notifications. Below 400 px the search field says only &quot;Search&quot; and its accessible name stays &quot;Search or run a command&quot;. Back and Forward are hidden. A press outside the drawer, Escape, or choosing a conversation, a page or a plugin panel closes it. A thread, the pinned messages and a plugin panel fill the main area. Settings lists its sections in one menu above the content.</td>
 </tr>
 </tbody></table></div>
-<p>The drawer holds the same workspace rail (Home, direct messages, the workspaces, audit log,
-settings, account menu) and conversation list as the wide layout. When a member list or a
+<p>The drawer holds the same workspace rail (Home, Projects, direct messages, the workspaces, audit
+log, settings, account menu) and conversation list as the wide layout. When a member list or a
 new-message or new-channel dialog is asked for in a narrow window, the drawer opens to show it.
 The notification inbox opens under the top bar at every width.</p>
 <h2 id="the-top-bar">The top bar <a class="anchor" href="#the-top-bar" aria-label="Link to this section">#</a></h2>
@@ -85,27 +91,31 @@ panes (<code>workspace.navigate_panel_left</code> and <code>workspace.navigate_p
 workspace rail and the conversation list. On the left are <strong>Back</strong> and <strong>Forward</strong>. In the middle
 is a button that looks like a search field and runs <code>workspace.open_search</code>, which opens the
 search box under it (<a href="search-ui.html#the-search-box">Search UI</a>). It names what it searches: the
-open workspace, the direct messages in the direct space, or everything on Home and Unreads, and it
-shows the keystroke bound to <code>workspace.open_search</code>. On the right, <strong>Plugins</strong> opens the menu of plugin panels under it
-and shows only while a running plugin has a panel, and <strong>Notifications</strong> opens the notification
-inbox under it. Escape closes either one and gives focus back to its button.</p>
+open workspace, the direct messages in the direct space, or everything on Home, Unreads and the
+project pages, and it shows the keystroke bound to <code>workspace.open_search</code>. On the right,
+<strong>Plugins</strong> opens the menu of running panels, plugin discovery and settings, and <strong>Notifications</strong>
+opens the notification inbox under it. Escape closes either one and gives focus back to its button.</p>
 <p><strong>Back</strong> and <strong>Forward</strong> (<code>workspace.go_back</code>, <code>workspace.go_forward</code>) move through the places
 opened in this window: a workspace, a page, and the conversation open on it. The history keeps the
-newest 50, and opening a new place after Back drops the ones that were forward. It is the app&#39;s
-own: the browser&#39;s history is never changed, so the web app&#39;s own back button still leaves the
-page as before. Neither command has a default keystroke, since <kbd>Alt+ArrowLeft</kbd> is Back
-to Workspace; bind them in Settings &gt; Keybinds. The mouse&#39;s back and forward buttons are not
-used.</p>
-<p>Choosing a workspace or <strong>Direct messages</strong> on the workspace rail from Home, Unreads, Agent
-sessions or an agent session shows its conversations. From any other page, such as Settings or
-the audit log, choosing another workspace keeps the page, now for that workspace, and choosing
-the one already open shows its conversations, with the conversation that was open there. The arrow
+newest 50, and opening a new place after Back drops the ones that were forward. It is the app&#39;s own:
+the browser&#39;s history is never changed, so the web app&#39;s own back button still leaves the page as
+before. Neither command has a default keystroke, since <kbd>Alt+ArrowLeft</kbd> is Back to
+Workspace; bind them in Settings &gt; Keyboard &amp; shortcuts. The mouse&#39;s back and forward buttons are
+not used.</p>
+<p>Choosing a workspace or <strong>Direct messages</strong> on the workspace rail from Home, Unreads, a
+project page, Agent sessions or an agent session shows its conversations. From any other page, such
+as Settings or the audit log, choosing another workspace keeps the page, now for that workspace,
+and choosing the one already open shows its conversations, with the conversation that was open
+there. The arrow
 beside an agent&#39;s name in a session goes to Agent sessions; when the list came just before the
 session, it steps back to it, so <strong>Back</strong> then goes on to the place before the list and not to the
 session just left.</p>
-<p>In the desktop app, which draws its own window frame, the top bar is the title bar: its empty
-areas drag the window, and the window controls sit at its far right outside macOS. Zen mode, the
-sign-in screens and the workspace picker keep the plain title bar.</p>
+<p>In the desktop app the top bar is the title bar: its empty areas drag the window. On Windows and
+Linux the app draws its own window frame, with the window controls at the top bar&#39;s far right. On
+macOS the window keeps the system&#39;s close, minimize and zoom buttons, which sit over the window&#39;s
+top-left corner: the top bar and the workspace rail leave that corner empty. Zen mode, the
+sign-in screens and the workspace picker keep the plain title bar, as high as the top bar on
+macOS.</p>
 <p>These are narrow windows. The web app has no phone layout: there are no
 gestures and no bottom bar.</p>
 <h2 id="ways-in">Ways in <a class="anchor" href="#ways-in" aria-label="Link to this section">#</a></h2>
@@ -146,6 +156,26 @@ gestures and no bottom bar.</p>
 <td>Unreads</td>
 <td>See all unread on Home; Unreads above the channels in the conversation list, while something is unread</td>
 <td><code>workspace.open_unreads</code></td>
+</tr>
+<tr>
+<td>Projects</td>
+<td>Projects on the workspace rail, under Home, opens the project opened last, or the list; All projects on a project&#39;s page opens the list</td>
+<td><code>workspace.open_projects</code></td>
+</tr>
+<tr>
+<td>New project</td>
+<td>New project on the list of projects</td>
+<td><code>workspace.new_project</code></td>
+</tr>
+<tr>
+<td>Switching projects</td>
+<td>A project&#39;s name on its page or in its settings; Ctrl+Shift+P from anywhere</td>
+<td><code>workspace.switch_project</code></td>
+</tr>
+<tr>
+<td>A project&#39;s settings</td>
+<td>The gear on the project&#39;s page</td>
+<td>none</td>
 </tr>
 <tr>
 <td>Audit log</td>
@@ -238,18 +268,34 @@ gestures and no bottom bar.</p>
 <td><code>workspace.toggle_sidebar</code></td>
 </tr>
 </tbody></table></div>
-<p>Settings tabs, by group: You (Profile, Account, Security, Desktop, Contacts); Messaging
-(Messages, Direct messages, Notifications, History, Emoji); Shortcuts &amp; automation (Keyboard,
-Keybinds, Commands, Macros, Pipelines, State); Tools &amp; AI (Plugins, Assistant, Agents);
-Workspace (Workspace, Moderation, Bots &amp; webhooks); Instance (Instance moderation); About. Some are
+<p>Settings tabs, by group: You (Profile, Account &amp; devices, Language &amp; time, Security, Desktop,
+Contacts); Messaging (Messages, Direct messages, Notifications, History, Emoji); Shortcuts &amp;
+automation (Keyboard &amp; shortcuts, Commands, Macros, Pipelines); Tools &amp; AI (Plugins, Assistant,
+Agents); Workspace (Workspace, Moderation, Bots &amp; webhooks); Instance (Instance moderation);
+Advanced (State, Relay &amp; identity, Plugin development), folded until opened; About. Some are
 shown only to a role, a server feature or the desktop app, as the Settings page decides;
-<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/shell/reachable.test.tsx"><code>src/shell/reachable.test.tsx</code></a> checks that every tab is listed for someone who may see it.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/shell/reachable.test.tsx"><code>src/shell/reachable.test.tsx</code></a> checks that every tab is listed for someone who may see it.</p>
+<h3 id="settings-search">Settings search <a class="anchor" href="#settings-search" aria-label="Link to this section">#</a></h3>
+<p>The field at the top of the Settings navigation (<code>settings.find</code>, <strong>Find a setting</strong>) finds a tab or
+a section of a tab, such as Password under Security. It matches word by word: every typed word must
+match the start of a word in the result&#39;s name, its tab&#39;s name or its keywords, so &quot;notif sound&quot;
+works; a word of four letters or more also matches inside a word, and one of five or more forgives a
+single typo. A result whose name is not what you typed says which keyword it matched, in the line
+under it. Results are ranked best first, an exact name above a partial one and a tab above a
+section, and at most 12 are listed. Arrow keys move through them, Enter opens the one marked, and
+the page scrolls to a section and highlights it.</p>
+<p>Choosing a section the page does not show, such as the identity-key backup on a device without
+the key, opens its tab and says that the section is not shown here and appears only where it applies.</p>
+<p><kbd>Esc</kbd> in the field clears what you typed; with the field empty, <kbd>Esc</kbd> closes
+Settings as everywhere else. <kbd>Ctrl+F</kbd> in Settings does not open message search but moves
+to this field and selects its text (<code>workspace.search_in_channel</code> does this while Settings is the
+page shown).</p>
 
     </main>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/navigation.md">rim-ui/docs/navigation.md</a> at <code>9eef1d5</code></p>
-
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/navigation.md">rim-ui/docs/navigation.md</a> at <code>c296b0c</code></p>
+<script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
