@@ -67,7 +67,7 @@ commands and their sensitivity, and rim-server&#39;s
 <li>The <strong>Assistant</strong> is built into RIM, uses your own AI provider key and answers in a panel
 (<kbd>Ctrl+Shift+A</kbd>). This page is about it.</li>
 <li><strong>Agents</strong> are programs on your computer, such as Claude Code or Codex, that you connect to RIM
-or that RIM starts, and they see only what you grant (<a href="agents.html">Connect an AI agent</a>).</li>
+or that RIM starts, and they see only what you grant (<a href="agents.html">Connect an agent</a>).</li>
 <li>Both are in the desktop app only, and RIM works the same without either.</li>
 </ul>
 <h2 id="what-it-is-and-is-not">What it is and is not <a class="anchor" href="#what-it-is-and-is-not" aria-label="Link to this section">#</a></h2>
@@ -163,7 +163,7 @@ approved&quot;, or &quot;Needs your approval&quot; before the first; its checkbo
 commands?</strong> (<strong>Grant Access</strong>). <strong>Revoke all grants</strong> takes back every plugin&#39;s approvals, after
 <strong>Revoke all the assistant&#39;s plugin approvals?</strong>. The assistant calls an approved command
 without asking each time, except a dangerous one, which it can only propose: it tells you, and
-you run it yourself in RIM. The command <strong>Settings: Assistant&#39;s Plugin Commands</strong> opens this
+you run it yourself in RIM. The command <strong>Settings: Assistant&#39;s plugin commands</strong> opens this
 section.
 <a href="../../plugins/index.html#using-a-plugin">Using a plugin</a> has the rest.</li>
 </ul>
@@ -274,7 +274,7 @@ has only <code>get_current_context</code> until you switch workspace or restart 
 text or keys.</p>
 <h2 id="agents-that-connect-to-rim">Agents that connect to RIM <a class="anchor" href="#agents-that-connect-to-rim" aria-label="Link to this section">#</a></h2>
 <p>Apart from the assistant, a program that runs on your computer with its own model provider, such
-as Claude Code, can ask to connect to the desktop app. <a href="agents.html">Connect an AI agent</a> walks
+as Claude Code, can ask to connect to the desktop app. <a href="agents.html">Connect an agent</a> walks
 through it step by step; this section has every detail. <strong>Settings &gt; Agents</strong> holds the switch,
 which is off by default. It is optional, and RIM works the same without it. The web app does not have it.</p>
 <ul>
@@ -288,13 +288,15 @@ connect</strong> or <strong>Don&#39;t connect</strong>. Closing the dialog or pr
 nobody answers expires after two minutes. After a refusal or an expiry, a new request is turned
 away for ten seconds. An account has to be unlocked for any of this, and locking it closes the
 dialog.</li>
-<li><strong>Connecting from the app.</strong> <strong>Connect an agent</strong> in the tab, or the <strong>Connect an Agent…</strong>
-command, connects a program without a code: you name it, RIM adds it with nothing granted, and
-shows the address, its token behind <strong>Show</strong>, and the setup for Claude Code, Codex, opencode,
-Gemini CLI, GitHub Copilot, Cursor, VS Code or any other MCP client, once. <strong>Done</strong> closes it and
-RIM forgets the token. While the switch is off, the dialog says so and connects nothing. No macro
-step, plugin or agent can run the command, and the web app does not have it (<a href="agents.html#connect-another-agent">Connect another
-agent</a>).</li>
+<li><strong>Connecting from the app.</strong> <strong>Add an agent</strong> in the tab, or the <strong>Connect an agent…</strong>
+command, opens a step-by-step window: the tool, whether RIM starts it or you run it, connecting
+it, what it reads, and whether it has connected. For a tool you run yourself, RIM adds it with
+nothing granted when it shows the address, its token behind <strong>Show</strong>, and the setup for Claude
+Code, Codex, opencode, Gemini CLI, GitHub Copilot, Cursor, VS Code or any other MCP client, once;
+RIM forgets the token when the window closes. Until the agent first reaches RIM it is listed as
+<strong>Setup not finished</strong>, and <strong>Finish setup</strong> gives it a new token. While the switch is off, the
+window says so and shows no token. No macro step, plugin or agent can run the command, and the
+web app does not have it (<a href="agents.html#connect-another-agent">Connect another agent</a>).</li>
 <li><strong>What a connected program gets.</strong> A token, once, which works for this account on this device
 only. It is listed as connected when it collects that token, and a program that doesn&#39;t within
 two minutes of your approval is not connected. RIM keeps only the token&#39;s hash. A server knows nothing about connected programs, and the
@@ -382,7 +384,7 @@ same whether a command isn&#39;t approved, its plugin changed or is turned off, 
 <li><strong>The record.</strong> <strong>What it was given</strong> lists what RIM handed to that program, what it asked to send
 or run and what it refused: when, which tool, which channel, how many messages and their ids, how a
 request to send ended, with the message&#39;s id if it went out, and which RIM or plugin command was run,
-asked for or suggested. It never holds a command&#39;s arguments or what it returned. <strong>What agents were given</strong> lists it
+asked for or suggested. It never holds a command&#39;s arguments or what it returned. The <strong>What agents were given</strong> command lists it
 for every program, including those since disconnected. It holds no message text and no search
 text. It stays on this device for 30 days. Each program has its own limits for each kind of
 entry: 2,000 that handed over messages, 1,000 requests that were asked, ran or were answered, 500
@@ -419,11 +421,11 @@ itself. In a terminal, run:</p>
 <pre><code class="language-sh">claude plugin marketplace add rim-platform/rim-ui --sparse .claude-plugin integrations/claude-code
 claude plugin install rim@rim-platform</code></pre>
 <p>Then type &quot;connect to RIM&quot; in Claude Code&#39;s chat. The steps, and how to add the plugin from a local
-checkout, are in <a href="agents.html#connect-claude-code">Connect an AI agent</a> and the
-<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/integrations/claude-code/README.md">plugin&#39;s README</a>.</p>
+checkout, are in <a href="agents.html#connect-claude-code">Connect an agent</a> and the
+<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/integrations/claude-code/README.md">plugin&#39;s README</a>.</p>
 <h2 id="next">Next <a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="agents.html">Connect an AI agent</a>: connecting Claude Code or another program on this computer.</li>
+<li><a href="agents.html">Connect an agent</a>: connecting Claude Code or another program on this computer.</li>
 <li><a href="commands-and-automation.html">Commands and automation</a>: sensitivity, the palette, macros and
 pipelines.</li>
 <li><a href="../../plugins/index.html">Plugins</a>: installing and trusting plugins, and approving their commands for the
@@ -439,7 +441,7 @@ confirmations and the AI-callable set.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/ai-agent.md">rim-ui/docs/ai-agent.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/ai-agent.md">rim-ui/docs/ai-agent.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

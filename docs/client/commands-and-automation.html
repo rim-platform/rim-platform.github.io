@@ -193,19 +193,19 @@ Workspace plugins, the registry&#39;s plugins this device has not installed, as 
 (<a href="../../plugins/index.html#workspace-registry">Workspace registry</a>). With one, the groups follow their best
 match.</p>
 <p>Each row shows where the command comes from (built in, plugin or yours), its category and its
-keybind. A command that needs an argument nothing around it fills, such as <strong>Kick Member</strong> (the
-member), <strong>Do Not Disturb</strong> (the mode) or <strong>Mark as Read</strong> with no conversation open, is listed and
+keybind. A command that needs an argument nothing around it fills, such as <strong>Kick member</strong> (the
+member), <strong>Pause notifications</strong> (the mode) or <strong>Mark as read</strong> with no conversation open, is listed and
 asks for it when run (see &quot;The argument form&quot; below). Left out are a command that needs a selected
-message, which the palette never has, such as <strong>Pin Message</strong>; a plugin command that needs arguments, which its plugin&#39;s
-panel runs, or a conversation while none is open; <strong>Archive Channel</strong> outside a channel that is not
-archived and <strong>Unarchive Channel</strong> outside an archived one. <strong>Leave Conversation</strong> and <strong>Archive Channel</strong> ask first, as the conversation&#39;s menu
+message, which the palette never has, such as <strong>Pin message</strong>; a plugin command that needs arguments, which its plugin&#39;s
+panel runs, or a conversation while none is open; <strong>Archive channel</strong> outside a channel that is not
+archived and <strong>Unarchive channel</strong> outside an archived one. <strong>Leave conversation</strong> and <strong>Archive channel</strong> ask first, as the conversation&#39;s menu
 does: &quot;Archive &lt;channel&gt;?&quot; always, &quot;Leave &lt;name&gt;?&quot; for a group or a private channel; a
 public channel, which you can join again, is left at once. Running a command closes the palette
-at once; a toast gives its title and the result&#39;s message on success, such as &quot;List Channels: 3
+at once; a toast gives its title and the result&#39;s message on success, such as &quot;List channels: 3
 channels found.&quot;, except for a command that opens or moves something in the app, which shows
 that instead, or &quot;&lt;title&gt;: &lt;message&gt;&quot; on failure, and a plugin command answers in its
 words.
-<strong>Search Messages</strong> run from the palette or a keybind without a <code>query</code> opens the full message
+<strong>Search messages</strong> run from the palette or a keybind without a <code>query</code> opens the full message
 search, as <strong>Search all messages</strong> in the search box does; with a <code>query</code>, such as a keybind&#39;s preset argument, or as a pipe stage,
 the server runs the search.</p>
 <p><strong>Pipes.</strong> Typing <kbd>|</kbd> locks the text before it as a stage: a command id, optionally
@@ -230,7 +230,7 @@ Home quick box (a server that does not list <code>command_initiator_ui</code> re
 and <code>keybind</code> for a key in a list. A control acts on what it shows: a sidebar
 row&#39;s menu on that row&#39;s conversation, a person&#39;s menu on that person, a notification&#39;s menu on
 its conversation, never on whatever happens to be open.</p>
-<p>A click asks for the same confirmation the palette asks for: <strong>Archive Channel…</strong> and <strong>Leave
+<p>A click asks for the same confirmation the palette asks for: <strong>Archive channel…</strong> and <strong>Leave
 channel…</strong> in a conversation&#39;s menu ask &quot;Archive &lt;channel&gt;?&quot; or &quot;Leave &lt;name&gt;?&quot;, as the
 palette does, and only once. A control with its own confirmation, such as the Kick, Ban, Change
 role, Time out and Delete messages dialogs or a member row&#39;s <strong>Remove</strong>, is that confirmation:
@@ -242,7 +242,7 @@ yet, such as <strong>Clear Timeout</strong>, <strong>Mute Conversation…</stron
 Topic…</strong> on an older server, the control does what it did before.</p>
 <h2 id="keybinds">Keybinds <a class="anchor" href="#keybinds" aria-label="Link to this section">#</a></h2>
 <p>A keybind runs one command, sometimes with fixed arguments. These are the default bindings of a
-new device:</p>
+new device. On macOS the app shows them with ⌘ (⇧⌘F for Ctrl+Shift+F), and ⌘ or Ctrl both work:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -260,7 +260,7 @@ new device:</p>
 </tr>
 <tr>
 <td><kbd>Ctrl+F</kbd></td>
-<td>Search in this conversation</td>
+<td>Search in this conversation; in Settings, go to the settings search</td>
 </tr>
 <tr>
 <td><kbd>Ctrl+Shift+F</kbd></td>
@@ -289,6 +289,10 @@ new device:</p>
 <tr>
 <td><kbd>Ctrl+Shift+K</kbd></td>
 <td>Jump to a conversation; with none named, opens the palette</td>
+</tr>
+<tr>
+<td><kbd>Ctrl+Shift+P</kbd></td>
+<td>Switch project: find a project by name and open it</td>
 </tr>
 <tr>
 <td><kbd>Ctrl+Shift+T</kbd></td>
@@ -351,8 +355,8 @@ Thread view, Conversation view, Panel (the rails, the tool panel and plugin pane
 palette. It works where its context has focus; a global one works everywhere. In a text field,
 keys that type a character and the editing chords stay with the field, unless a binding is made
 for that very context.</p>
-<p><strong>Settings → Keybinds</strong> lists every default binding (the server&#39;s and the active keyboard
-profile&#39;s), your bindings and this device&#39;s, grouped into Navigation, Chat, Panels, Agent,
+<p><strong>Settings → Keyboard &amp; shortcuts</strong> lists, first, every default binding (the server&#39;s and the active
+keyboard profile&#39;s), your bindings and this device&#39;s, grouped into Navigation, Chat, Panels, Agent,
 Plugins and Other, with &quot;Search keybinds...&quot; above them. Each row names its context: Global,
 Composer, Message list and so on.</p>
 <ul>
@@ -361,7 +365,7 @@ command and the context, then <strong>Save</strong>. For a server command with a
 field for each: the ones filled in are saved with the keybind, and a required one left empty is
 asked for when the key is pressed. A member or a conversation saved there keeps its workspace.
 Saved arguments are used as given, here and in a Home quick action, even for a command such as
-<strong>Create Channel</strong> whose dialog opens when none are saved, and &quot;Until tomorrow&quot; means 09:00
+<strong>Create channel</strong> whose dialog opens when none are saved, and &quot;Until tomorrow&quot; means 09:00
 tomorrow in your timezone, worked out when the command runs. The field records any keys, even ones already bound,
 and runs nothing while it has focus; <kbd>Escape</kbd> alone stops recording and keeps the
 earlier keys. Keys already bound in the chosen context show &quot;&lt;keys&gt; is used by &lt;command&gt;.
@@ -384,7 +388,7 @@ for this scope/context/keystroke&quot;. You can have up to 200.</li>
 <li>Bindings to plugin commands, to &quot;Open &lt;panel&gt;&quot; commands and to the app&#39;s own commands, such
 as Zen mode or the Vim switch, stay on this device and carry the <strong>This device</strong> tag. The rest
 are kept on the server and follow you to every device.</li>
-<li>On the desktop, <strong>Plugin Suggestions</strong> lists the keys turned-on plugins suggest that are not
+<li>On the desktop, <strong>Plugin suggestions</strong> lists the keys turned-on plugins suggest that are not
 bound yet; <strong>Assign</strong> binds one on this device.</li>
 </ul>
 <p><strong>A shortcut to a place.</strong> Hover a conversation in the list or a workspace in the rail, press
@@ -395,15 +399,16 @@ workspace&#39;s from the server, the active profile, then the server&#39;s defau
 holds is gone from the layers below, even while that binding is off. Workspace bindings are set
 by the workspace&#39;s Owner through the API; Settings has no form for them.
 <a href="keyboard.html#where-a-key-goes">Where a key goes</a> has the details.</p>
-<p><strong>Profiles.</strong> Settings → Keyboard picks the device&#39;s profile: Minimal, the plain defaults a new
-device starts with; Vim, the same with Vim mode on; or Mouse-friendly, which leaves Ctrl+R, B, E,
-D, L, Ctrl+Shift+Z and the Ctrl arrows to the browser and the text field. <strong>Export profile</strong> and
-<strong>Import profile</strong> share one (<a href="keyboard.html#keybind-profiles">Keybind profiles</a>).</p>
-<p><strong>Vim mode.</strong> The <strong>Vim mode</strong> switch in Settings → Keyboard, or the &quot;Toggle Vim Mode&quot; command,
-adds a modal layer: <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> move in normal mode, and
-a text field is insert mode (<a href="keyboard.html#vim-mode">Vim mode</a>).</p>
-<p><strong>The shortcuts panel.</strong> <kbd>?</kbd> outside a text field, <kbd>Ctrl+/</kbd>, or <strong>Show
-shortcuts</strong> in Settings → Keyboard opens &quot;Keyboard shortcuts&quot;. It lists every binding in force,
+<p><strong>Profiles.</strong> Settings → Keyboard &amp; shortcuts picks the device&#39;s profile: Minimal, the plain
+defaults a new device starts with; Vim, the same with Vim mode on; or Mouse-friendly, which leaves
+Ctrl+R, B, E, D, L, Ctrl+Shift+Z and the Ctrl arrows to the browser and the text field. <strong>Export
+profile</strong> and <strong>Import profile</strong>, under <strong>More</strong>, share one (<a href="keyboard.html#keybind-profiles">Keybind
+profiles</a>).</p>
+<p><strong>Vim mode.</strong> The <strong>Vim mode</strong> switch under <strong>More</strong> in Settings → Keyboard &amp; shortcuts, or the
+&quot;Toggle Vim mode&quot; command, adds a modal layer: <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>
+move in normal mode, and a text field is insert mode (<a href="keyboard.html#vim-mode">Vim mode</a>).</p>
+<p><strong>The shortcuts panel.</strong> <kbd>?</kbd> outside a text field, <kbd>Ctrl+/</kbd>, or <strong>Show shortcuts</strong>
+in Settings → Keyboard &amp; shortcuts opens &quot;Keyboard shortcuts&quot;. It lists every binding in force,
 grouped by context, with &quot;Vim normal mode&quot; while Vim is on, and &quot;Filter shortcuts...&quot; narrows it.</p>
 <h2 id="macros">Macros <a class="anchor" href="#macros" aria-label="Link to this section">#</a></h2>
 <p>A <strong>command</strong> is one action RIM or a plugin gives you. A <strong>macro</strong> is your own action, made of
@@ -415,7 +420,7 @@ kept on your home server for your account, and nobody else sees or runs them.</p
 share one), a <strong>Description</strong> and up to 20 <strong>Steps</strong>. Each step has a command, picked from a
 list you can search, grouped by category, with each command&#39;s description: the built-ins, the
 app&#39;s own commands and the commands of the plugins installed on this device. Macros, the
-commands that connect, answer and manage agents (<strong>Connect an Agent…</strong> among them), and Edit Home
+commands that connect, answer and manage agents (<strong>Connect an agent…</strong> among them), and Edit Home
 are not offered. Under the command is a
 field for each of its arguments. Fill one in to fix it, or tick <strong>Ask when I run it</strong> to be
 asked each time. A step that takes a channel also offers the workspace&#39;s public channels you
@@ -443,7 +448,7 @@ conversation or the selected message, can be left empty. <strong>Save</strong> s
 argument is neither fixed nor asked for, and the step says so. On the desktop, <strong>Build with AI</strong>
 turns a description into steps with their arguments filled in, which open in the form to check.</p>
 <p><strong>Running one.</strong> Run a macro from the palette, a key, a quick box, the play button on its row
-in Settings → Macros, <strong>Run Macro…</strong>, <code>/</code> in the composer, or <code>/macro &lt;title&gt;</code>, which finds it
+in Settings → Macros, <strong>Run macro…</strong>, <code>/</code> in the composer, or <code>/macro &lt;title&gt;</code>, which finds it
 whatever the letter case. The app runs it step by step, in the workspace, conversation and
 thread you are in when it starts:</p>
 <ul>
@@ -498,14 +503,14 @@ posts a welcome as a bot. A cooldown keeps it from running too often.</p>
 to five filters that must all match, and up to ten actions, each a command with arguments. It
 runs them as the person who created it.</p>
 <ul>
-<li><strong>Triggers</strong>: New Message, Message Updated, Message Deleted, Reactions Updated, Member Joined
-and Workspace State Changed. &quot;Scope to conversation ID (optional)&quot; limits the first four to
+<li><strong>Triggers</strong>: New message, Message updated, Message deleted, Reactions updated, Member joined
+and Workspace state changed. &quot;Scope to conversation ID (optional)&quot; limits the first four to
 one conversation.</li>
 <li><strong>Filters</strong>: &quot;Message contains pattern&quot;, a case-sensitive text match; &quot;Message from user&quot;, by
 user id; &quot;In conversation&quot;, by conversation id. A text filter never matches a message in an
 end-to-end encrypted DM or group, which the server cannot read.</li>
 <li><strong>Actions</strong> get the workspace as context, and the conversation for message and reaction
-triggers. Each action runs even when an earlier one failed. On the Member Joined trigger, an
+triggers. Each action runs even when an earlier one failed. On the Member joined trigger, an
 action can also post as a bot: see &quot;Post as bot&quot; below.</li>
 </ul>
 <p><strong>Where.</strong> Settings → Pipelines, which is not shown in Direct messages. <strong>New Pipeline</strong> opens
@@ -540,7 +545,7 @@ actions are not counted, and the toast is a warning when some did not run.</p>
 fires more than 10 times in 60 seconds is switched off, with &quot;Pipeline &quot;&lt;name&gt;&quot; suspended&quot;;
 the power button turns it back on. You can create 50 pipelines per workspace, and the page shows
 the server&#39;s own cap when it sets one.</p>
-<p><strong>Post as bot.</strong> With the Member Joined trigger, an Owner or Moderator on a server that has it
+<p><strong>Post as bot.</strong> With the Member joined trigger, an Owner or Moderator on a server that has it
 sees <strong>Post as bot</strong> beside <strong>Add action</strong>: a bot (active bots only), a channel (only that bot&#39;s;
 &quot;This bot is in no channels yet. Add it to one in Settings &gt; Bots &amp; webhooks.&quot; otherwise) and a text. It says
 plainly above them: &quot;Posted by the bot, without asking anyone, each time someone joins.&quot; The text
@@ -556,7 +561,7 @@ the bot&#39;s budget, which skip a welcome rather than queue it. The 10-firings 
 a rush of people joining can switch the pipeline off. The list then shows it as Disabled like any
 other, since the server keeps no reason, and only the creator&#39;s &quot;suspended&quot; notice, if they had the
 workspace open, says why. The power button turns it back on.</p>
-<p><strong>Example.</strong> &quot;Deploy failed&quot;: trigger New Message, scoped to the id of #deploys, with the filter
+<p><strong>Example.</strong> &quot;Deploy failed&quot;: trigger New message, scoped to the id of #deploys, with the filter
 &quot;Message contains pattern&quot; <code>FAILED</code>, a cooldown of 300 and the action <code>chat.search_messages</code>
 with <code>{&quot;query&quot;: &quot;FAILED&quot;}</code> (the Query field). Each failure posted to #deploys shows the pipeline&#39;s creator the
 firing, at most once in five minutes. The action&#39;s result is not shown anywhere, and an action
@@ -567,8 +572,8 @@ from one person. The lens button in the channel&#39;s header opens the picker: i
 lenses, with <strong>Clear lens</strong> while one is applied, and <strong>Create lens</strong> opens the editor, with a
 <strong>Name</strong>, a <strong>Match</strong> setting, conditions (Has Links, Has Attachments, Is Pinned, Author, Text
 Contains) and <strong>Share with channel members</strong>. A shared lens is listed for every member of the
-channel; only its creator edits or deletes it. In the command palette, <strong>Apply Lens…</strong> chooses a
-lens for the open channel, <strong>Clear Lens</strong> removes it and <strong>Toggle Channel Lenses</strong> shows or hides
+channel; only its creator edits or deletes it. In the command palette, <strong>Apply lens…</strong> chooses a
+lens for the open channel, <strong>Clear lens</strong> removes it and <strong>Toggle channel lenses</strong> shows or hides
 the picker.</p>
 <h2 id="workspace-state">Workspace state <a class="anchor" href="#workspace-state" aria-label="Link to this section">#</a></h2>
 <p>Workspace state is named values this workspace keeps, such as a release freeze switch or a
@@ -579,10 +584,10 @@ the agent use it through <code>state.get</code>, <code>state.list</code>, <code>
 and a pipeline can react when it changes. Plugins have no access to it. An entry belongs to one
 of two scopes: the workspace&#39;s, which every member reads and writes, or your own, which only you
 see.</p>
-<p>Settings → State shows it, outside Direct messages. <strong>Workspace</strong> and <strong>User</strong> switch between
-the workspace&#39;s scope and yours, and &quot;Filter by prefix...&quot; narrows the list. <strong>New entry</strong> asks
-for a <strong>Key</strong>, a <strong>Value (JSON)</strong> and a <strong>TTL (minutes, optional)</strong>, then <strong>Create</strong>; each entry
-can be edited and deleted, and shows when it expires.</p>
+<p>Settings → State, in the folded Advanced group, shows it, outside Direct messages. <strong>Workspace</strong> and
+<strong>User</strong> switch between the workspace&#39;s scope and yours, and &quot;Filter by prefix...&quot; narrows the list.
+<strong>New entry</strong> asks for a <strong>Key</strong>, a <strong>Value (JSON)</strong> and a <strong>TTL (minutes, optional)</strong>, then
+<strong>Create</strong>; each entry can be edited and deleted, and shows when it expires.</p>
 <ul>
 <li>A key starts with a lowercase letter, uses <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>_</code>, <code>:</code> and <code>-</code>, and ends with
 a letter or digit. Keys starting with <code>system.</code> belong to the server.</li>
@@ -607,7 +612,7 @@ and <a href="../../plugins/index.html#using-a-plugin">Using a plugin</a> covers 
 server&#39;s operator can turn its access off. In the web app it is not offered: the palette, the
 keybind, the <code>/agent</code> suggestion and <strong>Build with AI</strong> are left out, and <code>/agent</code> typed in full
 shows &quot;The assistant is available in the desktop app.&quot; Programs on your computer, such as Claude
-Code, are agents, not the assistant: <a href="agents.html">Connect an AI agent</a>.</p>
+Code, are agents, not the assistant: <a href="agents.html">Connect an agent</a>.</p>
 <h2 id="next">Next <a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><a href="keyboard.html">Keyboard</a>: how a key is resolved, the profile file and the Vim layer in full.</li>
@@ -620,7 +625,7 @@ sensitivity, confirmations, macros and what the assistant may call.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/commands-and-automation.md">rim-ui/docs/commands-and-automation.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/commands-and-automation.md">rim-ui/docs/commands-and-automation.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

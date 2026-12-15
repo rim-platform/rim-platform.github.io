@@ -153,6 +153,12 @@ purges are idempotent, so a second run finds nothing left to do.</p>
 <td>Deletes the sessions that sign nobody in any more: revoked ones (sign-out, a revoked device, a block) and those past their expiry, which is set at sign-in and never extended. Logs the count and adds it to <code>rim_sessions_purged_total</code>.</td>
 </tr>
 <tr>
+<td>Deleted project purge</td>
+<td>hourly, first 5 minutes after boot</td>
+<td>none</td>
+<td>Removes the rows of projects deleted more than 90 days before, as the server stored the deletion (<a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/projects.md"><code>docs/projects.md</code></a>, &quot;Deletion&quot;). Logs the count and adds it to <code>rim_deleted_projects_purged_total</code>.</td>
+</tr>
+<tr>
 <td>Conversation invitation expiry</td>
 <td>hourly, first 5 minutes after boot</td>
 <td>none</td>
@@ -182,7 +188,7 @@ purges are idempotent, so a second run finds nothing left to do.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/8349b6c54f561d2ce75267fd03809443d8a7eced/docs/operations/background-jobs.md">rim-server/docs/operations/background-jobs.md</a> at <code>8349b6c</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/operations/background-jobs.md">rim-server/docs/operations/background-jobs.md</a> at <code>27c7ed6</code></p>
 
 </body>
 </html>

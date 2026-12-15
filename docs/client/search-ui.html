@@ -74,9 +74,9 @@ this device&#39;s local matches added in the desktop app.</li>
 </ol>
 <p><strong>Scope.</strong> The chip beside the field shows it: the open workspace, the direct messages in the
 direct space, or All workspaces. <kbd>Tab</kbd> or a click on the chip switches between the open
-workspace and all of them; from Home and Unreads the box starts with all of them. Across
-workspaces, Channels and people also lists the channels joined in every workspace on the rail,
-the direct messages and the workspaces.</p>
+workspace and all of them; from Home, Unreads and the project pages the box starts with all of
+them. Across workspaces, Channels and people also lists the channels joined in every workspace on
+the rail, the direct messages and the workspaces.</p>
 <p>Messages across workspaces asks each workspace for its 5 newest matches and shows the 5 newest of
 all, from the server only, with these limits:</p>
 <ul>
@@ -105,7 +105,7 @@ opens the row (a conversation, a workspace, a message in its conversation, or ru
 and <kbd>Esc</kbd> closes the box. The footer reads &quot;Enter open · Tab all workspaces · &gt;
 commands only&quot;, and <strong>Search all messages</strong> opens <code>SearchOverlay</code>, below, with the text as typed,
 filters included. <kbd>Ctrl+F</kbd> (<code>workspace.search_in_channel</code>) still opens the overlay on
-the open conversation.</p>
+the open conversation. In Settings it goes to the settings search instead (see <a href="navigation.html#settings-search">Navigation</a>).</p>
 <h2 id="recency-ordering-not-relevance">Recency ordering, not relevance <a class="anchor" href="#recency-ordering-not-relevance" aria-label="Link to this section">#</a></h2>
 <p><code>searchMessages</code> results are paginated by <strong>recency</strong> (<code>sentAt DESC, id DESC</code>), the
 same cursor contract as every other message list — <strong>not</strong> by <code>rank</code>. Each result
@@ -149,7 +149,7 @@ message text, and the desktop cache&#39;s FTS5 snippet, whose text is HTML-escap
 go in. In both, the <em>surrounding text</em> is user message content, which may contain arbitrary
 markup an attacker embedded in a message (<code>&lt;img onerror=...&gt;</code>, <code>&lt;script&gt;</code>, etc.) and Markdown
 syntax (code fences, emphasis, links). <code>SearchSnippet</code>
-(<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/features/messages/components/SearchSnippet.tsx"><code>src/features/messages/components/SearchSnippet.tsx</code></a>) handles both the same way:</p>
+(<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/features/messages/components/SearchSnippet.tsx"><code>src/features/messages/components/SearchSnippet.tsx</code></a>) handles both the same way:</p>
 <ol>
 <li><p><strong>Parse.</strong> DOMPurify parses the headline into a DOM fragment:</p>
 <pre><code class="language-ts">DOMPurify.sanitize(headline, {
@@ -164,7 +164,7 @@ so the desktop cache&#39;s <code>&amp;lt;b&amp;gt;</code> reads as <code>&lt;b&g
 private-use characters (U+E000 and U+E001) and any such characters in the message text
 itself are dropped, so the highlights survive as plain text.</p>
 </li>
-<li><p><strong>Name mentions.</strong> <code>plainMessagePreview</code> (<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/features/messages/utils/snippetText.ts"><code>src/features/messages/utils/snippetText.ts</code></a>) turns
+<li><p><strong>Name mentions.</strong> <code>plainMessagePreview</code> (<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/features/messages/utils/snippetText.ts"><code>src/features/messages/utils/snippetText.ts</code></a>) turns
 each mention token <code>&lt;@id&gt;</code> into <code>@</code> and the member&#39;s display name from the workspace member
 lookup the overlay already holds (<code>@member</code> for an id that names no member; the id of an
 encrypted message&#39;s mention is a principal id, which the overlay maps to the member). A
@@ -183,8 +183,8 @@ an empty mark is dropped. No HTML from the snippet ever reaches the page and the
 <code>dangerouslySetInnerHTML</code>.</p>
 </li>
 </ol>
-<p>This is the DOMPurify pattern applied to search snippets — see <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/CLAUDE.md"><code>CLAUDE.md</code></a>&#39;s &quot;DOMPurify on all
-user-generated HTML&quot; rule and <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/src/shared/ui/MarkdownRenderer.tsx"><code>src/shared/ui/MarkdownRenderer.tsx</code></a> for the sibling pattern used
+<p>This is the DOMPurify pattern applied to search snippets — see <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/CLAUDE.md"><code>CLAUDE.md</code></a>&#39;s &quot;DOMPurify on all
+user-generated HTML&quot; rule and <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/src/shared/ui/MarkdownRenderer.tsx"><code>src/shared/ui/MarkdownRenderer.tsx</code></a> for the sibling pattern used
 for message bodies.</p>
 <p>There is <strong>no client-side substring highlighting</strong> — the snippet is the single source of
 truth for match highlighting. When <code>headline</code> is <code>null</code> (a purely operator-based query with no
@@ -243,7 +243,7 @@ comment above <code>conversationId</code> in <code>SearchOverlay.tsx</code>.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/search-ui.md">rim-ui/docs/search-ui.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/search-ui.md">rim-ui/docs/search-ui.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

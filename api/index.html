@@ -43,7 +43,7 @@
 
     <main id="content" class="prose">
 <h1>API</h1>
-<p class="lede">Everything a client does goes through one GraphQL endpoint, <code>POST /api</code>; subscriptions arrive over <code>/api/ws</code>. The server publishes its schema at <code>/api/sdl</code>. This reference is generated from it: 305 types, 80 queries, 152 mutations and 3 subscriptions.</p>
+<p class="lede">Everything a client does goes through one GraphQL endpoint, <code>POST /api</code>; subscriptions arrive over <code>/api/ws</code>. The server publishes its schema at <code>/api/sdl</code>. This reference is generated from it: 311 types, 81 queries, 154 mutations and 3 subscriptions.</p>
 <input id="filter" class="search" type="search" placeholder="Filter the whole schema by name" aria-label="Filter the whole schema by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <div data-search-only><ul class="hits">
@@ -199,6 +199,8 @@
 <li data-name="endWebhookTestSession"><a href="mutation.html#endWebhookTestSession"><code>endWebhookTestSession</code></a><span class="kind">mutation</span></li>
 <li data-name="saveHomeLayout"><a href="mutation.html#saveHomeLayout"><code>saveHomeLayout</code></a><span class="kind">mutation</span></li>
 <li data-name="resetHomeLayout"><a href="mutation.html#resetHomeLayout"><code>resetHomeLayout</code></a><span class="kind">mutation</span></li>
+<li data-name="saveProject"><a href="mutation.html#saveProject"><code>saveProject</code></a><span class="kind">mutation</span></li>
+<li data-name="deleteProject"><a href="mutation.html#deleteProject"><code>deleteProject</code></a><span class="kind">mutation</span></li>
 <li data-name="commands"><a href="query.html#commands"><code>commands</code></a><span class="kind">query</span></li>
 <li data-name="commandDiscover"><a href="query.html#commandDiscover"><code>commandDiscover</code></a><span class="kind">query</span></li>
 <li data-name="macroStepCommands"><a href="query.html#macroStepCommands"><code>macroStepCommands</code></a><span class="kind">query</span></li>
@@ -279,6 +281,7 @@
 <li data-name="previewWebhookFormat"><a href="query.html#previewWebhookFormat"><code>previewWebhookFormat</code></a><span class="kind">query</span></li>
 <li data-name="webhookTestDeliveries"><a href="query.html#webhookTestDeliveries"><code>webhookTestDeliveries</code></a><span class="kind">query</span></li>
 <li data-name="homeLayout"><a href="query.html#homeLayout"><code>homeLayout</code></a><span class="kind">query</span></li>
+<li data-name="projects"><a href="query.html#projects"><code>projects</code></a><span class="kind">query</span></li>
 <li data-name="workspaceEvents"><a href="subscription.html#workspaceEvents"><code>workspaceEvents</code></a><span class="kind">subscription</span></li>
 <li data-name="notificationEvents"><a href="subscription.html#notificationEvents"><code>notificationEvents</code></a><span class="kind">subscription</span></li>
 <li data-name="relayStream"><a href="subscription.html#relayStream"><code>relayStream</code></a><span class="kind">subscription</span></li>
@@ -389,6 +392,9 @@
 <li data-name="PrincipalDevice"><a href="objects.html#PrincipalDevice"><code>PrincipalDevice</code></a><span class="kind">object</span></li>
 <li data-name="PrincipalDevices"><a href="objects.html#PrincipalDevices"><code>PrincipalDevices</code></a><span class="kind">object</span></li>
 <li data-name="ProfileCard"><a href="objects.html#ProfileCard"><code>ProfileCard</code></a><span class="kind">object</span></li>
+<li data-name="Project"><a href="objects.html#Project"><code>Project</code></a><span class="kind">object</span></li>
+<li data-name="ProjectLink"><a href="objects.html#ProjectLink"><code>ProjectLink</code></a><span class="kind">object</span></li>
+<li data-name="ProjectsAnswer"><a href="objects.html#ProjectsAnswer"><code>ProjectsAnswer</code></a><span class="kind">object</span></li>
 <li data-name="PublicJoinLink"><a href="objects.html#PublicJoinLink"><code>PublicJoinLink</code></a><span class="kind">object</span></li>
 <li data-name="PublicJoinLinkPreview"><a href="objects.html#PublicJoinLinkPreview"><code>PublicJoinLinkPreview</code></a><span class="kind">object</span></li>
 <li data-name="ReactionGroup"><a href="objects.html#ReactionGroup"><code>ReactionGroup</code></a><span class="kind">object</span></li>
@@ -403,6 +409,7 @@
 <li data-name="RemoteServer"><a href="objects.html#RemoteServer"><code>RemoteServer</code></a><span class="kind">object</span></li>
 <li data-name="RemoteSubscription"><a href="objects.html#RemoteSubscription"><code>RemoteSubscription</code></a><span class="kind">object</span></li>
 <li data-name="RevocationFanout"><a href="objects.html#RevocationFanout"><code>RevocationFanout</code></a><span class="kind">object</span></li>
+<li data-name="SaveProjectAnswer"><a href="objects.html#SaveProjectAnswer"><code>SaveProjectAnswer</code></a><span class="kind">object</span></li>
 <li data-name="SealedMessage"><a href="objects.html#SealedMessage"><code>SealedMessage</code></a><span class="kind">object</span></li>
 <li data-name="SearchResultMessage"><a href="objects.html#SearchResultMessage"><code>SearchResultMessage</code></a><span class="kind">object</span></li>
 <li data-name="SearchResultPage"><a href="objects.html#SearchResultPage"><code>SearchResultPage</code></a><span class="kind">object</span></li>
@@ -497,6 +504,8 @@
 <li data-name="PipelinePostAsBotInput"><a href="inputs.html#PipelinePostAsBotInput"><code>PipelinePostAsBotInput</code></a><span class="kind">input</span></li>
 <li data-name="PipelineTriggerInput"><a href="inputs.html#PipelineTriggerInput"><code>PipelineTriggerInput</code></a><span class="kind">input</span></li>
 <li data-name="PredecessorInput"><a href="inputs.html#PredecessorInput"><code>PredecessorInput</code></a><span class="kind">input</span></li>
+<li data-name="ProjectInput"><a href="inputs.html#ProjectInput"><code>ProjectInput</code></a><span class="kind">input</span></li>
+<li data-name="ProjectLinkInput"><a href="inputs.html#ProjectLinkInput"><code>ProjectLinkInput</code></a><span class="kind">input</span></li>
 <li data-name="RemoteMemberInput"><a href="inputs.html#RemoteMemberInput"><code>RemoteMemberInput</code></a><span class="kind">input</span></li>
 <li data-name="ReplyToMessageInput"><a href="inputs.html#ReplyToMessageInput"><code>ReplyToMessageInput</code></a><span class="kind">input</span></li>
 <li data-name="ReportEncryptedMessageInput"><a href="inputs.html#ReportEncryptedMessageInput"><code>ReportEncryptedMessageInput</code></a><span class="kind">input</span></li>
@@ -599,11 +608,11 @@
 </ul></div>
 <ul class="cards">
 <li><a href="../docs/api.html"><b>Talking to a server</b><span>The endpoints, the session cookie and CSRF, origins, limits, error codes and pagination: the contract around the schema.</span></a></li>
-<li><a href="query.html"><b>Query</b><span>80 fields, grouped by domain.</span></a></li>
-<li><a href="mutation.html"><b>Mutation</b><span>152 fields, grouped by domain.</span></a></li>
+<li><a href="query.html"><b>Query</b><span>81 fields, grouped by domain.</span></a></li>
+<li><a href="mutation.html"><b>Mutation</b><span>154 fields, grouped by domain.</span></a></li>
 <li><a href="subscription.html"><b>Subscription</b><span>3 fields, grouped by domain.</span></a></li>
-<li><a href="objects.html"><b>Objects</b><span>155 objects.</span></a></li>
-<li><a href="inputs.html"><b>Inputs</b><span>92 inputs.</span></a></li>
+<li><a href="objects.html"><b>Objects</b><span>159 objects.</span></a></li>
+<li><a href="inputs.html"><b>Inputs</b><span>94 inputs.</span></a></li>
 <li><a href="enums.html"><b>Enums</b><span>56 enums.</span></a></li>
 <li><a href="scalars.html"><b>Scalars</b><span>7 scalars.</span></a></li>
 <li><a href="directives.html"><b>Directives</b><span>4 directives.</span></a></li>
@@ -613,7 +622,7 @@
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>9eef1d5</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>c296b0c</code></p>
 <script>
 (() => {
   const q = document.getElementById("filter");

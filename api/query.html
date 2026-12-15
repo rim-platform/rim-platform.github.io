@@ -61,12 +61,12 @@
 <li><a href="#group-relay">Relay (2)</a></li>
 <li><a href="#group-report">Report (1)</a></li>
 <li><a href="#group-user">User (2)</a></li>
-<li><a href="#group-other">Other (26)</a></li>
+<li><a href="#group-other">Other (27)</a></li>
 </ol>
 </details></aside>
     <main id="content" class="prose">
 <h1>Query</h1>
-<p class="lede">80 queries, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
+<p class="lede">81 queries, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
 <input id="filter" class="search" type="search" placeholder="Filter fields by name" aria-label="Filter fields by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <section data-group>
@@ -644,7 +644,7 @@ built-in id, another user&#39;s command and an unknown one all answer null.</p>
 </section>
 </section>
 <section data-group>
-<h2 id="group-other">Other <span class="faint">26</span></h2>
+<h2 id="group-other">Other <span class="faint">27</span></h2>
 <section class="entry" id="thread" data-name="thread">
 <h3><code>thread</code></h3>
 <div class="sig">thread(
@@ -871,13 +871,21 @@ own server.</p>
 </div>
 
 </section>
+<section class="entry" id="projects" data-name="projects">
+<h3><code>projects</code></h3>
+<div class="sig">projects: <a href="objects.html#ProjectsAnswer">ProjectsAnswer</a>!</div>
+<div class="desc"><p>The signed-in person&#39;s projects, deleted ones included so a device removes them.
+<code>FORBIDDEN</code> for a person from another server, whose projects live at their own server.</p>
+</div>
+
+</section>
 </section>
 
     </main>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>9eef1d5</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 <script>
 (() => {

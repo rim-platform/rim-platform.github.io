@@ -51,7 +51,7 @@
 <li><a href="#pagination">Pagination</a></li>
 <li><a href="#telling-which-server-you-talk-to">Telling which server you talk to</a></li>
 <li><a href="#handles">Handles</a></li>
-<li><a href="#the-full-graphql-reference">The full GraphQL reference</a><ol><li><a href="#profile-picture-refresh">Profile picture refresh</a></li><li><a href="#pinned-plugin-link-fetch">Pinned plugin link fetch</a></li><li><a href="#flagged-messages">Flagged messages</a></li><li><a href="#agent-runs-in-the-audit-log">Agent runs in the audit log</a></li><li><a href="#deleting-a-persons-messages">Deleting a person's messages</a></li><li><a href="#rejoining-the-default-workspace-and-removal-notices">Rejoining the default workspace and removal notices</a></li><li><a href="#public-join-link-and-join-requests">Public join link and join requests</a></li><li><a href="#account-password">Account password</a></li><li><a href="#bots">Bots</a></li><li><a href="#home-layout">Home layout</a></li><li><a href="#macros">Macros</a></li></ol></li>
+<li><a href="#the-full-graphql-reference">The full GraphQL reference</a><ol><li><a href="#profile-picture-refresh">Profile picture refresh</a></li><li><a href="#pinned-plugin-link-fetch">Pinned plugin link fetch</a></li><li><a href="#flagged-messages">Flagged messages</a></li><li><a href="#agent-runs-in-the-audit-log">Agent runs in the audit log</a></li><li><a href="#deleting-a-persons-messages">Deleting a person's messages</a></li><li><a href="#rejoining-the-default-workspace-and-removal-notices">Rejoining the default workspace and removal notices</a></li><li><a href="#public-join-link-and-join-requests">Public join link and join requests</a></li><li><a href="#account-password">Account password</a></li><li><a href="#bots">Bots</a></li><li><a href="#home-layout">Home layout</a></li><li><a href="#projects">Projects</a></li><li><a href="#macros">Macros</a></li></ol></li>
 </ol>
 </details></aside>
     <main id="content" class="prose">
@@ -535,7 +535,7 @@ ends the account works as before, <code>me.deletionScheduledFor</code> holds the
 pending, and on every other user), and <code>cancelAccountDeletion</code> keeps the account; it returns
 whether a deletion was pending. Both mutations need a session and the CSRF header.</p>
 <p>When the grace period ends, the hourly purge removes the account&#39;s sessions, devices, keys,
-memberships and join requests, plaintext messages and files, every avatar file it stored, settings and personal
+memberships and join requests, plaintext messages and files, every avatar file it stored, settings, projects and personal
 automations, and frees its username. The user row stays as a tombstone: <code>deleted-</code> and the start of its id as the username,
 &quot;Deleted account&quot; as the display name, no email, password or key. It cannot sign in and is in no
 member list or search result. It stays the author of the account&#39;s encrypted messages, which are
@@ -1146,7 +1146,8 @@ and sends N back as <code>confirmedMinimumAge</code>.</li>
 <code>previewWebhookFormat</code>; <code>webhook_test_sessions</code>: <code>startWebhookTestSession</code>, <code>endWebhookTestSession</code>,
 <code>webhookTestDeliveries</code>, <code>CreateIncomingWebhookInput.testSessionId</code> and
 <code>CreatedIncomingWebhook.keptTestUrl</code>; <code>home_layout</code>: <code>HomeLayout</code>, <code>HomeLayoutSaved</code>,
-<code>homeLayout</code>, <code>saveHomeLayout</code> and <code>resetHomeLayout</code>; <code>app_command_keybinds</code>: <code>createKeybind</code>
+<code>homeLayout</code>, <code>saveHomeLayout</code> and <code>resetHomeLayout</code>; <code>projects</code>: <code>Project</code>, <code>ProjectsAnswer</code>,
+<code>SaveProjectAnswer</code>, <code>projects</code>, <code>saveProject</code> and <code>deleteProject</code>; <code>app_command_keybinds</code>: <code>createKeybind</code>
 and <code>updateKeybind</code> accept app command ids, <a href="command_model.html"><code>command_model.md</code></a> App Commands; <code>account_macros</code>:
 macro steps naming app and plugin commands, <code>UserCommandStep.ask</code>, <code>UserCommand.aiCallable</code>,
 <code>UserCommand.nlDescription</code>, <code>UserCommand.intentSamples</code>, the same fields of the user command
@@ -1179,7 +1180,7 @@ types from it:</p>
 <pre><code class="language-sh">curl -s http://localhost:8080/api/sdl &gt; ../rim-ui/schema.graphql
 cd ../rim-ui &amp;&amp; npm run codegen</code></pre>
 <p>Enum values appear in <code>SCREAMING_SNAKE</code> and fields in <code>camelCase</code>. The models in <a href="messaging.html"><code>messaging.md</code></a>,
-<a href="search.html"><code>search.md</code></a>, <a href="message-change-feed.html"><code>message-change-feed.md</code></a>, <a href="command_model.html"><code>command_model.md</code></a> and the specs in <a href="https://github.com/rim-platform/rim-server/tree/8349b6c54f561d2ce75267fd03809443d8a7eced/docs/specs"><code>specs/</code></a> explain what
+<a href="search.html"><code>search.md</code></a>, <a href="message-change-feed.html"><code>message-change-feed.md</code></a>, <a href="command_model.html"><code>command_model.md</code></a> and the specs in <a href="https://github.com/rim-platform/rim-server/tree/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/specs"><code>specs/</code></a> explain what
 the fields mean.</p>
 <h3 id="profile-picture-refresh">Profile picture refresh <a class="anchor" href="#profile-picture-refresh" aria-label="Link to this section">#</a></h3>
 <p>Avatar uploads are stored as <code>avatars/&lt;user id&gt;/avatar-&lt;16 lowercase SHA-256 hex&gt;.png</code>, the
@@ -1577,7 +1578,7 @@ plaintext channel are <code>VALIDATION</code> (&quot;A bot can only be in a chan
 naming a bot is <code>FORBIDDEN</code> for anyone but an Owner or Moderator, and <code>setMemberRole</code> on a bot is
 <code>VALIDATION</code>.</p>
 <h3 id="home-layout">Home layout <a class="anchor" href="#home-layout" aria-label="Link to this section">#</a></h3>
-<p>A signed-in person&#39;s Home layout, one per account, kept on their home server (<a href="https://github.com/rim-platform/rim-server/blob/8349b6c54f561d2ce75267fd03809443d8a7eced/docs/home-layout.md"><code>home-layout.md</code></a>
+<p>A signed-in person&#39;s Home layout, one per account, kept on their home server (<a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/home-layout.md"><code>home-layout.md</code></a>
 has the layout&#39;s format, the checks and the rules). Each root needs a session; the mutations
 need the CSRF header.</p>
 <div class="tablewrap"><table>
@@ -1603,6 +1604,33 @@ need the CSRF header.</p>
 <p>A person from another server gets <code>FORBIDDEN</code> from all three. The mutations count against
 <code>RIM_RATE_MUTATIONS_PER_MIN_PER_SESSION</code> like any other and write no audit entry. Present when
 <code>serverInfo.capabilities</code> lists <code>home_layout</code>.</p>
+<h3 id="projects">Projects <a class="anchor" href="#projects" aria-label="Link to this section">#</a></h3>
+<p>A signed-in person&#39;s projects, kept on their home server so they sync between their devices
+(<a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/projects.md"><code>projects.md</code></a> has the format, the checks and the rules). Each root needs a session; the mutations
+need the CSRF header.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Root</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>projects: ProjectsAnswer!</code></td>
+<td>The caller&#39;s projects, <code>{ projects: [Project!]! }</code>, deleted ones included. A <code>Project</code> is <code>{ id: ID!, name: String, places: JSON, links: [ProjectLink!], editedAt: DateTime!, deleted: Boolean! }</code>, with <code>name</code>, <code>places</code> and <code>links</code> null when it was deleted; a <code>ProjectLink</code> is <code>{ label: String!, url: String! }</code>.</td>
+</tr>
+<tr>
+<td><code>saveProject(project: ProjectInput!, editedAt: DateTime!): SaveProjectAnswer!</code></td>
+<td>Stores the project, <code>{ id: ID!, name: String!, places: JSON!, links: [ProjectLinkInput!]! }</code>, unless the stored one, deleted or not, has a later <code>editedAt</code>, an <code>editedAt</code> later than the server&#39;s clock counting as the clock. Answers <code>{ stored: Boolean!, project: Project! }</code>: <code>stored</code> true with the project just stored, or false with the stored one, which has a later <code>editedAt</code>. <code>VALIDATION</code> names the check a project fails, and refuses making a project live past 100 live ones or adding a row past 1000, deleted ones included.</td>
+</tr>
+<tr>
+<td><code>deleteProject(id: ID!, editedAt: DateTime!): SaveProjectAnswer!</code></td>
+<td>Marks the project deleted by the same rule, so an older save doesn&#39;t bring it back. A project not stored is stored as deleted; that is refused only past 1000 rows.</td>
+</tr>
+</tbody></table></div>
+<p>A person from another server gets <code>FORBIDDEN</code> from all three. The mutations count against
+<code>RIM_RATE_MUTATIONS_PER_MIN_PER_SESSION</code> like any other and write no audit entry. Present when
+<code>serverInfo.capabilities</code> lists <code>projects</code>.</p>
 <h3 id="macros">Macros <a class="anchor" href="#macros" aria-label="Link to this section">#</a></h3>
 <p>A person&#39;s macros are their own commands, kept with their account on their home server
 (<a href="command_model.html"><code>command_model.md</code></a>, Commands And Macros, has the rules). The API keeps the name user command.
@@ -1647,7 +1675,7 @@ list the caller&#39;s agent-callable macros as <code>user.&lt;key&gt;</code>.</p
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/8349b6c54f561d2ce75267fd03809443d8a7eced/docs/api.md">rim-server/docs/api.md</a> at <code>8349b6c</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/api.md">rim-server/docs/api.md</a> at <code>27c7ed6</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

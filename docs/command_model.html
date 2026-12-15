@@ -140,7 +140,7 @@ is a built-in it executes, with every argument fixed (Commands And Macros, below
 <p>A built-in id never changes once it is released: keybinds, Home quick boxes, macros and
 pipelines store it. What a command means to a person comes from its title and its
 category, not from its id, so a released id whose namespace no longer fits stays as it is:
-<code>workspace.next_channel</code> moves through every conversation and is titled Next Conversation.</p>
+<code>workspace.next_channel</code> moves through every conversation and is titled Next conversation.</p>
 <p>A new built-in, whether the server lists it or it is an app command (below), takes the
 namespace of its feature:</p>
 <div class="tablewrap"><table>
@@ -253,6 +253,10 @@ of these and no other:</p>
 <tr>
 <td>Agents</td>
 <td>Outside agents and the in-app AI agent</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td>A person&#39;s projects: opening, making and switching them</td>
 </tr>
 <tr>
 <td>Bots &amp; Webhooks</td>
@@ -385,7 +389,7 @@ exactly what the mutation allows.</p>
 <td><code>server_id</code>, <code>conversation_id</code>, <code>topic</code></td>
 <td>yes</td>
 <td>Conversations</td>
-<td>Title Edit Topic…. Mirrors <code>updateConversationTopic</code> (<code>ConversationService</code>): a channel&#39;s topic is changed by an Owner, a Moderator or a private channel&#39;s creator, a DM&#39;s or group&#39;s by any member (<code>FORBIDDEN</code> otherwise); archived conversations refuse it. <code>topic</code> is trimmed, control characters other than newlines are dropped, and an empty <code>topic</code> clears it; more than 512 characters is <code>VALIDATION</code>. Palette and keybind. Payload <code>{conversation_id, topic}</code> (<code>topic</code> null when cleared)</td>
+<td>Title Edit topic…. Mirrors <code>updateConversationTopic</code> (<code>ConversationService</code>): a channel&#39;s topic is changed by an Owner, a Moderator or a private channel&#39;s creator, a DM&#39;s or group&#39;s by any member (<code>FORBIDDEN</code> otherwise); archived conversations refuse it. <code>topic</code> is trimmed, control characters other than newlines are dropped, and an empty <code>topic</code> clears it; more than 512 characters is <code>VALIDATION</code>. Palette and keybind. Payload <code>{conversation_id, topic}</code> (<code>topic</code> null when cleared)</td>
 </tr>
 </tbody></table></div>
 <p>Moderation builtins. All are
@@ -512,7 +516,7 @@ the GraphQL mutations allow (Timeout gate), and they write no command audit row 
 <td><code>server_id</code>, <code>mode</code> (<code>on</code>/<code>off</code>/<code>until</code>), <code>until?</code> (RFC 3339), <code>minutes?</code> (1..=10080)</td>
 <td>yes</td>
 <td>no</td>
-<td>Title Pause Notifications. The manual do-not-disturb pause (separate from the daily window); <code>until</code> mode needs <code>until</code> or <code>minutes</code>. Payload <code>{paused, until}</code></td>
+<td>Title Pause notifications. The manual do-not-disturb pause (separate from the daily window); <code>until</code> mode needs <code>until</code> or <code>minutes</code>. Payload <code>{paused, until}</code></td>
 </tr>
 <tr>
 <td><code>notifications.mark_all_read</code></td>
@@ -526,7 +530,7 @@ the GraphQL mutations allow (Timeout gate), and they write no command audit row 
 <td><code>server_id</code>, <code>conversation_id</code>, <code>duration</code> (<code>1h</code>/<code>8h</code>/<code>until_tomorrow</code>/<code>forever</code>/<code>until</code>/<code>minutes</code>), <code>until?</code> (RFC 3339), <code>minutes?</code> (integer, 1 to 525600)</td>
 <td>yes</td>
 <td>no</td>
-<td>Title Mute Conversation…. Mirrors <code>muteConversation</code>; <code>conversation_id</code> falls back to the focused conversation. <code>minutes</code> ends the mute that many minutes from now and needs <code>minutes</code>; a count outside 1 to 525600, or <code>minutes</code> with another duration, is <code>VALIDATION</code>. <code>1h</code> and <code>8h</code> count from now. <code>until_tomorrow</code> ends at 09:00 tomorrow in the timezone of the caller&#39;s daily do-not-disturb window in this workspace, or in UTC when they have none: the server knows no other timezone of theirs. <code>until</code> ends at the <code>until</code> time, which must be in the future, and <code>until</code> with another duration is <code>VALIDATION</code>; a client that knows the person&#39;s timezone sends it to end the mute at 09:00 their time. <code>forever</code> is <code>muteConversation</code> without <code>mutedUntil</code>: level <code>none</code> with no end. Payload <code>{conversation_id, muted_until}</code> (<code>muted_until</code> null for <code>forever</code>)</td>
+<td>Title Mute conversation…. Mirrors <code>muteConversation</code>; <code>conversation_id</code> falls back to the focused conversation. <code>minutes</code> ends the mute that many minutes from now and needs <code>minutes</code>; a count outside 1 to 525600, or <code>minutes</code> with another duration, is <code>VALIDATION</code>. <code>1h</code> and <code>8h</code> count from now. <code>until_tomorrow</code> ends at 09:00 tomorrow in the timezone of the caller&#39;s daily do-not-disturb window in this workspace, or in UTC when they have none: the server knows no other timezone of theirs. <code>until</code> ends at the <code>until</code> time, which must be in the future, and <code>until</code> with another duration is <code>VALIDATION</code>; a client that knows the person&#39;s timezone sends it to end the mute at 09:00 their time. <code>forever</code> is <code>muteConversation</code> without <code>mutedUntil</code>: level <code>none</code> with no end. Payload <code>{conversation_id, muted_until}</code> (<code>muted_until</code> null for <code>forever</code>)</td>
 </tr>
 <tr>
 <td><code>notifications.unmute_conversation</code></td>
@@ -673,8 +677,8 @@ workspace.</p>
 <p><code>workspace.navigate_to_dm</code> (<code>DesktopLocal</code>, not AI-callable) takes a required
 <code>conversation_id</code>, the direct message or group to open. The three navigation builtins that move
 through the sidebar move through every conversation, not only channels, and are titled Previous
-Conversation (<code>workspace.previous_channel</code>), Next Conversation (<code>workspace.next_channel</code>) and
-Next Unread Conversation (<code>workspace.next_unread_channel</code>).</p>
+conversation (<code>workspace.previous_channel</code>), Next conversation (<code>workspace.next_channel</code>) and
+Next unread conversation (<code>workspace.next_unread_channel</code>).</p>
 <h3 id="app-commands">App Commands <a class="anchor" href="#app-commands" aria-label="Link to this section">#</a></h3>
 <p>An app command is a built-in command the client runs itself and the server does not list:
 opening a page, toggling a panel, moving focus, changing the view, quitting the app. The client
@@ -707,73 +711,73 @@ there.</p>
 </thead>
 <tbody><tr>
 <td><code>workspace.show_shortcuts</code></td>
-<td>Show Keyboard Shortcuts</td>
+<td>Show keyboard shortcuts</td>
 <td>View</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_vim_mode</code></td>
-<td>Toggle Vim Mode</td>
+<td>Toggle Vim mode</td>
 <td>View</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.previous_unread_channel</code></td>
-<td>Previous Unread Conversation</td>
+<td>Previous unread conversation</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.navigate_panel_left</code></td>
-<td>Focus the Pane to the Left</td>
+<td>Focus the pane to the left</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.navigate_panel_right</code></td>
-<td>Focus the Pane to the Right</td>
+<td>Focus the pane to the right</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.cycle_layout_preset</code></td>
-<td>Cycle Layout Preset</td>
+<td>Cycle layout preset</td>
 <td>View</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_zen_mode</code></td>
-<td>Toggle Zen Mode</td>
+<td>Toggle zen mode</td>
 <td>View</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.back_to_workspace</code></td>
-<td>Back to Workspace</td>
+<td>Back to workspace</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.cycle_display_density</code></td>
-<td>Cycle Display Density</td>
+<td>Cycle display density</td>
 <td>View</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.rename</code></td>
-<td>Rename Workspace…</td>
+<td>Rename workspace…</td>
 <td>Workspace</td>
 <td>Opens the rename dialog</td>
 </tr>
 <tr>
 <td><code>workspace.open_bots</code></td>
-<td>Open Bots</td>
+<td>Open bots</td>
 <td>Bots &amp; Webhooks</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.leave</code></td>
-<td>Leave Workspace…</td>
+<td>Leave workspace…</td>
 <td>Workspace</td>
 <td>Opens the confirmation dialog</td>
 </tr>
@@ -785,9 +789,27 @@ there.</p>
 </tr>
 <tr>
 <td><code>workspace.open_agent_sessions</code></td>
-<td>Open Agent Sessions</td>
+<td>Open agent sessions</td>
 <td>Agents</td>
 <td>Desktop only</td>
+</tr>
+<tr>
+<td><code>workspace.open_projects</code></td>
+<td>Open Projects</td>
+<td>Projects</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>workspace.new_project</code></td>
+<td>New project…</td>
+<td>Projects</td>
+<td>Desktop only; opens the dialog</td>
+</tr>
+<tr>
+<td><code>workspace.switch_project</code></td>
+<td>Switch project…</td>
+<td>Projects</td>
+<td>Desktop only; opens the project menu</td>
 </tr>
 <tr>
 <td><code>workspace.open_unreads</code></td>
@@ -797,25 +819,25 @@ there.</p>
 </tr>
 <tr>
 <td><code>workspace.unreads_next</code></td>
-<td>Unreads: Next Message</td>
+<td>Unreads: Next message</td>
 <td>Unreads</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.unreads_previous</code></td>
-<td>Unreads: Previous Message</td>
+<td>Unreads: Previous message</td>
 <td>Unreads</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.unreads_mark_group</code></td>
-<td>Unreads: Mark Conversation as Read</td>
+<td>Unreads: Mark conversation as read</td>
 <td>Unreads</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.unreads_open</code></td>
-<td>Unreads: Open Message</td>
+<td>Unreads: Open message</td>
 <td>Unreads</td>
 <td></td>
 </tr>
@@ -839,61 +861,61 @@ there.</p>
 </tr>
 <tr>
 <td><code>workspace.open_audit_log</code></td>
-<td>Open Audit Log</td>
+<td>Open Audit log</td>
 <td>Workspace</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.open_message_requests</code></td>
-<td>Open Message Requests</td>
+<td>Open message requests</td>
 <td>People</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_pinned_messages</code></td>
-<td>Toggle Pinned Messages</td>
+<td>Toggle pinned messages</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_channel_bots</code></td>
-<td>Toggle Bots in This Channel</td>
+<td>Toggle bots in this channel</td>
 <td>Bots &amp; Webhooks</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_notifications</code></td>
-<td>Toggle Notifications</td>
+<td>Toggle notifications</td>
 <td>Notifications</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_conversation_members</code></td>
-<td>Toggle Conversation Members</td>
+<td>Toggle conversation members</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_member_directory</code></td>
-<td>Toggle Workspace Members</td>
+<td>Toggle workspace members</td>
 <td>Workspace</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.toggle_lens_picker</code></td>
-<td>Toggle Channel Lenses</td>
+<td>Toggle channel lenses</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.go_back</code></td>
-<td>Go Back</td>
+<td>Go back</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.go_forward</code></td>
-<td>Go Forward</td>
+<td>Go forward</td>
 <td>Navigation</td>
 <td></td>
 </tr>
@@ -905,91 +927,91 @@ there.</p>
 </tr>
 <tr>
 <td><code>plugins.open_settings</code></td>
-<td>Open Plugin Settings</td>
+<td>Open plugin settings</td>
 <td>Plugins</td>
 <td>Settings, Plugins tab</td>
 </tr>
 <tr>
 <td><code>workspace.open_direct_messages</code></td>
-<td>Open Direct Messages</td>
+<td>Open direct messages</td>
 <td>Navigation</td>
 <td></td>
 </tr>
 <tr>
 <td><code>workspace.add</code></td>
-<td>Add a Workspace…</td>
+<td>Add a workspace…</td>
 <td>Workspace</td>
 <td>Opens the add dialog</td>
 </tr>
 <tr>
 <td><code>workspace.open_workspace_settings</code></td>
-<td>Open Workspace Settings</td>
+<td>Open workspace settings</td>
 <td>Workspace</td>
 <td>Owners and moderators</td>
 </tr>
 <tr>
 <td><code>workspace.open_join_requests</code></td>
-<td>Open Join Requests</td>
+<td>Open join requests</td>
 <td>Workspace</td>
 <td>Owners and moderators</td>
 </tr>
 <tr>
 <td><code>people.set_status</code></td>
-<td>Set Status…</td>
+<td>Set status…</td>
 <td>People</td>
 <td>Opens the status picker</td>
 </tr>
 <tr>
 <td><code>people.view_profile</code></td>
-<td>View Profile…</td>
+<td>View profile…</td>
 <td>People</td>
 <td>Opens a member picker</td>
 </tr>
 <tr>
 <td><code>people.message</code></td>
-<td>Message Someone…</td>
+<td>Message someone…</td>
 <td>People</td>
 <td>Opens a member picker</td>
 </tr>
 <tr>
 <td><code>app.sign_out</code></td>
-<td>Sign Out…</td>
+<td>Sign out…</td>
 <td>App</td>
 <td>Asks to confirm</td>
 </tr>
 <tr>
 <td><code>app.check_for_updates</code></td>
-<td>Check for Updates</td>
+<td>Check for updates</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>app.restart_to_update</code></td>
-<td>Restart to Update</td>
+<td>Restart to update</td>
 <td>App</td>
 <td>Desktop only; offered while an update is ready</td>
 </tr>
 <tr>
 <td><code>app.open_log_folder</code></td>
-<td>Open Log Folder</td>
+<td>Open log folder</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>app.minimize_window</code></td>
-<td>Minimize Window</td>
+<td>Minimize window</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>app.toggle_maximize_window</code></td>
-<td>Maximize or Restore Window</td>
+<td>Maximize or restore window</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>app.close_window</code></td>
-<td>Close Window</td>
+<td>Close window</td>
 <td>App</td>
 <td>Desktop only; as the window&#39;s close button</td>
 </tr>
@@ -1001,7 +1023,25 @@ there.</p>
 </tr>
 <tr>
 <td><code>settings.open.account</code></td>
-<td>Settings: Account</td>
+<td>Settings: Account &amp; devices</td>
+<td>App</td>
+<td></td>
+</tr>
+<tr>
+<td><code>settings.open.language</code></td>
+<td>Settings: Language &amp; time</td>
+<td>App</td>
+<td></td>
+</tr>
+<tr>
+<td><code>settings.open.plugin_dev</code></td>
+<td>Settings: Plugin development</td>
+<td>App</td>
+<td></td>
+</tr>
+<tr>
+<td><code>settings.open.relay_identity</code></td>
+<td>Settings: Relay &amp; identity</td>
 <td>App</td>
 <td></td>
 </tr>
@@ -1055,7 +1095,7 @@ there.</p>
 </tr>
 <tr>
 <td><code>settings.open.keyboard</code></td>
-<td>Settings: Keyboard</td>
+<td>Settings: Keyboard &amp; shortcuts</td>
 <td>App</td>
 <td></td>
 </tr>
@@ -1085,7 +1125,7 @@ there.</p>
 </tr>
 <tr>
 <td><code>settings.open.plugin_ai</code></td>
-<td>Settings: Assistant&#39;s Plugin Commands</td>
+<td>Settings: Assistant&#39;s plugin commands</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
@@ -1145,25 +1185,25 @@ there.</p>
 </tr>
 <tr>
 <td><code>settings.assign_keybind</code></td>
-<td>Assign Keybind…</td>
+<td>Assign keybind…</td>
 <td>App</td>
 <td>Opens the keybind assigner for the focused conversation, else the open workspace</td>
 </tr>
 <tr>
 <td><code>settings.back_up_history</code></td>
-<td>Back Up History Now</td>
+<td>Back up history now</td>
 <td>App</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>app.run_macro</code></td>
-<td>Run Macro…</td>
+<td>Run macro…</td>
 <td>App</td>
 <td>Opens a macro picker</td>
 </tr>
 <tr>
 <td><code>app.toggle_pipeline</code></td>
-<td>Turn Pipeline On or Off…</td>
+<td>Turn pipeline on or off…</td>
 <td>App</td>
 <td>Opens a pipeline picker</td>
 </tr>
@@ -1175,265 +1215,265 @@ there.</p>
 </tr>
 <tr>
 <td><code>chat.start_edit</code></td>
-<td>Edit Message</td>
+<td>Edit message</td>
 <td>Messages</td>
 <td>Your own selected message</td>
 </tr>
 <tr>
 <td><code>chat.forward_message</code></td>
-<td>Forward Message…</td>
+<td>Forward message…</td>
 <td>Messages</td>
 <td>Opens the forward dialog</td>
 </tr>
 <tr>
 <td><code>chat.delete_attachment</code></td>
-<td>Delete Attachment…</td>
+<td>Delete attachment…</td>
 <td>Messages</td>
 <td>Asks to confirm</td>
 </tr>
 <tr>
 <td><code>chat.attach_file</code></td>
-<td>Attach File…</td>
+<td>Attach file…</td>
 <td>Messages</td>
 <td>Opens the file picker</td>
 </tr>
 <tr>
 <td><code>chat.insert_emoji</code></td>
-<td>Insert Emoji…</td>
+<td>Insert emoji…</td>
 <td>Messages</td>
 <td>Opens the emoji picker</td>
 </tr>
 <tr>
 <td><code>chat.select_next_message</code></td>
-<td>Select Next Message</td>
+<td>Select next message</td>
 <td>Messages</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.select_previous_message</code></td>
-<td>Select Previous Message</td>
+<td>Select previous message</td>
 <td>Messages</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.select_first_message</code></td>
-<td>Select First Message</td>
+<td>Select first message</td>
 <td>Messages</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.select_last_message</code></td>
-<td>Select Last Message</td>
+<td>Select last message</td>
 <td>Messages</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.toggle_fold</code></td>
-<td>Fold or Unfold Message</td>
+<td>Fold or unfold message</td>
 <td>Messages</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.open_invite</code></td>
-<td>Invite People…</td>
+<td>Invite people…</td>
 <td>Conversations</td>
 <td>Opens the invite dialog</td>
 </tr>
 <tr>
 <td><code>chat.browse_channels</code></td>
-<td>Browse Channels…</td>
+<td>Browse channels…</td>
 <td>Conversations</td>
 <td>Opens the browse dialog</td>
 </tr>
 <tr>
 <td><code>chat.accept_invitation</code></td>
-<td>Accept Invitation</td>
+<td>Accept invitation</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.decline_invitation</code></td>
-<td>Decline Invitation</td>
+<td>Decline invitation</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.mark_conversation_unread</code></td>
-<td>Mark Conversation Unread</td>
+<td>Mark conversation unread</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>chat.apply_lens</code></td>
-<td>Apply Lens…</td>
+<td>Apply lens…</td>
 <td>Conversations</td>
 <td>Channels; opens the lens picker</td>
 </tr>
 <tr>
 <td><code>chat.clear_lens</code></td>
-<td>Clear Lens</td>
+<td>Clear lens</td>
 <td>Conversations</td>
 <td></td>
 </tr>
 <tr>
 <td><code>notifications.mark_read</code></td>
-<td>Mark Notification Read</td>
+<td>Mark notification read</td>
 <td>Notifications</td>
 <td>The inbox&#39;s selected notification</td>
 </tr>
 <tr>
 <td><code>unreads.mark_all_shown</code></td>
-<td>Unreads: Mark All Shown as Read</td>
+<td>Unreads: Mark all shown as read</td>
 <td>Unreads</td>
 <td>Can be undone</td>
 </tr>
 <tr>
 <td><code>unreads.toggle_muted</code></td>
-<td>Unreads: Show or Hide Muted</td>
+<td>Unreads: Show or hide muted</td>
 <td>Unreads</td>
 <td></td>
 </tr>
 <tr>
 <td><code>agents.allow_in_encrypted_conversation</code></td>
-<td>Let the Assistant Read This Conversation…</td>
+<td>Let the Assistant read this conversation…</td>
 <td>Agents</td>
 <td>Desktop only; always shows the warning and asks to confirm</td>
 </tr>
 <tr>
 <td><code>moderation.open_reports</code></td>
-<td>Open Reports</td>
+<td>Open reports</td>
 <td>Moderation</td>
 <td>Owners and moderators</td>
 </tr>
 <tr>
 <td><code>moderation.resolve_report</code></td>
-<td>Resolve Report…</td>
+<td>Resolve report…</td>
 <td>Moderation</td>
 <td>Owners and moderators; opens a report picker</td>
 </tr>
 <tr>
 <td><code>moderation.dismiss_report</code></td>
-<td>Dismiss Report…</td>
+<td>Dismiss report…</td>
 <td>Moderation</td>
 <td>Owners and moderators; opens a report picker</td>
 </tr>
 <tr>
 <td><code>moderation.clear_flag</code></td>
-<td>Clear Flag</td>
+<td>Clear flag</td>
 <td>Moderation</td>
 <td>Owners and moderators; the selected flagged message</td>
 </tr>
 <tr>
 <td><code>moderation.block_principal</code></td>
-<td>Block Account…</td>
+<td>Block account…</td>
 <td>Moderation</td>
 <td>Instance operators; asks to confirm</td>
 </tr>
 <tr>
 <td><code>moderation.unblock_principal</code></td>
-<td>Unblock Account…</td>
+<td>Unblock account…</td>
 <td>Moderation</td>
 <td>Instance operators; opens a picker</td>
 </tr>
 <tr>
 <td><code>moderation.unblock_ip</code></td>
-<td>Unblock Address…</td>
+<td>Unblock address…</td>
 <td>Moderation</td>
 <td>Instance operators; opens a picker</td>
 </tr>
 <tr>
 <td><code>moderation.clear_profile</code></td>
-<td>Clear Profile…</td>
+<td>Clear profile…</td>
 <td>Moderation</td>
 <td>Instance operators; asks to confirm</td>
 </tr>
 <tr>
 <td><code>workspace.revoke_invite</code></td>
-<td>Revoke Invite…</td>
+<td>Revoke invite…</td>
 <td>Workspace</td>
 <td>Opens an invite picker; asks to confirm</td>
 </tr>
 <tr>
 <td><code>workspace.accept_join_request</code></td>
-<td>Accept Join Request…</td>
+<td>Accept join request…</td>
 <td>Workspace</td>
 <td>Owners and moderators; opens a request picker</td>
 </tr>
 <tr>
 <td><code>workspace.decline_join_request</code></td>
-<td>Decline Join Request…</td>
+<td>Decline join request…</td>
 <td>Workspace</td>
 <td>Owners and moderators; opens a request picker</td>
 </tr>
 <tr>
 <td><code>bots.new</code></td>
-<td>New Bot…</td>
+<td>New bot…</td>
 <td>Bots &amp; Webhooks</td>
 <td>Opens the form</td>
 </tr>
 <tr>
 <td><code>bots.edit</code></td>
-<td>Edit Bot…</td>
+<td>Edit bot…</td>
 <td>Bots &amp; Webhooks</td>
 <td>Opens a bot picker</td>
 </tr>
 <tr>
 <td><code>bots.deactivate</code></td>
-<td>Deactivate Bot…</td>
+<td>Deactivate bot…</td>
 <td>Bots &amp; Webhooks</td>
 <td>Opens a bot picker; asks to confirm</td>
 </tr>
 <tr>
 <td><code>bots.new_webhook</code></td>
-<td>New Webhook…</td>
+<td>New webhook…</td>
 <td>Bots &amp; Webhooks</td>
 <td>The focused channel; opens the dialog</td>
 </tr>
 <tr>
 <td><code>bots.revoke_webhook</code></td>
-<td>Revoke Webhook…</td>
+<td>Revoke webhook…</td>
 <td>Bots &amp; Webhooks</td>
 <td>Opens a webhook picker; asks to confirm</td>
 </tr>
 <tr>
 <td><code>plugins.install</code></td>
-<td>Install Plugin…</td>
+<td>Install plugin…</td>
 <td>Plugins</td>
 <td>Asks for consent as installing does</td>
 </tr>
 <tr>
 <td><code>plugins.toggle</code></td>
-<td>Turn Plugin On or Off…</td>
+<td>Turn plugin on or off…</td>
 <td>Plugins</td>
 <td>Opens a plugin picker</td>
 </tr>
 <tr>
 <td><code>plugins.update</code></td>
-<td>Update Plugin…</td>
+<td>Update plugin…</td>
 <td>Plugins</td>
 <td>Opens a picker of plugins with an update</td>
 </tr>
 <tr>
 <td><code>plugins.uninstall</code></td>
-<td>Uninstall Plugin…</td>
+<td>Uninstall plugin…</td>
 <td>Plugins</td>
 <td>Opens a plugin picker; asks to confirm</td>
 </tr>
 <tr>
 <td><code>plugins.revoke_ai_access</code></td>
-<td>Revoke a Plugin&#39;s AI Access…</td>
+<td>Revoke a plugin&#39;s AI access…</td>
 <td>Plugins</td>
 <td>Desktop only; opens a plugin picker</td>
 </tr>
 <tr>
 <td><code>people.add_contact</code></td>
-<td>Add to Contacts</td>
+<td>Add to contacts</td>
 <td>People</td>
 <td>The person in context, else a picker</td>
 </tr>
 <tr>
 <td><code>people.remove_contact</code></td>
-<td>Remove from Contacts</td>
+<td>Remove from contacts</td>
 <td>People</td>
 <td>The person in context, else a picker</td>
 </tr>
@@ -1451,124 +1491,166 @@ there.</p>
 </tr>
 <tr>
 <td><code>people.accept_request</code></td>
-<td>Accept Message Request</td>
+<td>Accept message request</td>
 <td>People</td>
 <td>The open request</td>
 </tr>
 <tr>
 <td><code>people.ignore_request</code></td>
-<td>Ignore Message Request</td>
+<td>Ignore message request</td>
 <td>People</td>
 <td>The open request</td>
 </tr>
 <tr>
 <td><code>people.report_request</code></td>
-<td>Report Message Request…</td>
+<td>Report message request…</td>
 <td>People</td>
 <td>The open request; opens the report dialog</td>
 </tr>
 <tr>
 <td><code>people.read_request_first</code></td>
-<td>Read Message Request First</td>
+<td>Read message request first</td>
 <td>People</td>
 <td>The open request</td>
 </tr>
 <tr>
 <td><code>agents.approve_request</code></td>
-<td>Approve the Agent&#39;s Request…</td>
+<td>Approve the agent&#39;s request…</td>
 <td>Agents</td>
 <td>Desktop only; always shows a loud warning and asks to confirm</td>
 </tr>
 <tr>
 <td><code>agents.refuse_request</code></td>
-<td>Refuse the Agent&#39;s Request</td>
+<td>Refuse the agent&#39;s request</td>
 <td>Agents</td>
 <td>Desktop only; runs at once</td>
 </tr>
 <tr>
 <td><code>agents.approve_pairing</code></td>
-<td>Connect the Waiting Agent…</td>
+<td>Connect the waiting agent…</td>
 <td>Agents</td>
 <td>Desktop only; always shows a loud warning and asks to confirm</td>
 </tr>
 <tr>
 <td><code>agents.refuse_pairing</code></td>
-<td>Don&#39;t Connect the Waiting Agent</td>
+<td>Don&#39;t connect the waiting agent</td>
 <td>Agents</td>
 <td>Desktop only; runs at once</td>
 </tr>
 <tr>
 <td><code>agents.disconnect</code></td>
-<td>Disconnect Agent…</td>
+<td>Disconnect agent…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.choose_reads</code></td>
-<td>Choose What an Agent Can Read…</td>
+<td>Choose what an agent can read…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.choose_plugin_commands</code></td>
-<td>Choose an Agent&#39;s Commands…</td>
+<td>Choose an agent&#39;s commands…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.open_runs</code></td>
-<td>Open Agent Runs</td>
+<td>Open agent runs</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.connect_agent</code></td>
-<td>Connect an Agent…</td>
+<td>Connect an agent…</td>
 <td>Agents</td>
 <td>Desktop only; shows a credential once</td>
 </tr>
 <tr>
 <td><code>agents.start_session</code></td>
-<td>Start Agent Session…</td>
+<td>Start agent session…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.stop_session</code></td>
-<td>Stop Agent Session</td>
+<td>Stop agent session</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.ask_about_message</code></td>
-<td>Ask Agent About Message…</td>
+<td>Ask agent about message…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.ask_about_conversation</code></td>
-<td>Ask Agent About Conversation…</td>
+<td>Ask agent about conversation…</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.open_record</code></td>
-<td>What Agents Were Given</td>
+<td>What agents were given</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
 <tr>
 <td><code>agents.clear_record</code></td>
-<td>Clear the Agents Record…</td>
+<td>Clear the agents record…</td>
 <td>Agents</td>
 <td>Desktop only</td>
+</tr>
+<tr>
+<td><code>agents.brief_project</code></td>
+<td>Brief me on this project…</td>
+<td>Agents</td>
+<td>Desktop only; fills the prompt in and does not send it</td>
+</tr>
+<tr>
+<td><code>agents.wrap_up_project</code></td>
+<td>Wrap up this session…</td>
+<td>Agents</td>
+<td>Desktop only; fills the request in and does not send it</td>
+</tr>
+<tr>
+<td><code>agents.new_cloud_task</code></td>
+<td>New cloud agent task…</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>agents.send_conversation_to_cloud</code></td>
+<td>Send channel to a cloud agent…</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>agents.send_message_to_cloud</code></td>
+<td>Send message to a cloud agent…</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>agents.rename_session</code></td>
+<td>Rename agent session…</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>plugins.discover</code></td>
+<td>Discover plugins</td>
+<td>Plugins</td>
+<td></td>
 </tr>
 </tbody></table></div>
 <p>The <code>settings.open.*</code> commands open one settings tab each. The id is <code>settings.open.</code> and the
 tab&#39;s key with every run of characters other than <code>a</code>-<code>z</code> and <code>0</code>-<code>9</code> turned into <code>_</code>, and the
 title is <code>Settings: </code> and the tab&#39;s label. They are offered where the tab is shown. The tabs of
 the Workspace section are in category Workspace, the others in App.</p>
-<p>A new app command is added to this table, and to the server&#39;s list of app command ids, in the
+<p>A new app command is added to this table, to the server&#39;s list of app command ids and to <a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/app-command-ids.txt"><code>docs/app-command-ids.txt</code></a>, in the
 same release that ships it in the client. Until a server knows an id it refuses keybinds to it,
 and the client keeps them on the device.</p>
 <h4 id="agent-approval-commands">Agent approval commands <a class="anchor" href="#agent-approval-commands" aria-label="Link to this section">#</a></h4>
@@ -1635,8 +1717,8 @@ arguments it asks for when the macro runs (<code>ask</code>). The step&#39;s com
 <code>agents.refuse_pairing</code>, <code>agents.disconnect</code>, <code>agents.choose_reads</code>,
 <code>agents.choose_plugin_commands</code>, <code>agents.open_runs</code>, <code>agents.open_record</code>,
 <code>agents.clear_record</code>, <code>agents.connect_agent</code>, <code>agents.start_session</code>, <code>agents.stop_session</code>,
-<code>agents.ask_about_message</code>, <code>agents.ask_about_conversation</code> and
-<code>workspace.open_agent_sessions</code></li>
+<code>agents.ask_about_message</code>, <code>agents.ask_about_conversation</code>, <code>agents.brief_project</code>,
+<code>agents.wrap_up_project</code> and <code>workspace.open_agent_sessions</code></li>
 <li>a plugin command, <code>plugin.&lt;pluginId&gt;.&lt;command&gt;</code>: the plugin id has at least three segments
 of ASCII letters, digits and hyphens (<a href="../specs/plugin-protocol-v1.html"><code>specs/plugin-protocol-v1.md</code></a>, section 2), the command&#39;s
 own id one or more segments of ASCII letters, digits, <code>_</code> and <code>-</code>, all joined by <code>.</code>. The
@@ -1819,9 +1901,9 @@ reference user commands or macros&quot;. An action must name a builtin command: 
 command: &lt;id&gt;&quot;. A pipeline saved before these limits runs at most its first 10 actions and skips
 an action naming a macro or a workspace macro. A Post as bot action is the one that runs without a
 confirmation, as a bot rather than as the pipeline&#39;s creator (<a href="bots.html"><code>bots.md</code></a>).</p>
-<p>Each action runs in the pipeline&#39;s workspace. For New Message, Message Updated, Message Deleted
-and Reactions Updated, its context also holds the event&#39;s conversation, so an action&#39;s
-<code>conversation_id</code> may be left out; for Member Joined and Workspace State Changed it holds none.
+<p>Each action runs in the pipeline&#39;s workspace. For New message, Message updated, Message deleted
+and Reactions updated, its context also holds the event&#39;s conversation, so an action&#39;s
+<code>conversation_id</code> may be left out; for Member joined and Workspace state changed it holds none.
 An action&#39;s context never holds a thread, a selected message or selected text, so an argument
 that needs one must be given in <code>args</code>.</p>
 <p>The server keeps at most 32 unanswered confirmation challenges per user; issuing one more drops
@@ -2347,7 +2429,7 @@ still need a fresh invite after unban.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/8349b6c54f561d2ce75267fd03809443d8a7eced/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>8349b6c</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/27c7ed6ff8ebee22bb8f3d44920fda99bc71a690/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>27c7ed6</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

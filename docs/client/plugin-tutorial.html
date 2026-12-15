@@ -198,12 +198,13 @@ it(&quot;installs, greets and updates the panel&quot;, async () =&gt; {
 <h2 id="6-build-and-install">6. Build and install <a class="anchor" href="#6-build-and-install" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-sh">npm run bundle</code></pre>
 <p>It writes <code>dist/dev.example.greeter</code> and <code>dist/dev.example.greeter-0.1.0.rimbundle</code> and prints
-<code>sha256 &lt;hash&gt;  size &lt;bytes&gt;</code>. The folder holds <code>rim-plugin.json</code>, an executable <code>main.mjs</code> with
-the SDK inside, and <code>panels/</code>. In the desktop app, choose that folder with Settings → Plugins →
-Install from local folder. The app copies it to <code>~/.rim/plugins/dev.example.greeter/</code> and opens
-Plugin Permissions: the name, version and author, the description under &quot;From the plugin
-author:&quot;, the warning that a local process runs with your account&#39;s access, and one checkbox,
-&quot;Render UI Panels&quot;. <strong>Approve and turn on</strong> grants it and starts the plugin.</p>
+<code>sha256 &lt;hash&gt;  size &lt;bytes&gt;</code>. The folder holds <code>rim-plugin.json</code>, an executable <code>main.mjs</code> with the
+SDK inside, and <code>panels/</code>. In the desktop app, choose that folder with Settings → Plugin development
+(in the Advanced group) → Install from local folder. The app copies it to
+<code>~/.rim/plugins/dev.example.greeter/</code> and opens Plugin Permissions: the name, version and author,
+the description under &quot;From the plugin author:&quot;, the warning that a local process runs with your
+account&#39;s access, and one checkbox, &quot;Render UI Panels&quot;. <strong>Approve and turn on</strong> grants it and starts
+the plugin.</p>
 <h2 id="7-try-it">7. Try it <a class="anchor" href="#7-try-it" aria-label="Link to this section">#</a></h2>
 <p>Open a conversation. The palette lists <strong>Greeter: Greet</strong> under Greeter; running it shows the toast
 &quot;Greeter: Greet: Hello, &lt;your name&gt;!&quot;. <strong>Open Greetings</strong> in the palette, or the top bar&#39;s
@@ -230,7 +231,7 @@ tool panel; its button runs the same command. <code>host.log</code> lines and st
   },
 },</code></pre>
 <p>The host adds <code>conversation_id</code> to <code>args</code> and lists the command only while a conversation is open.
-Run <code>npm run bundle</code>, uninstall the old copy in Settings → Plugins and install the folder again.
+Run <code>npm run bundle</code>, uninstall the old copy in Settings → Plugins and install the folder again in Settings → Plugin development (under Advanced).
 The prompt now has a second checkbox, &quot;Read your conversations: this plugin sees the messages
 stored on this device, except those of encrypted DMs and groups.&quot; Unchecked, the command fails
 with <code>CAPABILITY_DENIED</code>. The Permissions button reopens the prompt; revoking any permission stops
@@ -268,26 +269,27 @@ plugin. Set <code>&quot;entrypoint&quot;: &quot;main.mjs&quot;</code> in <code>r
 npx rim-plugin-bundle --check --entry main.ts .      # exits 1 when main.mjs is stale; run it in CI
 printf 'node_modules/\ndist/\n' &gt; .gitignore
 git init &amp;&amp; git add . &amp;&amp; git commit -m &quot;Add the Greeter plugin&quot;</code></pre>
-<p>Push it to a host such as GitHub; others paste its <code>https://</code> URL into Settings → Plugins →
-Install from git URL. With only <code>devDependencies</code> nothing more runs; with <code>dependencies</code> the app
+<p>Push it to a host such as GitHub; others paste its <code>https://</code> URL into Settings → Plugin development
+→ Install from git URL. With only <code>devDependencies</code> nothing more runs; with <code>dependencies</code> the app
 shows the <code>npm install --production</code> it would run and asks first. A release can attach the
-<code>.rimbundle</code> of <code>npm run bundle</code> for Install from link as <code>https://host/path/dev.example.greeter-0.1.0.rimbundle#sha256=&lt;hash&gt;</code>. Without <code>--entry</code>,
+<code>.rimbundle</code> of <code>npm run bundle</code> for Install from link as
+<code>https://host/path/dev.example.greeter-0.1.0.rimbundle#sha256=&lt;hash&gt;</code>. Without <code>--entry</code>,
 <code>npx rim-plugin-bundle .</code> takes the committed <code>main.mjs</code> as it is instead of building it; once
 <code>--check</code> passes, both give the same <code>.rimbundle</code>.</p>
 <h2 id="11-sign-and-publish-to-a-workspace">11. Sign and publish to a workspace <a class="anchor" href="#11-sign-and-publish-to-a-workspace" aria-label="Link to this section">#</a></h2>
-<p>On a desktop that holds your account&#39;s identity key (Settings → Security), Settings → Plugins
-shows <strong>Sign and publish…</strong> on each installed plugin. A plugin installed from git is signed as its
-checkout&#39;s <code>origin</code> URL, commit and tree hash; any other as a bundle of its installed folder. Give
-a publisher name and choose Sign. An Owner or Moderator of the workspace picks Recommended or
-Required and chooses Publish; anyone else chooses Export… and hands the <code>.rimsig.json</code> to one, who
-adds it in Workspace settings → Plugins → Add from files. Members find it in the palette&#39;s
-&quot;Workspace plugins&quot; (<a href="workspace-plugins.html">workspace plugins</a>).</p>
+<p>On a desktop that holds your account&#39;s identity key (Settings → Security), Settings → Plugin
+development shows <strong>Sign and publish…</strong> for each installed plugin. A plugin installed from git is
+signed as its checkout&#39;s <code>origin</code> URL, commit and tree hash; any other as a bundle of its installed
+folder. Give a publisher name and choose Sign. An Owner or Moderator of the workspace picks
+Recommended or Required and chooses Publish; anyone else chooses Export… and hands the
+<code>.rimsig.json</code> to one, who adds it in Workspace settings → Plugins → Add from files. Members find it
+in the palette&#39;s &quot;Workspace plugins&quot; (<a href="workspace-plugins.html">workspace plugins</a>).</p>
 
     </main>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/plugin-tutorial.md">rim-ui/docs/plugin-tutorial.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/plugin-tutorial.md">rim-ui/docs/plugin-tutorial.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

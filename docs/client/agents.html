@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect an AI agent · RIM</title>
-<meta name="description" content="An outside agent is a program on your computer that works with its own AI model, such as Claude Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve each message before it …">
+<title>Connect an agent · RIM</title>
+<meta name="description" content="An agent is a program on your computer that works with its own AI model, such as Claude Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve each message before it posts. This …">
 <link rel="icon" href="../../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -38,7 +38,7 @@
 <a href="../../api/index.html">API</a>
 <a href="../../specs/index.html">Specs</a></nav></div>
 <div class="container docs-wrap">
-  <div class="crumbs"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><a href="../using-rim.html">Using RIM</a><span aria-hidden="true">/</span><span>Connect an AI agent</span></div>
+  <div class="crumbs"><a href="../index.html">Docs</a><span aria-hidden="true">/</span><a href="../using-rim.html">Using RIM</a><span aria-hidden="true">/</span><span>Connect an agent</span></div>
   <div class="page with-toc">
     <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ol>
@@ -47,7 +47,7 @@
 <li><a href="#before-you-start">Before you start</a></li>
 <li><a href="#turn-it-on">Turn it on</a></li>
 <li><a href="#connect-claude-code">Connect Claude Code</a></li>
-<li><a href="#connect-another-agent">Connect another agent</a></li>
+<li><a href="#connect-another-agent">Connect another agent</a><ol><li><a href="#let-rim-add-itself-to-claude-code">Let RIM add itself to Claude Code</a></li></ol></li>
 <li><a href="#for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol</a></li>
 <li><a href="#agents-rim-starts">Agents RIM starts</a></li>
 <li><a href="#sessions">Sessions</a></li>
@@ -65,8 +65,8 @@
 </ol>
 </details></aside>
     <main id="content" class="prose">
-<h1 id="connect-an-ai-agent">Connect an AI agent</h1>
-<p>An outside agent is a program on your computer that works with its own AI model, such as Claude
+<h1 id="connect-an-agent">Connect an agent</h1>
+<p>An agent is a program on your computer that works with its own AI model, such as Claude
 Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve
 each message before it posts. This page shows how. It is for the person using RIM.</p>
 <h2 id="the-short-way">The short way <a class="anchor" href="#the-short-way" aria-label="Link to this section">#</a></h2>
@@ -75,11 +75,11 @@ and the other ways.</p>
 <ol>
 <li>Install the desktop app and sign in (<a href="install.html">Install</a>). Agents need the desktop app; the
 web app can&#39;t start or connect them.</li>
-<li>Open <strong>Settings &gt; Agents</strong> and turn on <strong>Let agents on this computer connect</strong>. Under <strong>Agents
-RIM starts</strong>, choose <strong>Install</strong> next to an agent such as Claude Code, or <strong>Add</strong> next to one
-that shows <strong>Found on this computer</strong>. Sign in to the agent itself if it asks.</li>
+<li>Open <strong>Settings &gt; Agents</strong> and turn on <strong>Let agents on this computer connect</strong>. Under <strong>More &gt;
+Supported agents</strong>, choose <strong>Install</strong> next to an agent such as Claude Code, or <strong>Add</strong> next to
+one that shows <strong>Found on this computer</strong>. Sign in to the agent itself if it asks.</li>
 <li>Choose <strong>Open agent sessions</strong>, then <strong>Start a session</strong>: pick the agent and the folder it
-works in.</li>
+works in. Each agent RIM runs also has <strong>Start a session</strong> in <strong>Settings &gt; Agents</strong>.</li>
 <li>In a channel&#39;s header choose <strong>Ask an agent</strong> (or <strong>Ask agent about #channel</strong> in its menu),
 pick the session, and answer <strong>Let it read #channel</strong>. Until you do, the agent can read
 nothing in RIM.</li>
@@ -146,28 +146,110 @@ says how you grant one. The same holds for an agent connected from RIM, below.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
 <p>Codex, opencode, Gemini CLI, GitHub Copilot, Cursor, VS Code and other MCP tools connect from
 inside RIM. Claude Code can too, if you&#39;d rather not use the plugin.</p>
 <ol>
-<li>Open <strong>Settings &gt; Agents</strong> and choose <strong>Connect an agent</strong>. The command palette&#39;s <strong>Connect an
-Agent…</strong> opens the same dialog.</li>
-<li>Type a name: what you&#39;ll call it in RIM, for example &quot;Codex on laptop&quot;. Choose <strong>Connect</strong>.</li>
-<li>RIM adds the agent, with nothing granted, and shows its setup <strong>once</strong>:<ul>
+<li><p>Open <strong>Settings &gt; Agents</strong> and choose <strong>Add an agent</strong>. The command palette&#39;s <strong>Connect an
+Agent…</strong> opens the same window. It goes step by step, with <strong>Back</strong>, <strong>Cancel</strong> and
+<strong>Continue</strong>.</p>
+</li>
+<li><p><strong>Tool:</strong> pick Claude Code, Codex, Gemini CLI, Copilot CLI, opencode, Cursor, VS Code or Other
+(MCP).</p>
+</li>
+<li><p><strong>How it runs</strong>, only for a tool RIM can start: <strong>RIM starts it</strong> (recommended) installs it if
+it&#39;s missing and offers signing in once, with no token and no terminal; <strong>I run it myself</strong>
+gives it a token. For the other tools this step is skipped.</p>
+</li>
+<li><p><strong>Connect.</strong> When RIM starts it, install it or add the copy on this computer here, with the
+installer&#39;s progress in the step; if that fails, <strong>Run it myself instead</strong> switches to a token.
+When you run it yourself, RIM adds the agent, with nothing granted, and shows its setup
+<strong>once</strong>:</p>
+<ul>
 <li>the address, <code>http://127.0.0.1:47821/mcp</code>;</li>
 <li>the token, hidden until you choose <strong>Show</strong>, with <strong>Copy</strong>;</li>
-<li>a tab for each tool, with the setup to paste, the token already in it, and where it goes.</li>
+<li>a tab for each tool, the one you picked open, with the setup to paste, the token already in
+it, and where it goes.</li>
 </ul>
+<p>For Claude Code, the desktop app can write that setup for you:
+<a href="#let-rim-add-itself-to-claude-code">Let RIM add itself to Claude Code</a>.</p>
 </li>
-<li>Paste the setup into the tool, then choose <strong>Choose what it can read</strong> to pick its channels,
-or <strong>Later</strong>. The agent is in the list like one that paired, and can read nothing until you
-choose what.</li>
+<li><p><strong>Access:</strong> tick the channels it may read. <strong>Continue</strong> stays off until something is ticked;
+<strong>Skip for now</strong> goes on with nothing granted.</p>
+</li>
+<li><p><strong>Done</strong> sums up what you set up and says &quot;Waiting for … to connect…&quot; until the agent first
+reaches RIM, then &quot;Connected just now&quot;. When RIM starts it, <strong>Start a session</strong> opens one.</p>
+</li>
 </ol>
 <p>There is no code to compare: you started it inside RIM. While <strong>Let agents on this computer
-connect</strong> is off, the dialog says so and offers the switch, and connects nothing.</p>
+connect</strong> is off, the Connect step says so and offers <strong>Turn on</strong>, and shows no token until it&#39;s
+on.</p>
+<p>Closing the window before the Connect step adds nothing. An agent whose token you never showed,
+copied or let RIM write for you is removed again when you go back from Connect, choose <strong>Let RIM
+start it</strong>, or close the window before the last step. Closing it after the token was shown
+keeps that one agent, listed as <strong>Setup not finished</strong> with <strong>Finish setup</strong>, which opens the
+window again at Connect with a new token. Adding the same tool again offers <strong>Use the unfinished
+one</strong> instead of a second entry.</p>
+<h3 id="let-rim-add-itself-to-claude-code">Let RIM add itself to Claude Code <a class="anchor" href="#let-rim-add-itself-to-claude-code" aria-label="Link to this section">#</a></h3>
+<p>On the desktop app, when you pick Claude Code and <strong>I run it myself</strong>, the Connect step looks for
+Claude Code first and says what it found, such as &quot;Found Claude Code&#39;s command line and its
+settings, ~/.claude.json.&quot; Then it offers one of these:</p>
+<ul>
+<li><strong>Add it to Claude Code for me</strong>, when Claude Code has no server called <code>rim</code> yet.</li>
+<li><strong>Update it</strong>, when it has one: it shows that server&#39;s address, and updating gives it the new
+token under the same name. When that server is RIM&#39;s and a Claude Code agent you run is
+already connected, updating gives that agent the new token and keeps what it can read, instead
+of adding a second one. A server called <code>rim</code> that isn&#39;t RIM&#39;s is offered for updating too.</li>
+<li>Nothing to press, when RIM can&#39;t read the settings file (it isn&#39;t JSON, it&#39;s a link to another
+file, or it&#39;s very large): RIM says so and leaves the file alone.</li>
+<li><strong>Let RIM start it</strong>, when RIM finds no Claude Code command line, even if it finds its
+settings file: Claude Code inside the Claude app may not read that file.</li>
+</ul>
+<p><strong>Do it by hand</strong>, below the offer, always has the setup from the table further down.</p>
+<p>Before it changes anything, RIM asks in a system dialog that names the file, for example &quot;RIM
+will add a server called rim to ~/.claude.json, so Claude Code can reach RIM on this computer. A
+copy of the file is kept as ~/.claude.json.rim-backup.&quot; Choose <strong>Add</strong> (or <strong>Update</strong>) to go on;
+anything else leaves the file as it was and the step says &quot;You said no, so nothing was changed.&quot;</p>
+<p>What RIM writes:</p>
+<ul>
+<li>the file Claude Code reads for your user: <code>~/.claude.json</code>, or <code>.claude.json</code> in
+<code>CLAUDE_CONFIG_DIR</code> when that is set;</li>
+<li>only <code>mcpServers.rim</code>, with <code>&quot;type&quot;: &quot;http&quot;</code>, the address and an <code>Authorization: Bearer</code>
+header. Every other setting and server keeps its value, but RIM writes the whole file again:
+the keys at every level come back sorted by name (capital letters before small ones), indented
+with two spaces, and a number may be spelt differently, such as <code>1e3</code> as <code>1000.0</code>. The order of
+items in a list is kept;</li>
+<li>first a copy of the old file next to it, <code>.claude.json.rim-backup</code>. The next change replaces
+that copy, so keep your own if you want an older one;</li>
+<li>the new file, put in place in one step, so Claude Code never reads half of it.</li>
+</ul>
+<p>On Linux and macOS both files are readable only by you (mode 0600, or narrower when the old file
+was). On Windows RIM sets no permissions of its own: both files get the access rules of the
+folder they&#39;re in, as any new file there does.</p>
+<p>Then start or restart Claude Code; a session that&#39;s already open won&#39;t see the change. The step
+shows &quot;Waiting for Claude Code…&quot; with a timer and moves on to <strong>Access</strong> when Claude Code first
+reaches RIM. After two minutes it says &quot;Claude Code hasn&#39;t connected yet&quot;, with <strong>Check again</strong>
+and the steps to do it by hand.</p>
+<p>To undo it, choose <strong>Disconnect</strong> (or <strong>Remove</strong>) for that agent in Settings &gt; Agents. When
+Claude Code&#39;s settings still hold that agent&#39;s token, the confirmation adds &quot;This also removes
+RIM from Claude Code&#39;s settings (a backup is kept).&quot;, and once the agent is disconnected RIM
+takes <code>rim</code> out of <code>mcpServers</code> (and <code>mcpServers</code> itself when nothing else is left in it), with
+the same rules as adding it: a copy first, the same permissions, the file put in place in one
+step, a link or a file RIM can&#39;t read left alone. A <code>rim</code> server with another token, such as one
+you changed by hand, is left as it is. If the file can&#39;t be changed, RIM says why and the agent
+stays disconnected; remove <code>rim</code> by hand then, or put the <code>.rim-backup</code> copy back while Claude
+Code is closed.</p>
+<p>To stop an agent for a while without losing its setup, choose <strong>Pause</strong> in its <strong>⋯</strong> menu. Its
+row then reads &quot;Paused&quot;, and RIM refuses every tool it calls with &quot;Claude Code is paused in RIM.
+Resume it in Settings › Agents.&quot; (with its own name), which the agent can tell you. It can still
+connect and list RIM&#39;s tools, so it needs no restart: <strong>Resume</strong> in the same menu lets it work
+again at once. Its token, what it can read and what it may run stay as they were, and
+Claude Code&#39;s settings are left alone. While it&#39;s paused, RIM won&#39;t start a session of its
+program: <strong>Start a session</strong> is off, and the start window lists it as &quot;Paused. Resume it in
+Settings › Agents.&quot;</p>
 <p>The setup each tab gives, with your token in place of <code>TOKEN</code>:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -239,7 +321,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -339,11 +421,11 @@ alike.</li>
 <p>Store the token where only the person can read it, and never print it or put it in a model&#39;s
 context.</p>
 <h2 id="agents-rim-starts">Agents RIM starts <a class="anchor" href="#agents-rim-starts" aria-label="Link to this section">#</a></h2>
-<p>The desktop app can also keep a list of agent programs it may start itself, under <strong>Settings &gt;
-Agents</strong>, <strong>Agents RIM starts</strong>. The web app can&#39;t: it says &quot;Starting agents needs the desktop
-app&quot;. Each one is a program that speaks the Agent Client Protocol, and RIM starts it as you, with
-access to your files.</p>
-<p><strong>The supported agents.</strong> The section lists Claude Code, opencode, Goose, Codex, Gemini CLI and
+<p>The desktop app can also keep agent programs it may start itself. Each is one row in <strong>Settings &gt;
+Agents</strong>, tagged <strong>Started by RIM</strong>, and <strong>More &gt; Supported agents</strong> installs and adds them. The
+web app can&#39;t: it says &quot;Starting agents needs the desktop app&quot;. Each one is a program that speaks
+the Agent Client Protocol, and RIM starts it as you, with access to your files.</p>
+<p><strong>The supported agents.</strong> <strong>More &gt; Supported agents</strong> lists Claude Code, opencode, Goose, Codex, Gemini CLI and
 GitHub Copilot, one row each, with what RIM finds for it on this computer:</p>
 <ul>
 <li><strong>Install</strong>, with the version and licence RIM would install, how big it is and where it comes
@@ -372,16 +454,16 @@ running their install scripts.</li>
 <li>Everything goes into RIM&#39;s own folder; nothing is installed for the whole computer. RIM keeps
 no download cache: each download and npm&#39;s cache are deleted once the install ends.</li>
 <li>RIM may then start the program it installed, so no second dialog asks. RIM adds it to
-<strong>Your agent programs</strong> and connects an agent for it, with nothing granted.</li>
+the list of agents and connects an agent for it, with nothing granted.</li>
 </ul>
 <p>The row says how far it got: downloading Node.js, downloading with how much of it arrived,
 checking, unpacking and installing. <strong>Update to</strong> installs the new version the same way, moves
 the agent to it and only then deletes the old one. <strong>Remove files</strong> asks first, deletes the
-agent&#39;s files, removes it from <strong>Your agent programs</strong> and disconnects its agent; RIM refuses
+agent&#39;s files, removes its row from the list and disconnects its agent; RIM refuses
 while one of its sessions runs.</p>
 <p><strong>Or use one you installed.</strong> An agent on your <code>PATH</code> keeps working as before.</p>
 <ol>
-<li>Choose <strong>Add</strong>, then a preset or <strong>Custom…</strong>.<ul>
+<li>Under <strong>More &gt; Supported agents</strong>, choose <strong>Add a program</strong>, then a preset or <strong>Custom…</strong>.<ul>
 <li>The presets are Claude Code (<code>claude-agent-acp</code>), Codex (<code>codex-acp</code>), Gemini CLI
 (<code>gemini --acp</code>), GitHub Copilot (<code>copilot --acp</code>), opencode (<code>opencode acp</code>) and Goose
 (<code>goose acp</code>).</li>
@@ -394,16 +476,17 @@ or choose <strong>Browse…</strong> to pick it in your system&#39;s folder dial
 <li>Choose <strong>Add</strong>. A system dialog asks whether RIM may start that program with exactly those
 arguments. Only <strong>Allow</strong> saves it. Changing the program or its arguments later asks again;
 changing the name or the folder doesn&#39;t.</li>
-<li>RIM connects an agent for it, with nothing granted, as <strong>Connect an agent</strong> does. It&#39;s in the
-list above with the others, and you choose what it may read the same way.</li>
+<li>RIM connects an agent for it, with nothing granted, as <strong>Add an agent</strong> does. It&#39;s one row in
+the list with the others, and you choose what it may read the same way.</li>
 </ol>
-<p>A program that RIM can&#39;t find on your <code>PATH</code> any more shows <strong>Not found</strong>: install it from its
-row, or <strong>Edit</strong> it to point at the one you installed.</p>
+<p>When RIM can&#39;t find a program on your <code>PATH</code> any more, its row says so: install it under <strong>More &gt;
+Supported agents</strong>, or choose <strong>Edit program…</strong> in the row&#39;s <strong>⋯</strong> menu to point at the one you
+installed.</p>
 <p><strong>Sign in.</strong> Each agent needs you to sign in to its own service once on this computer. RIM can&#39;t
 tell whether you already have, so right after installing an agent its row says: &quot;If you haven&#39;t
 used it on this computer before, sign in once.&quot; If you already use the agent here, skip it: a
-session tells you when the agent needs you to sign in. Choose <strong>Sign in</strong> next to an agent in
-<strong>Your agent programs</strong>, or right after installing it. RIM starts the agent for a moment, asks
+session tells you when the agent needs you to sign in. Choose <strong>Sign in</strong> in an agent&#39;s <strong>⋯</strong> menu
+in the list, or right after installing it. RIM starts the agent for a moment, asks
 how it signs in, and shows each way it offers, with its name and description. The dialog says
 you can close it when you&#39;re already signed in.</p>
 <ul>
@@ -429,8 +512,8 @@ this list too.</p>
 <p>A session is one agent program, started by RIM in a folder you choose, that you direct from RIM.
 Sessions run in the desktop app only; the web app says &quot;Starting agents needs the desktop app&quot;.</p>
 <p><strong>Start one.</strong> Open <strong>Agent sessions</strong>: the <strong>Open agent sessions</strong> button in <strong>Settings &gt; Agents</strong>,
-or <strong>Open Agent Sessions</strong> in the command palette. Choose <strong>Start a session</strong>, or run <strong>Start
-Agent Session…</strong>. Pick one of your agent programs (one RIM can&#39;t find is shown but can&#39;t be
+or <strong>Open agent sessions</strong> in the command palette. Choose <strong>Start a session</strong>, or run <strong>Start
+agent session…</strong>. Pick one of your agent programs (one RIM can&#39;t find is shown but can&#39;t be
 picked) and the full path of the folder it works in, which starts as the program&#39;s default folder.
 Write the path, or choose <strong>Browse…</strong> to pick the folder in your system&#39;s folder dialog.
 RIM doesn&#39;t sandbox the agent: it runs as you in that folder, with its own tools and permission
@@ -463,9 +546,23 @@ card, and later the tool call&#39;s card, also says which one it is, such as &qu
 Team&quot;, above what the agent sent.</p>
 <p><strong>Cancel or stop.</strong> <strong>Cancel turn</strong> stops what the agent is doing now and refuses its waiting
 requests; the session stays open for your next prompt. <strong>Stop</strong> ends the agent program, after
-asking while a turn is running; <strong>Stop Agent Session</strong> does the same for the session that&#39;s open.
+asking while a turn is running; <strong>Stop agent session</strong> does the same for the session that&#39;s open.
 Quitting RIM stops every session. Closing the window to the tray keeps them running, and signing
 out stops them.</p>
+<p><strong>Name it.</strong> A session is listed by the title its agent gives it, or by your first prompt until
+it does. To give it a name of your own, write it in <strong>Name (optional)</strong> when you start the
+session, or later choose the pencil beside the title in the session&#39;s header, <strong>Rename</strong> on its row in <strong>Agent sessions</strong>, or run <strong>Rename agent session…</strong> while its
+page is open. Write the name and press Enter, or click away, to keep it; Escape drops the change.
+The name is one line of at most 120 characters, and it is shown everywhere the title was: the
+lists, the page, notifications and the chooser of <strong>Ask agent</strong>. Saving an empty name brings back
+the agent&#39;s title. It is kept on this device with the session&#39;s entry in the recent list, and the
+agent never sees it.</p>
+<p><strong>Projects in the lists.</strong> In the short lists, Home&#39;s <strong>Agent sessions</strong> box and the top bar&#39;s
+menu, a session of a project shows the project&#39;s name beside the agent&#39;s. A project&#39;s own page
+leaves it out, since every session there belongs to it.</p>
+<p><strong>Wrap up.</strong> In a session that belongs to a project, <strong>Wrap up</strong>, before <strong>Stop</strong>, asks the agent
+for a handoff note for the project and opens the draft beside the transcript; it waits while a
+turn runs. See <a href="projects.html#handoff-notes">Projects</a>.</p>
 <p><strong>Leave it.</strong> Leaving a session&#39;s page keeps the session running. The arrow beside the agent&#39;s
 name goes to <strong>Agent sessions</strong>. <strong>Back</strong> in the top bar goes to where you were before: the list
 for a session opened from it, the channel for one opened with <strong>Ask agent about</strong>. Home, <strong>Direct
@@ -507,7 +604,8 @@ that session, the same words show as a notice in the app with <strong>Open</stro
 the session itself nothing shows. They follow your notification settings, and the open
 workspace&#39;s pause and quiet hours. Choosing one opens the session.</p>
 <p><strong>Running and recent.</strong> <strong>Agent sessions</strong> lists the sessions running now, as Working, Needs
-you, Ready or Failed, and up to 20 recent ones, with the agent, the title, the folder and when
+you, Ready or Failed, and the recent ones (up to 20 for each project and 20 outside projects, so
+a busy project doesn&#39;t push out the rest), with the agent, the title, the folder and when
 it last did something. The title is the one the agent gives the session, or the start of your
 first prompt. A dot marks a session that finished or started waiting since you last had it open.
 The <strong>Agent sessions</strong> box on Home shows the same, up to six, with <strong>New session</strong> and <strong>All
@@ -516,7 +614,7 @@ added an agent program: it shows how many sessions wait for you, or a dot while 
 and opens that list under the bar.</p>
 <p><strong>Transcripts aren&#39;t kept.</strong> RIM keeps a session&#39;s transcript in memory while the app runs, and
 never stores it. The recent list keeps only the agent, the folder, the agent&#39;s id for the session,
-the title and the times, sealed with your account on this device. The agent may keep its own
+the title, the times and the project it belongs to, sealed with your account on this device. The agent may keep its own
 history, in its own way.</p>
 <p><strong>Reopen one.</strong> A session you stopped keeps its transcript in memory until you close it or the
 app quits. Choosing it in the recent list shows that transcript as it ended, with <strong>Reopen</strong>.
@@ -527,8 +625,10 @@ when the agent can: it shows the history it kept, with your earlier prompts as t
 them and the &quot;About:&quot; chip where you attached a channel or a message. When the agent kept only
 the channel&#39;s ids, RIM names the channel in the chip if you can see it, and otherwise says
 &quot;About: a RIM channel&quot; or &quot;About: a message in a RIM channel&quot;. An agent that can&#39;t says
-&quot;&lt;agent&gt; can&#39;t reopen past sessions. Start a new one.&quot; <strong>Remove</strong> only takes a session off the
-list.</p>
+&quot;&lt;agent&gt; can&#39;t reopen past sessions. Start a new one.&quot; An agent keeps a session only once
+something was sent in it, so a session you never wrote in is not offered to reopen. When the agent
+has no record of a session, reopening says so and the session is no longer offered to reopen.
+<strong>Remove</strong> only takes a session off the list.</p>
 <h2 id="ask-agent-about-a-message-or-channel">Ask agent about a message or channel <a class="anchor" href="#ask-agent-about-a-message-or-channel" aria-label="Link to this section">#</a></h2>
 <p>In the desktop app, a channel&#39;s header has an <strong>Ask an agent</strong> button and its menu has <strong>Ask agent
 about #channel</strong>, which do the same; a message&#39;s menu has <strong>Ask agent…</strong>. The commands <strong>Ask Agent
@@ -586,7 +686,7 @@ see its progress. Starting one uses your Claude plan, up to 30 starts an hour pe
 </ul>
 <p><strong>Send a task.</strong> A message&#39;s menu has <strong>Send to a cloud agent…</strong>, a channel&#39;s menu <strong>Send #channel
 to a cloud agent…</strong>, and the commands <strong>Send Message to a Cloud Agent…</strong>, <strong>Send Channel to a
-Cloud Agent…</strong> and <strong>New Cloud Agent Task…</strong> do the same. Direct messages, groups and encrypted
+Cloud Agent…</strong> and <strong>New cloud agent task…</strong> do the same. Direct messages, groups and encrypted
 conversations can&#39;t be sent, as with <strong>Ask agent</strong>.</p>
 <ol>
 <li><strong>Choose the agent and where.</strong> For Copilot, the repository (<code>owner/repo</code>) and a branch, or
@@ -700,8 +800,9 @@ read every one you can and hand it to the agent, whatever channels you chose abo
 conversations take a separate permission. The screen warns you when a plugin has either. When a
 plugin changes, its ticks stop working until you choose again.</p>
 <h2 id="see-what-it-was-given">See what it was given <a class="anchor" href="#see-what-it-was-given" aria-label="Link to this section">#</a></h2>
-<p>Each agent&#39;s page in <strong>Settings &gt; Agents</strong> lists the channels it read, how many messages, and when.
-Two buttons show more:</p>
+<p>Each agent&#39;s detail, which opens under its row in <strong>Settings &gt; Agents</strong> when you choose its name,
+lists the channels it read, how many messages, and when. Two buttons, also in the row&#39;s <strong>⋯</strong> menu,
+show more:</p>
 <ul>
 <li><strong>What it was given</strong>: every request, with the time, the tool, the channel, the message ids,
 what it asked to post or run, RIM&#39;s or a plugin&#39;s command, and how that ended, and what RIM
@@ -711,14 +812,27 @@ text, search text, or a command&#39;s arguments or results.</li>
 minutes between them. It&#39;s a grouping by time: RIM can&#39;t see where the agent&#39;s task starts or
 ends, or what it does between requests.</li>
 </ul>
-<p><strong>What agents were given</strong> and <strong>All runs</strong>, under the list, show the same for every agent,
+<p>The commands <strong>What agents were given</strong> and <strong>Open agent runs</strong> show the same for every agent,
 including ones you disconnected. Home can show the newest runs too, in the <strong>Your agents&#39; runs</strong>
 box (<a href="home.html">Home</a>).</p>
+<p>A project&#39;s <strong>Brief me</strong> reads the project&#39;s new messages as the project&#39;s identity, through the
+same checked reads, so each page it read is in the record as that identity&#39;s <code>rim_read_messages</code>
+before the brief&#39;s prompt is sent, with every message id on the page, also those older than the
+messages it handed over (<a href="projects.html">Projects</a>).</p>
 <p>The record stays on this computer for 30 days. <strong>Clear the whole record</strong> empties it for every
 agent and leaves one line saying you did.</p>
 <p>A channel&#39;s header says &quot;your agent can read this&quot; when one of your agents may read that channel.</p>
 <h2 id="disconnect-it">Disconnect it <a class="anchor" href="#disconnect-it" aria-label="Link to this section">#</a></h2>
-<p>Pick the agent in <strong>Settings &gt; Agents</strong> and choose <strong>Disconnect</strong>. From then on it can&#39;t reach RIM.</p>
+<p>In <strong>Settings &gt; Agents</strong>, open the agent&#39;s <strong>⋯</strong> menu and choose <strong>Disconnect</strong>, or <strong>Remove</strong> for
+an agent RIM starts, which also removes its program. RIM asks first. From then on it can&#39;t reach
+RIM.</p>
+<p><strong>Agents in projects.</strong> An agent program has a separate identity in each project it ran in
+(<a href="projects.html"><code>docs/projects.md</code></a>, &quot;What agents can read in a project&quot;). These are not rows of their own: the
+program&#39;s row says <strong>Also reads for projects:</strong>, with each project&#39;s name, which opens its
+settings, and <strong>Disconnect</strong>. Disconnecting one
+ends only that identity, at once and with a toast that says so, and the program&#39;s next session in
+the project makes a new one. An identity whose project is gone is disconnected when RIM loads your
+account&#39;s data.</p>
 <p>Disconnecting can&#39;t take anything back. What the agent already read stays with it.</p>
 <p>Removing RIM from Claude Code, or the setup from any other tool, doesn&#39;t end its access, and neither does connecting it again: the
 older entry keeps working. <strong>Disconnect</strong> in RIM is what ends it.</p>
@@ -765,7 +879,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/9eef1d55b00a017377db7585b4d3bdcfb246b1b3/docs/agents.md">rim-ui/docs/agents.md</a> at <code>9eef1d5</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/agents.md">rim-ui/docs/agents.md</a> at <code>c296b0c</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
