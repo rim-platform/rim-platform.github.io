@@ -36,11 +36,10 @@ navigation?.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
 
-navigation?.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMenu();
-    menuButton?.focus();
-  }
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menuButton?.getAttribute("aria-expanded") !== "true") return;
+  closeMenu();
+  menuButton.focus();
 });
 
 document.querySelector(".toc")?.addEventListener("click", (event) => {

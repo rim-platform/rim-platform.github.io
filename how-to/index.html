@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use RIM · RIM</title>
-<meta name="description" content="Short walkthroughs with screenshots: take a bug report from chat to a reviewed fix with your coding agent, send a GitHub release into a channel, and make a Heads down shortcut.">
+<meta name="description" content="Get started with RIM: create an account and workspace, connect a coding agent, organize a project, post GitHub releases and make a Heads down shortcut.">
 <link rel="canonical" href="https://rim-platform.org/how-to/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rim-platform.org/how-to/">
 <meta property="og:title" content="How to use RIM">
-<meta property="og:description" content="Pick a task and follow a few illustrated steps: a bug report to a reviewed fix with your coding agent, a GitHub release in a channel, a Heads down shortcut.">
+<meta property="og:description" content="Step-by-step guides to your first workspace, coding agent, project, GitHub webhook and Heads down shortcut.">
 <meta property="og:image" content="https://rim-platform.org/assets/social-preview.jpg">
 <meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="../favicon.ico">
@@ -28,15 +28,12 @@
     <a class="brand" href="../index.html" aria-label="RIM home"><img src="../assets/rim-lockup-glow-inverse.svg" alt="" width="98" height="58"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
     <nav class="site-nav" id="site-navigation" data-open="false" aria-label="Main navigation">
-      <a href="../index.html#uses">What it's for</a>
-      <a href="../index.html#privacy">Privacy</a>
-      <a href="../how-it-works/index.html">How it works</a>
+      <a href="../index.html#uses">Why RIM</a>
       <a href="index.html" aria-current="location">How to use RIM</a>
-      <a href="../index.html#download">Download</a>
-      <a href="../index.html#community">Community</a>
-      <a href="../docs/client/getting-started.html">Get started</a>
       <a href="../docs/index.html">Docs</a>
+      <a class="nav-github" href="https://github.com/rim-platform/rim-server"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
     </nav>
+    <a class="header-download" href="../index.html#download">Download</a>
   </div>
 </header>
 <!-- site-header:end -->
@@ -44,37 +41,42 @@
   <section class="hero hiw-hero container" aria-labelledby="howto-title">
     <p class="eyebrow">How to use RIM</p>
     <h1 id="howto-title" class="hiw-title">Pick a task.<br>Follow the steps.</h1>
-    <p class="hiw-lede">Each walkthrough says what you need, takes a few steps, and ends with something you can see for yourself. The screenshots are from the running app, with a made-up team.</p>
+    <p class="hiw-lede">New here? Start with an account and a workspace. Then do the agent and Projects walkthroughs, in that order. Webhooks and macros work on their own. Screenshots are from the running app, with a made-up team.</p>
     <nav class="howto-cards" aria-label="Walkthroughs on this page">
       <a href="#start"><span class="howto-where">Start here</span><strong>Get in and make a workspace of your own</strong><span class="howto-end">Ends with: a workspace where you're the Owner.</span></a>
       <a href="#agent"><span class="howto-where">Desktop app · 10 minutes</span><strong>Take a bug report from chat to a reviewed fix</strong><span class="howto-end">Ends with: the fix on your disk and an update you approved in the channel.</span></a>
+      <a href="#projects"><span class="howto-where">Desktop app</span><strong>Keep a piece of work on one page</strong><span class="howto-end">Ends with: a project with a handoff note and a brief.</span></a>
       <a href="#webhook"><span class="howto-where">Browser or desktop · 5 minutes</span><strong>Send a GitHub release into #deploys</strong><span class="howto-end">Ends with: a release posted in the channel by a bot.</span></a>
       <a href="#macro"><span class="howto-where">Browser or desktop · 3 minutes</span><strong>Make a “Heads down” shortcut</strong><span class="howto-end">Ends with: one action that clears notifications and pauses them for two hours.</span></a>
     </nav>
   </section>
 
   <section class="section container" id="start" aria-labelledby="start-title">
-    <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="start-title">Get in and make<br>a workspace of your own.</h2></div><p>The walkthroughs below post test messages and make a bot. Do that in a workspace you own, not in someone else's.</p></div>
-    <ol class="steps use-steps">
-      <li><div><strong>Open RIM.</strong><p>Get the <a href="../index.html#download">desktop app</a> for Linux or Windows, or open <a href="https://chat.rim-platform.org">chat.rim-platform.org</a> in a browser. The agent walkthrough needs the desktop app. The other two work in both.</p></div></li>
-      <li><div><strong>Create your account.</strong><p>Choose <b>Create account</b>, then pick a username and a PIN or passphrase. There's no email. Save the recovery kit when the app shows it: it's the only way back in if you lose every device.</p></div></li>
-      <li><div><strong>Create a workspace.</strong><p>Press <b>+</b> (<b>Add workspace</b>) at the side, then <b>Create New</b>, and name it. You're its Owner. If a bar says a new account can create workspaces after a certain time, wait until then.</p></div></li>
+    <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="start-title">Get in and make<br>a workspace of your own.</h2></div><p>A workspace is your team's space, with a channel for each conversation. Make your own for these examples. You can invite people later.</p></div>
+    <ol class="steps use-steps use-steps-four">
+      <li><div><strong>Open RIM.</strong><p>Install the <a href="../docs/client/install.html">desktop app</a> for Linux or Windows, or open <a href="https://chat.rim-platform.org">chat.rim-platform.org</a> in a browser. The agent and Projects examples need the desktop app.</p><p class="use-note">The desktop app starts on RIM's public server. For your team's server, choose <b>Use another server</b> on the sign-in page.</p></div></li>
+      <li><div><strong>Create your account.</strong><p>Choose <b>Create account</b>. Enter a username, then a passphrase of at least 12 characters, twice. No email is needed.</p><p>When <b>Save your recovery kit</b> appears, choose <b>Copy kit</b> and keep it off this device. Then choose <b>I saved it</b>. The kit is your only way back in if you lose every device.</p></div></li>
+      <li><div><strong>Create a workspace and say hello.</strong><p>Press <b>+</b> (<b>Add workspace</b>) on the left-hand rail and choose <b>Create New</b>. Enter a name, such as <b>My test team</b>, and press <b>Create</b>.</p><p>Open its first channel, type <b>Hello!</b> and press <kbd>Enter</kbd>. You're the workspace's Owner.</p><p class="use-note">On the public server you start in the community workspace. On <b>Welcome to RIM</b>, use <b>+ Create workspace</b>. If a bar says you can create workspaces after a certain time, wait until then.</p></div></li>
+      <li><div><strong>Invite your team, when you're ready.</strong><p>Choose <b>Invite people</b> at the top of the conversation list, then <b>Generate invite link</b>. Copy the link and send it to your teammates.</p><p>They open it to create an account, or to join with one they have. Skip this while you try RIM alone.</p></div></li>
     </ol>
+    <p class="howto-done"><strong>You're done when</strong> your own workspace is open and your first message is in its channel.</p>
+    <p class="start-note"><b>Settings</b>, used below, is the gear at the bottom of the left-hand rail. In a narrow window, open the top-left menu to show the rail.</p>
     <div class="link-row"><a class="text-link" href="../docs/client/install.html">Install RIM ↗</a><a class="text-link" href="../docs/client/getting-started.html">Getting started, in full ↗</a><a class="text-link" href="../docs/self-hosting.html">Run your own server instead ↗</a></div>
   </section>
 
   <section class="section container" id="agent" aria-labelledby="agent-title">
-    <div class="section-head"><div><p class="eyebrow">01 / Agents · Desktop app</p><h2 id="agent-title">From a bug report in chat<br>to a reviewed fix.</h2></div><p>Your team describes a bug in a channel. You hand that channel to a coding agent on your computer, it fixes the bug in your project, and it posts an update only after you approve the text.</p></div>
+    <div class="section-head"><div><p class="eyebrow">01 / Agents · Desktop app</p><h2 id="agent-title">From a bug report in chat<br>to a reviewed fix.</h2></div><p>A teammate reports a bug in a channel. A coding agent on your computer reads it and fixes the bug. It posts an update only after you approve it.</p></div>
     <div class="howto-need">
-      <div><h3>What you need</h3><ul><li>The RIM desktop app, signed in, and a workspace of your own.</li><li>Node.js, to run the two-file sample project.</li><li>An account for a coding agent. This walkthrough uses Claude Code. RIM can also start opencode, Goose, Codex and Gemini CLI.</li></ul></div>
-      <div><h3>Good to know</h3><ul><li>The agent runs as you, in the folder you choose, with its own tools and permission settings. RIM doesn't sandbox it.</li><li>What the agent reads goes to its AI provider. RIM can't limit that.</li><li>Direct messages and encrypted conversations can't be given to an agent.</li></ul></div>
+      <div><h3>What you need</h3><ul><li>The RIM desktop app, signed in, and a workspace of your own.</li><li>Node.js, to run the two-file sample project.</li><li>About 10 minutes.</li><li>An account for a coding agent. This uses Claude Code; RIM can also start Codex, Gemini CLI, GitHub Copilot, opencode and Goose.</li></ul></div>
+      <div><h3>Good to know</h3><ul><li>The agent runs as you, in the folder you choose. RIM doesn't sandbox it.</li><li>What the agent reads goes to its AI provider. RIM can't limit that.</li><li><b>Ask an agent</b> shares channels, never direct messages or encrypted conversations. Plugin commands you enable have their own permissions.</li></ul></div>
     </div>
     <ol class="howto-steps">
       <li>
         <div class="howto-text">
           <h3>Make a small broken project.</h3>
           <p>In a terminal, make a folder with two files. <code>add()</code> subtracts by mistake, and the check catches it.</p>
-<pre aria-label="Commands that create the sample project"><code>mkdir rim-agent-test &amp;&amp; cd rim-agent-test
+<p class="howto-shell">Linux or macOS</p>
+<pre aria-label="Linux or macOS commands that create the sample project"><code>mkdir rim-agent-test &amp;&amp; cd rim-agent-test
 
 cat &gt; add.mjs &lt;&lt;'EOF'
 export function add(a, b) {
@@ -91,68 +93,157 @@ console.log("ok");
 EOF
 
 node test.mjs</code></pre>
+<p class="howto-shell">Windows, in PowerShell</p>
+<pre aria-label="PowerShell commands that create the sample project"><code>mkdir rim-agent-test; cd rim-agent-test
+
+Set-Content add.mjs @'
+export function add(a, b) {
+  return a - b;
+}
+'@
+
+Set-Content test.mjs @'
+import assert from "node:assert/strict";
+import { add } from "./add.mjs";
+
+assert.equal(add(2, 3), 5);
+console.log("ok");
+'@
+
+node test.mjs</code></pre>
           <p>The last command fails with <code>-1 !== 5</code>. That's the bug.</p>
         </div>
       </li>
       <li>
         <div class="howto-text">
           <h3>Write the bug report in a channel.</h3>
-          <p>In your workspace, make a channel called <b>backend</b> with the <b>+</b> next to <b>Channels</b>, and post the report as a teammate would:</p>
+          <p>In your own workspace, choose <b>+</b> (<b>New channel</b>) next to <b>Channels</b>. Enter <b>backend</b> as the <b>Channel name</b> and press <b>Create</b>.</p>
+          <p>Paste this report into the channel and press <kbd>Enter</kbd>:</p>
           <blockquote class="howto-example"><span>Example message</span>add() in rim-agent-test returns the wrong result for 2 and 3, can someone look? The check is test.mjs in the same folder; it should print ok. Please post here when it is fixed.</blockquote>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the #backend channel"><img src="../assets/screenshots/workflow-1-channel.webp" alt="The #backend channel of a workspace called Demo Team, with a message from RIM Demo: add() in rim-agent-test returns the wrong result for 2 and 3, the check is test.mjs, please post here when it is fixed." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/workflow-1-channel.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the #backend channel"><img src="../assets/screenshots/workflow-1-channel.webp" alt="The #backend channel of a workspace called Demo Team, with a message from RIM Demo: add() in rim-agent-test returns the wrong result for 2 and 3, the check is test.mjs, please post here when it is fixed." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
-          <h3>Start an agent session in the project.</h3>
-          <p>Open <b>Settings &gt; Agents</b> and turn on <b>Let agents on this computer connect</b>. Under <b>Agents RIM starts</b>, choose <b>Install</b> next to Claude Code, or <b>Add</b> if it says <b>Found on this computer</b>. Sign in to the agent if it asks.</p>
-          <p>Then choose <b>Open agent sessions</b> and <b>Start a session</b>. Pick the agent and the <code>rim-agent-test</code> folder.</p>
-          <p class="howto-aside">A new agent can read nothing in RIM. That changes only in the next step, and only for one channel.</p>
+          <h3>Add the agent and start a session.</h3>
+          <p>Open <b>Settings › Agents</b> and turn on <b>Let agents on this computer connect</b>. Then choose <b>Add an agent</b>. The window goes one step at a time:</p>
+          <ul class="howto-list">
+            <li><b>Tool:</b> pick <b>Claude Code</b>, then <b>Continue</b>.</li>
+            <li><b>How it runs:</b> keep <b>RIM starts it (recommended)</b>, then <b>Continue</b>.</li>
+            <li><b>Connect:</b> choose <b>Install Claude Code</b> and confirm with <b>Install</b>, or choose <b>Add Claude Code</b> if it's already installed. New to Claude Code on this computer? Choose <b>Sign in</b>. Then <b>Continue</b>.</li>
+            <li><b>Access:</b> nothing is ticked. Choose <b>Skip for now</b>.</li>
+          </ul>
+          <p>On the last step, choose <b>Start a session</b>. If the window shows <b>Project</b>, keep <b>No project</b>. Use <b>Browse…</b> to pick the <code>rim-agent-test</code> folder, then press <b>Start</b>.</p>
+          <p class="howto-aside">A new agent can read nothing in RIM. The next step lets it read one channel. Later, start sessions from <b>Settings › Agents</b> or a project's page.</p>
         </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-agent-add.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the Add an agent window"><img src="../assets/screenshots/howto-agent-add.webp" alt="RIM's Add an agent window at step 2 of 5, with Claude Code picked as the tool. It asks How does Claude Code run? and has RIM starts it (recommended) selected over I run it myself, with the Back, Cancel and Continue buttons." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Hand it the channel.</h3>
-          <p>In <b>#backend</b>, choose <b>Ask an agent</b> in the channel's header, pick your session, and answer <b>Let it read #backend</b>. RIM asks once, and the answer covers this channel only.</p>
-          <p>Then tell the agent what you want:</p>
+          <p>In <b>#backend</b>, choose <b>Ask an agent</b> in the channel's header and pick your session. Answer <b>Let it read #backend</b>. It covers this channel only.</p>
+          <p>The session opens with <b>About: #backend</b> above its message box. Paste this request there and press <kbd>Enter</kbd>:</p>
           <blockquote class="howto-example"><span>Example request</span>Fix the bug described in this channel, run the check, and post a short update in the channel when it passes.</blockquote>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the channel access question"><img src="../assets/screenshots/workflow-2-hand-over.webp" alt="A RIM dialog titled Claude Code can't read #backend yet, asking Let it read #backend? It covers only this channel, says what it reads goes to the model provider, and has the buttons Not now and Let it read #backend." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/workflow-2-hand-over.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the channel access question"><img src="../assets/screenshots/workflow-2-hand-over.webp" alt="A RIM dialog titled Claude Code can't read #backend yet, asking Let it read #backend? It covers only this channel, says what it reads goes to the model provider, and has the buttons Not now and Let it read #backend." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Watch it work, and read what it did.</h3>
-          <p>The session shows each thing the agent does: the edit to <code>add.mjs</code> as a diff, the <code>node test.mjs</code> run, and its own explanation. Check the result yourself: <code>node test.mjs</code> in your terminal now prints <code>ok</code>.</p>
+          <p>The session shows each action and the agent's explanation. Open an action card to see the edit to <code>add.mjs</code> or the test run.</p>
+          <p>If it asks before editing a file or running a command, read the card and choose an answer such as <b>Allow once</b>.</p>
+          <p>Then run <code>node test.mjs</code> yourself. It should print <code>ok</code>.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the agent working in a project"><img src="../assets/screenshots/workflow-3-works.webp" alt="The Claude Code session in RIM's desktop app after the fix: an edit to add.mjs that changes return a - b to return a + b, a node test.mjs run marked Done, and Claude Code's explanation of the cause and the fix." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/workflow-3-works.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the agent working in a project"><img src="../assets/screenshots/workflow-3-works.webp" alt="The Claude Code session in RIM's desktop app after the fix: an edit to add.mjs that changes return a - b to return a + b, a node test.mjs run marked Done, and Claude Code's explanation of the cause and the fix." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Approve what it tells the team.</h3>
-          <p>When the agent wants to post, RIM shows a card with the workspace, the channel and the whole message. Read it, then press <b>Send</b>. <b>Cancel</b> throws it away, and so does not answering for 60 seconds.</p>
-          <p>The message goes out under your name, with a small ✦ next to its time that says an agent wrote it and you approved it.</p>
+          <p>When the agent wants to post, RIM shows the workspace, the channel and the whole message. Read it, then press <b>Send</b>.</p>
+          <p>The message goes out under your name. A small ✦ by its time says an agent wrote it and you approved it.</p>
+          <p class="howto-aside"><b>Cancel</b> throws the message away, and so does waiting 60 seconds. Then ask the agent to post again.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the approval card"><img src="../assets/screenshots/workflow-4-approve.webp" alt="RIM's confirmation card Claude Code wants to: send a message, labelled Agent outside RIM, showing the workspace Demo Team, the channel backend and the whole text, add() is fixed, with Cancel and Send buttons." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/workflow-4-approve.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the approval card"><img src="../assets/screenshots/workflow-4-approve.webp" alt="RIM's confirmation card Claude Code wants to: send a message, labelled Agent outside RIM, showing the workspace Demo Team, the channel backend and the whole text, add() is fixed, with Cancel and Send buttons." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
     </ol>
     <p class="howto-done"><strong>You're done when</strong> <code>node test.mjs</code> prints <code>ok</code> and the update is in #backend with the ✦ mark.</p>
     <div class="link-row"><a class="text-link" href="../docs/client/agents.html">Connect an AI agent, in full ↗</a><a class="text-link" href="../docs/client/agents.html#choose-what-it-can-read">Choose what it can read ↗</a><a class="text-link" href="../docs/client/agents.html#what-rim-cant-promise">What RIM can't promise ↗</a></div>
   </section>
 
-  <section class="section container" id="webhook" aria-labelledby="webhook-title">
-    <div class="section-head"><div><p class="eyebrow">02 / Webhooks · Browser or desktop</p><h2 id="webhook-title">Send a GitHub release<br>into #deploys.</h2></div><p>A webhook is a web address that posts into one channel. Give it to GitHub and every new release shows up where your team already talks. Nothing has to run on your side.</p></div>
+  <section class="section container" id="projects" aria-labelledby="projects-title">
+    <div class="section-head"><div><p class="eyebrow">02 / Projects · Desktop app</p><h2 id="projects-title">Keep a piece of work<br>on one page.</h2></div><p>Now put the sample folder and #backend in a project. A project is your own view of one piece of work, not a shared board. Its page shows new messages, its agent sessions and where you stopped.</p></div>
     <div class="howto-need">
-      <div><h3>What you need</h3><ul><li>A workspace where you're the Owner or a Moderator, with a channel such as <b>deploys</b> that isn't encrypted.</li><li>A GitHub repository you can change the settings of. Without one, a terminal with <code>curl</code> is enough to try it.</li></ul></div>
+      <div><h3>What you need</h3><ul><li>The desktop app and the finished <a href="#agent">agent walkthrough</a>: Claude Code, the <code>rim-agent-test</code> folder and #backend.</li><li>The web app has projects too, without sessions, notes, <b>Brief me</b> or <b>Wrap up</b>.</li></ul></div>
+      <div><h3>Good to know</h3><ul><li><b>A project's agents have their own channel access.</b> What you allowed in the agent walkthrough doesn't carry over. Reading is off until you turn it on in the project.</li><li>The name, channels and links sync between your devices. The folder, agent, model, read setting, notes and briefs stay on this device.</li><li><b>Brief me</b> sends your note and the project's new messages to the agent's model provider.</li></ul></div>
+    </div>
+    <ol class="howto-steps">
+      <li>
+        <div class="howto-text">
+          <h3>Make a project.</h3>
+          <p>Choose <b>Projects</b> on the rail, under Home, then <b>New project</b>. Enter <b>Agent test</b> as the <b>Name</b>.</p>
+        </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-project-1-new.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the New project window"><img src="../assets/screenshots/howto-project-1-new.webp" alt="RIM's New project window filled in: the name Agent test, the workspace Demo Team opened with only #backend ticked, the folder rim-agent-test, the agent Claude Code and the model Haiku 5.5. Let this project's agents read these channels is left unticked, above the Cancel and Create project buttons." width="1280" height="800" loading="lazy"></a></div></figure>
+      </li>
+      <li>
+        <div class="howto-text">
+          <h3>Put the work together.</h3>
+          <p>Under <b>Workspaces and channels</b>, open your workspace with its arrow and tick only <b>backend</b>.</p>
+          <p>For <b>Folder (optional)</b>, use <b>Browse…</b> to pick <code>rim-agent-test</code>, or enter its full path. Under <b>Agent (optional)</b>, choose <b>Claude Code</b>. A <b>Model</b> list appears below it: keep its default or pick one.</p>
+          <p>Leave <b>Let this project's agents read these channels</b> off for now. Choose <b>Create project</b>, and its page opens.</p>
+          <p class="howto-aside">Ticking a whole workspace also covers its private channels you're in and channels you join later.</p>
+        </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-project-2-page.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the new project's page"><img src="../assets/screenshots/howto-project-2-page.webp" alt="The page of the project Agent test, for #backend in Demo Team, right after it was created: Brief me, New session and the settings gear at the top, Nothing new under New in its channels, No handoff note yet under Where you stopped, no sessions yet, the channel #backend and the folder rim-agent-test with Add a link." width="1280" height="800" loading="lazy"></a></div></figure>
+      </li>
+      <li>
+        <div class="howto-text">
+          <h3>Start a session and give it a task.</h3>
+          <p>Choose <b>New session</b>. Check that the window shows <b>Agent test</b>, <b>Claude Code</b> and your folder, then press <b>Start</b>.</p>
+          <p>When it's ready, type this in its message box and press <kbd>Enter</kbd>:</p>
+          <blockquote class="howto-example"><span>Example request</span>Read add.mjs and test.mjs in this folder. Run node test.mjs and explain what the test checks.</blockquote>
+          <p>If it asks to run the test, allow it. This task reads local files, so it needs no channel access.</p>
+          <p class="howto-aside">To change the model later, pick it under <b>Model</b> in <b>Project settings</b>, the gear on the page.</p>
+        </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-project-3-session.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the project's agent session"><img src="../assets/screenshots/howto-project-3-session.webp" alt="A Claude Code session in the project Agent test on Haiku 5.5, Ready, in the folder rim-agent-test. Under the example request it shows 2 actions with 2 commands and Claude Code's answer: node test.mjs printed ok, add returns a + b, and the test checks only that add(2, 3) equals 5. Wrap up and Stop are in the session's bar." width="1280" height="800" loading="lazy"></a></div></figure>
+      </li>
+      <li>
+        <div class="howto-text">
+          <h3>Save where you stopped.</h3>
+          <p>Choose <b>Wrap up</b> in the session's bar. The agent drafts <b>Done</b>, <b>Open</b> and <b>Next</b>.</p>
+          <p>Edit the draft, for example set <b>Next</b> to <b>Add a test for negative numbers</b>. Then choose <b>Save note</b>. Saving also stops the session, unless you untick <b>Stop the session after saving</b>.</p>
+          <p>Open the project again from <b>Projects</b> on the rail. Your note is under <b>Where you stopped</b>.</p>
+          <p class="howto-aside">Without an agent, choose <b>Write a note</b> on the project's page.</p>
+        </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-project-4-note.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the handoff note draft"><img src="../assets/screenshots/howto-project-4-note.webp" alt="The Handoff note panel beside the session, drafted by the agent: Done says it read the two files and ran node test.mjs, Open says the test covers only one case, and Next is set to Add a test for negative numbers. Stop the session after saving is ticked, above the Save note and Discard buttons." width="1280" height="800" loading="lazy"></a></div></figure>
+      </li>
+      <li>
+        <div class="howto-text">
+          <h3>Pick up with a brief.</h3>
+          <p>On the project's page, choose <b>Brief me</b>. Reading is still off, so RIM asks first. Choose <b>Turn on and brief me</b>, or <b>Cancel</b> to keep it off.</p>
+          <p>RIM starts a new session and gives it your note and the project's new messages. When <b>Your brief</b> appears, choose <b>Continue in session</b> to keep working.</p>
+          <p class="howto-aside">To change access later, open <b>Project settings</b> and go to <b>What agents can read</b>. Add web links under <b>Folder and links</b> with <b>Add a link</b>.</p>
+        </div>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-project-5-brief.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the Brief me question"><img src="../assets/screenshots/howto-project-5-brief.webp" alt="RIM's Brief me dialog over the project page: Brief me needs the project's agents to read its channels. Turn it on? with the buttons Cancel and Turn on and brief me. Behind it, the saved note shows under Where you stopped." width="1280" height="800" loading="lazy"></a></div></figure>
+      </li>
+    </ol>
+    <p class="howto-done"><strong>You're done when</strong> your note shows under <b>Where you stopped</b> and <b>Brief me</b> gives you a brief.</p>
+    <div class="link-row"><a class="text-link" href="../docs/client/projects.html">Projects, in full ↗</a><a class="text-link" href="../docs/client/projects.html#what-agents-can-read-in-a-project">What agents can read in a project ↗</a><a class="text-link" href="../docs/client/projects.html#your-other-devices">Your other devices ↗</a></div>
+  </section>
+
+  <section class="section container" id="webhook" aria-labelledby="webhook-title">
+    <div class="section-head"><div><p class="eyebrow">03 / Webhooks · Browser or desktop</p><h2 id="webhook-title">Send a GitHub release<br>into #deploys.</h2></div><p>A webhook is a web address that posts into one channel. Give it to GitHub, and every new release shows up where your team already talks.</p></div>
+    <div class="howto-need">
+      <div><h3>What you need</h3><ul><li>A workspace where you're the Owner or a Moderator.</li><li>A GitHub repository whose settings you can change, or a terminal with <code>curl</code> or PowerShell.</li></ul></div>
       <div><h3>Good to know</h3><ul><li>Anyone who has the URL can post to that channel. Treat it like a password.</li><li>A webhook only posts. It can't read the channel.</li><li>A channel has one webhook at a time.</li></ul></div>
     </div>
     <ol class="howto-steps">
       <li>
         <div class="howto-text">
           <h3>Make a bot for it to post as.</h3>
-          <p>Every webhook posts as a bot, so the channel shows who is talking. Open <b>Settings &gt; Bots &amp; webhooks</b> and choose <b>New bot for webhooks</b>. Name it <b>GitHub</b> and press <b>Add bot</b>.</p>
-          <p>The next dialog shows the bot's token. A webhook doesn't need it: press <b>Done</b>.</p>
+          <p>In your own workspace, make a <b>deploys</b> channel if it has none: <b>+</b> beside <b>Channels</b>, name it <b>deploys</b>, then <b>Create</b>.</p>
+          <p>Every webhook posts as a bot. Open <b>Settings › Bots &amp; webhooks</b> and choose <b>New bot for webhooks</b>. Name it <b>GitHub</b> and press <b>Add bot</b>.</p>
+          <p>A webhook doesn't need the bot's token, so press <b>Done</b>.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the new bot dialog"><img src="../assets/screenshots/howto-webhook-1-bot.webp" alt="RIM's New bot dialog with the name GitHub, the Only posts from webhooks button, and the two statements filled in: nobody runs a program for it, and it reads nothing." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-webhook-1-bot.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the new bot dialog"><img src="../assets/screenshots/howto-webhook-1-bot.webp" alt="RIM's New bot dialog with the name GitHub, the Only posts from webhooks button, and the two statements filled in: nobody runs a program for it, and it reads nothing." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
@@ -160,26 +251,39 @@ node test.mjs</code></pre>
           <p>In the same tab, under <b>Incoming webhooks</b>, choose <b>New webhook</b>. Set <b>Channel</b> to <b>deploys</b>, <b>Bot</b> to <b>GitHub</b> and <b>Format</b> to <b>GitHub</b>, then press <b>Create webhook</b>.</p>
           <p class="howto-aside">The same dialog opens from the channel's menu: <b>…</b> in its header, then <b>New webhook…</b>.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the new webhook dialog"><img src="../assets/screenshots/howto-webhook-2-new.webp" alt="RIM's New incoming webhook dialog with the channel deploys, the bot GitHub and the format GitHub chosen, and the Create webhook button." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-webhook-2-new.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the new webhook dialog"><img src="../assets/screenshots/howto-webhook-2-new.webp" alt="RIM's New incoming webhook dialog with the channel deploys, the bot GitHub and the format GitHub chosen, and the Create webhook button." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Copy the URL. It's shown once.</h3>
-          <p>Press <b>Copy</b>, then <b>Done</b>. RIM keeps only a fingerprint of the URL and can't show it again. If you lose it or it leaks, press <b>Revoke</b> on the webhook's row and make a new one.</p>
+          <p>Press <b>Copy</b>, then <b>Done</b>. RIM can't show the URL again.</p>
+          <p class="howto-aside">Lost it, or it leaked? Press <b>Revoke</b> on the webhook's row and make a new one.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the webhook URL dialog"><img src="../assets/screenshots/howto-webhook-3-url.webp" alt="RIM's Webhook URL dialog showing the new URL once, a warning to keep it like a password, where to paste it in GitHub, and the Copy and Done buttons. The URL shown belonged to a test server that no longer exists." width="1280" height="800" loading="lazy"></button></div><figcaption>The URL in this picture belonged to a test server that no longer exists.</figcaption></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-webhook-3-url.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the webhook URL dialog"><img src="../assets/screenshots/howto-webhook-3-url.webp" alt="RIM's Webhook URL dialog showing the new URL once, a warning to keep it like a password, where to paste it in GitHub, and the Copy and Done buttons. The URL shown belonged to a test server that no longer exists." width="1280" height="800" loading="lazy"></a></div><figcaption>The URL in this picture belonged to a test server that no longer exists.</figcaption></figure>
       </li>
       <li>
         <div class="howto-text">
-          <h3>Give it to GitHub, or try it with curl.</h3>
-          <p><strong>With a repository:</strong> open its <b>Settings &gt; Webhooks &gt; Add webhook</b>. Paste the URL as the <b>Payload URL</b>, choose <code>application/json</code> and leave <b>Secret</b> empty. Under events, pick <b>Releases</b>. Pull requests and Issues post too if you pick them. Then publish a release.</p>
-          <p><strong>Without one:</strong> send what GitHub would send. Put your URL in the last line.</p>
+          <h3>Give it to GitHub, or try it from a terminal.</h3>
+          <p><strong>With a repository:</strong> open its <b>Settings › Webhooks › Add webhook</b>. Paste the URL as the <b>Payload URL</b> and choose <code>application/json</code>. Leave <b>Secret</b> empty.</p>
+          <p>Choose <b>Let me select individual events</b> and tick <b>Releases</b>. Keep <b>Active</b> ticked and press <b>Add webhook</b>. Then publish a release. GitHub's first ping posts nothing.</p>
+          <p><strong>From a terminal:</strong> send a sample release instead. Replace the <em>whole</em> sample URL with yours, keeping the quotes.</p>
+<p class="howto-shell">Bash (Linux or macOS)</p>
 <pre aria-label="A curl command that sends a release event to the webhook"><code>curl -H 'Content-Type: application/json' -H 'X-GitHub-Event: release' \
   -d '{"action":"published","release":{"name":"2.4.0","tag_name":"v2.4.0","html_url":"https://github.com/fernhill-demo/app/releases/tag/v2.4.0"},"repository":{"full_name":"fernhill-demo/app"},"sender":{"login":"maya-chen"}}' \
   "https://your-server.example/api/hooks/rimhook_…"</code></pre>
-          <p>The server answers <code>{"ok":true}</code> and the release appears in the channel.</p>
+<p class="howto-shell">Windows, in PowerShell</p>
+<pre aria-label="A PowerShell command that sends a release event to the webhook"><code>$body = '{"action":"published","release":{"name":"2.4.0","tag_name":"v2.4.0","html_url":"https://github.com/fernhill-demo/app/releases/tag/v2.4.0"},"repository":{"full_name":"fernhill-demo/app"},"sender":{"login":"maya-chen"}}'
+$hook = @{
+  Method      = 'Post'
+  ContentType = 'application/json'
+  Headers     = @{ 'X-GitHub-Event' = 'release' }
+  Body        = $body
+  Uri         = 'https://your-server.example/api/hooks/rimhook_…'
+}
+Invoke-RestMethod @hook</code></pre>
+          <p>The server answers <code>{"ok":true}</code> (PowerShell shows it as <code>ok</code> <code>True</code>) and the release appears in the channel.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the release posted in #deploys"><img src="../assets/screenshots/howto-webhook-4-posted.webp" alt="The #deploys channel of the Fernhill workspace: a message from Maya Chen, then a post from the GitHub bot saying fernhill-demo/app: maya-chen published release 2.4.0, with a link. The GitHub bot is listed under Bots." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-webhook-4-posted.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the release posted in #deploys"><img src="../assets/screenshots/howto-webhook-4-posted.webp" alt="The #deploys channel of the Fernhill workspace: a message from Maya Chen, then a post from the GitHub bot saying fernhill-demo/app: maya-chen published release 2.4.0, with a link. The GitHub bot is listed under Bots." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
     </ol>
     <p class="howto-done"><strong>You're done when</strong> the release is in #deploys, posted by <b>GitHub</b> with a <b>BOT</b> label.</p>
@@ -187,42 +291,43 @@ node test.mjs</code></pre>
   </section>
 
   <section class="section container" id="macro" aria-labelledby="macro-title">
-    <div class="section-head"><div><p class="eyebrow">03 / Macros · Browser or desktop</p><h2 id="macro-title">Make a “Heads down”<br>shortcut.</h2></div><p>A macro is your own command, made of commands that run one after another. This one marks your notifications read and pauses them for two hours, so you can get on with something.</p></div>
+    <div class="section-head"><div><p class="eyebrow">04 / Macros · Browser or desktop</p><h2 id="macro-title">Make a “Heads down”<br>shortcut.</h2></div><p>A macro is your own command: other commands, run one after another. This one marks your notifications read and pauses them for two hours.</p></div>
     <div class="howto-need">
       <div><h3>What you need</h3><ul><li>RIM in a browser or the desktop app, with any workspace open.</li></ul></div>
-      <div><h3>Good to know</h3><ul><li>Your macros are yours. Nobody else sees or runs them, and they work in every workspace you're in.</li><li>Steps run in order. A step that fails stops the rest.</li></ul></div>
+      <div><h3>Good to know</h3><ul><li>Your macros are yours. Nobody else sees or runs them, and they work in every workspace you're in.</li><li>Steps run in order. A step that fails stops the rest.</li><li>A paused inbox still collects notifications, without pop-ups or sounds.</li></ul></div>
     </div>
     <ol class="howto-steps">
       <li>
         <div class="howto-text">
           <h3>Start a macro and pick its first command.</h3>
-          <p>Open <b>Settings &gt; Macros</b> and choose <b>New macro</b>. Give it the <b>Title</b> <b>Heads down</b> and a description.</p>
-          <p>Under <b>Steps</b>, open <b>Choose a command</b>, type <b>mark all</b>, and pick <b>Mark All Notifications Read</b>.</p>
+          <p>Open <b>Settings › Macros</b> and choose <b>New macro</b>. Set <b>Title</b> to <b>Heads down</b> and the description to <b>Clear notifications and focus for two hours</b>.</p>
+          <p>Under <b>Steps</b>, open <b>Choose a command</b>, type <b>mark all</b>, and pick <b>Mark all notifications read</b>.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the macro's command list"><img src="../assets/screenshots/howto-macro-1-command.webp" alt="RIM's New macro form with the title Heads down. The command list of step 1 is open and filtered by mark all, offering Mark All as Read, Mark All Notifications Read and Unreads: Mark All Shown as Read." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-macro-1-command.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the macro's command list"><img src="../assets/screenshots/howto-macro-1-command.webp" alt="RIM's New macro form with the title Heads down. The command list of step 1 is open and filtered by mark all, offering Mark All as Read, Mark All Notifications Read and Unreads: Mark All Shown as Read." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Add the pause, and save.</h3>
-          <p>Choose <b>Add step</b> and pick <b>Pause Notifications</b>. Set <b>Pause</b> to <b>For a set length</b> and enter <b>2</b> <b>hours</b>. The two hours count from each run. Press <b>Save</b>.</p>
+          <p>Choose <b>Add step</b>, open its command picker and choose <b>Pause notifications</b>. Set <b>Pause</b> to <b>For a set length</b> and enter <b>2</b> <b>hours</b>. Press <b>Save</b>.</p>
           <p class="howto-aside">Tick <b>Ask when I run it</b> instead if you'd rather choose the length each time.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the macro's two steps"><img src="../assets/screenshots/howto-macro-2-steps.webp" alt="The New macro form with two steps: Mark All Notifications Read, then Pause Notifications set to For a set length, 2 hours, above the Save button." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-macro-2-steps.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the macro's two steps"><img src="../assets/screenshots/howto-macro-2-steps.webp" alt="The New macro form with two steps: Mark All Notifications Read, then Pause Notifications set to For a set length, 2 hours, above the Save button." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>Run it.</h3>
           <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd>, type <b>heads</b> and press <kbd>Enter</kbd>. A note says <b>Macro "Heads down" ran</b>.</p>
-          <p>It also runs with <code>/macro heads down</code> in the message box, from a Quick actions box on Home, or with a key of your own from <b>Settings &gt; Keybinds</b>.</p>
+          <p>It also runs with <code>/macro heads down</code> in the message box, from a Quick actions box on Home, or with a key of your own from <b>Settings › Keyboard &amp; shortcuts</b>.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the command palette"><img src="../assets/screenshots/howto-macro-3-palette.webp" alt="RIM's command palette with heads typed in. The first result is the macro Heads down, with its description Clear notifications and focus for two hours." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-macro-3-palette.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the command palette"><img src="../assets/screenshots/howto-macro-3-palette.webp" alt="RIM's command palette with heads typed in. The first result is the macro Heads down, with its description Clear notifications and focus for two hours." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
       <li>
         <div class="howto-text">
           <h3>See that it worked.</h3>
-          <p>Open <b>Settings &gt; Notifications</b>. Under <b>Pause notifications</b> it says <b>Paused until</b> and the time two hours from now. Notifications still reach your inbox, without pop-ups or sounds. <b>Turn off pause</b> ends it early.</p>
+          <p>Open <b>Settings › Notifications</b>. Under <b>Pause notifications</b> it says <b>Paused until</b>, two hours from now. <b>Turn off pause</b> ends it early.</p>
+          <p class="howto-aside">Can't find a setting? Type it into <b>Search settings</b>, at the top of the Settings list.</p>
         </div>
-        <figure><div class="shot-frame"><button type="button" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the notification settings"><img src="../assets/screenshots/howto-macro-4-paused.webp" alt="Settings, Notifications in RIM: under Pause notifications it says Paused until 3:07, with the buttons For 1 hour, Until tomorrow, Custom and Turn off pause." width="1280" height="800" loading="lazy"></button></div></figure>
+        <figure><div class="shot-frame"><a href="../assets/screenshots/howto-macro-4-paused.webp" class="shot-trigger" data-zoom aria-label="Enlarge the screenshot of the notification settings"><img src="../assets/screenshots/howto-macro-4-paused.webp" alt="Settings, Notifications in RIM: under Pause notifications it says Paused until 3:07, with the buttons For 1 hour, Until tomorrow, Custom and Turn off pause." width="1280" height="800" loading="lazy"></a></div></figure>
       </li>
     </ol>
     <p class="howto-done"><strong>You're done when</strong> one action clears your notifications and Settings shows them paused for two hours.</p>
@@ -243,6 +348,6 @@ node test.mjs</code></pre>
 <!-- site-footer:start -->
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
 <!-- site-footer:end -->
-<dialog class="zoom-dialog" aria-label="Application screenshot"><header><span class="zoom-caption">Application screenshot</span><a class="zoom-original" target="_blank" rel="noopener">Full image ↗</a><button class="zoom-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></header><div class="zoom-viewport" tabindex="0" role="region" aria-label="Scrollable full-size application screenshot"><img alt=""></div></dialog>
+<dialog class="zoom-dialog" aria-label="Application screenshot"><header><span class="zoom-caption">Application screenshot</span><button class="zoom-toggle" type="button" aria-pressed="false">Zoom in</button><a class="zoom-original" target="_blank" rel="noopener">Full image ↗</a><button class="zoom-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></header><div class="zoom-viewport" tabindex="0" role="region" aria-label="Scrollable full-size application screenshot"><img alt=""></div></dialog>
 </body>
 </html>

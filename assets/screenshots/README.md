@@ -1,36 +1,30 @@
 # Homepage application captures
 
-Captured on 2026-11-07 from disposable local RIM instances. These are screenshots of the running
-application, encoded as lossless WebP. The application layout, controls and displayed state have
-not been edited, reconstructed or generated. The web captures are 1600 × 1000 CSS pixels at device
-scale factor 1, and `phone.webp` 360 × 780, using Chromium 156 driven by playwright-core 1.65.
-`agent-approval.webp` is 1280 × 800, the size of the isolated desktop session's display.
+The site's application images are screenshots of the running application, encoded as lossless
+WebP. The application layout, controls and displayed state have not been edited, reconstructed or
+generated. Each group below says where and how it was taken.
 
-## Sources
+## The alerts channel
+
+`channel-alerts.webp` was captured on 2026-11-07 from a disposable local RIM instance, in the web
+client at 1600 × 1000 CSS pixels and device scale factor 1, using Chromium 156 driven by
+playwright-core 1.65.
 
 - **Web client:** `rim-platform/rim-ui` commit `22e3f281` (`feature/agent-workspace`), served by
   Vite on `localhost:1439` with its real GraphQL backend.
-- **Desktop app:** the same commit, built with `npx tauri build --debug --no-bundle`. It ran only
-  inside the isolated desktop harness: its own X display, session bus and keyring, no network and
-  no view of the real home directory or session.
 - **Server:** `rim-platform/rim-server` commit `4111cb89` (`feature/agent-workspace`), a debug
-  build of `rim_server` with a new, dedicated PostgreSQL 17 database and data directory: on port
-  8094 for the web captures, and a second instance inside the desktop harness.
-- **Plugin:** `rim-platform/plugin-releases` v0.0.2, installed through Settings → Plugins →
-  Install from link, as its README describes, with the release bundle's SHA-256
-  `2769a8af396debbd0151d79ab103990763941e3725fe37454f358185f01f9d59`.
+  build of `rim_server` with a new, dedicated PostgreSQL 17 database and data directory, on port
+  8094.
 
 The workspace Fernhill, the people Maya Chen, Leo Okafor, Priya Raman and Sam Ortiz, and every
 message are made up, created through the application. The GitHub and Grafana posts are real
 deliveries to real webhooks of that instance, sent with `curl` in the shapes GitHub and Grafana
 send; nothing was sent from or to GitHub or Grafana, and the repository they name,
-`fernhill-demo/app`, is invented. The Releases plugin's panel and the message it posted show RIM's own
-releases of `rim-platform/rim-ui`, as GitHub's public API answered; the link preview under that
-message is GitHub's card for the release, which shows no person. No public RIM account was created
-and nothing was posted to a public workspace. Credentials, webhook URLs and recovery material are
-not part of these assets beyond what a screen shows of the throwaway local instance.
+`fernhill-demo/app`, is invented. No public RIM account was created and nothing was posted to a
+public workspace. Credentials, webhook URLs and recovery material are not part of these assets
+beyond what a screen shows of the throwaway local instance.
 
-## Setting up the scene
+### Setting up the scene
 
 1. Start the server with `RIM_KEY_LOGIN_AUDIENCES=localhost,localhost:8094,localhost:1439`,
    `RIM_CORS_ALLOWED_ORIGIN=http://localhost:1439`, `RIM_PROBATION_HOURS=0` and
@@ -55,36 +49,37 @@ not part of these assets beyond what a screen shows of the throwaway local insta
    Priya explains the alert, and after them Leo promotes the release. Leo then mentions Maya in
    `#design`.
 
-## The captures
+### The capture
 
-| File | Application steps |
-|---|---|
-| `home.webp` | As Maya, Edit Home: Add a box Channel (`Fernhill`, `deploys`, 5 messages), Direct messages and Quick actions (New Message, Mark All Notifications Read, Do Not Disturb); move Mentions and replies up and Unread down twice; Done. Capture Home. |
-| `phone.webp` | The same account at 360 × 780: the menu button, then Home. |
-| `search.webp` | From Home, open the search box in the top bar and type `new`. |
-| `channel-alerts.webp` | Open `Fernhill` and `#deploys`. The Bots section lists the three bots. |
-| `webhook-format.webp` | Settings → Bots → New webhook: `backups`, bot Backups, format Custom → Write the format. Paste JSON with two rules (`status` equals `failed`, and `ok`), Start test URL, post an `ok` and a `failed` delivery to the test URL with `curl`, open the `failed` delivery, Use as sample, Try. Scroll to Try it and capture; then Create webhook, which keeps the test URL. |
-| `agent-approval.webp` | Inside the isolated desktop harness: create an account and the workspace Fernhill with `#deploys`, post two messages, Settings → Agents → Let agents on this computer connect. A scripted stand-in agent (not a model) asks to pair as "Deploy notes agent"; compare the code and choose The code matches, connect. Choose what it can read: `deploys`. The stand-in lists the workspaces and channels, reads `#deploys`, and calls `rim_send_message` with release notes. Capture the card, then Cancel. |
-| `plugins.webp` | Recaptured on 2026-11-08 on a fresh instance from the same commits, with Maya, Leo and Priya: in `#deploys` Leo's staging note and Priya's question about a new client. Install the Releases plugin from its release link with `#sha256=` and the hash above, Approve and turn on, open `#deploys`, then Plugins in the top bar → Releases. Remove every repository but `rim-platform/rim-ui`, run **Releases: Post to this conversation** from the palette, which posts the latest release as Maya, and let Priya reply. Open "4 earlier releases" in the panel and capture. |
-| `commands.webp` | In `#general`, press Ctrl+K. |
-| `macros.webp` | Settings → Macros → New Macro. Name `Heads down`, description `Clear notifications and focus for two hours.`, steps `notifications.mark_all_read` with `{}` and `notifications.dnd` with `{"mode":"until","minutes":"120"}`. Save, then open it with the pencil and capture the edit form. |
-| `pipelines.webp` | Settings → Pipelines → New Pipeline. Name `Follow deployment failures`, description `Look up earlier failures when a deploy fails.`, trigger New Message in `#deploys`, filter Message contains pattern `FAILED`, action `chat.search_messages` with `{"query":"FAILED"}`, cooldown 300. Capture the filled editor, then Save. |
+Open `Fernhill` and `#deploys`; the Bots section lists the three bots. Every webhook delivery
+answered `{"ok":true}` and posted.
 
-## Observed execution
+The homepage shows `channel-alerts-detail.webp`, the messages cut out of it with
+`magick channel-alerts.webp -crop 1040x520+304+48 +repage -define webp:lossless=true
+channel-alerts-detail.webp`, and opens the whole window when the picture is clicked.
 
-- Every webhook delivery answered `{"ok":true}` and posted, and the test URL answered
-  `{"ok":true,"test":true}` and posted nothing until the webhook was saved.
-- The macro and the pipeline saved; the pipeline shows as Active.
-- **Releases: Post to this conversation** answered "Posted 1 release" and the message appeared in
-  `#deploys` under Maya's name.
-- The stand-in agent's send ended as `discarded` after Cancel, and nothing was posted. The
-  harness's guard printed the same fingerprint of the real session before and after the run.
+The server-routing diagram on `how-it-works/` is a labelled explanatory diagram. It is not an
+application screenshot.
 
-The homepage's AI flow and the server-routing diagram on `how-it-works/` are labelled
-explanatory diagrams. They are not application screenshots or agent output.
+`../social-preview.jpg` is a 1200 × 630 JPEG: the headline and a scaled `staging-4-approve.webp`,
+set in the site's colours. Nothing in the application image was changed.
 
-`../social-preview.jpg` is a 1200 × 630 JPEG: the headline and `home.webp`, scaled, set in the
-site's colours. Nothing in the application image was changed.
+## The staging demo frames
+
+The homepage's four steps are frames of the demo video `../demos/staging-worker.mp4` (1080 × 670),
+so the steps tell the same story as the video: Atlas Team, Sam Park, Maya Chen and the
+`shop-worker` project are made up. Each frame was taken with
+`ffmpeg -ss <time> -i staging-worker.mp4 -frames:v 1` and saved as lossless WebP; the homepage
+shows a crop so the text can be read at card size, and opens the whole frame when it is clicked.
+The crops are cut with `magick <frame> -crop <geometry> +repage -define webp:lossless=true`, and
+nothing else is changed; the pointer in some frames is the video's own.
+
+| File | Time | Crop for `*-detail.webp` | Shows |
+|---|---|---|---|
+| `staging-1-report.webp` | 6.5 s | `760x475+304+40` | `#staging` with the report |
+| `staging-2-access.webp` | 9.5 s | `760x475+304+40` | The question RIM asks before Codex can read `#staging` |
+| `staging-3-fix.webp` | 21.5 s | `760x475+180+186` | Codex's session: the worker's log through Kubernetes Pods and the config fix |
+| `staging-4-approve.webp` | 29.5 s | `760x475+160+98` | The confirmation card for Codex's update |
 
 ## The agent workflow captures
 
@@ -102,6 +97,32 @@ to lossless WebP without edits.
 | `workflow-2-hand-over.webp` | The question RIM asks once before the agent can read `#backend` |
 | `workflow-3-works.webp` | The agent's session after it edited the project and ran the check |
 | `workflow-4-approve.webp` | The confirmation card for the update the agent wants to post |
+
+## The project walkthrough captures
+
+`howto-agent-add.webp` and the five `howto-project-*.webp` files on `how-to/` were taken on
+2026-12-16 in the same kind of isolated sandbox as the agent workflow captures (a private X display
+at 1280 × 800, a private session bus and keyring, its own network namespace with outbound HTTPS),
+from a release-profile desktop build of `rim-platform/rim-ui` at tag `v0.0.17` (commit
+`c296b0cc`, `tauri build --config src-tauri/tauri.release.conf.json --no-bundle`, binary sha256
+`c9169f5f5923a39851acd4d2cf1de8b91fc15f1bd46b80ed23e4a73135a6992c`), against `rim-server` 0.0.15
+(tag `v0.0.15`, a debug build with a new, dedicated PostgreSQL 17 database, `RIM_PROBATION_HOURS=0`
+and the picture and text art checks off). Claude Code 0.118.0 was installed through the app's own
+Add an agent window (claude-agent-acp from its GitHub releases) and ran on Haiku 5.5. The account
+"RIM Demo", the workspace "Demo Team", its channels and the message in `#backend`, the sample
+folder `rim-agent-test` and the project "Agent test" are made up, created through the application
+and the how-to page's own commands; before the project steps, a session without a project had
+Claude Code fix `add()`, as the agent walkthrough ends. The captures are the whole sandbox display,
+converted to lossless WebP without edits.
+
+| File | Shows |
+|---|---|
+| `howto-agent-add.webp` | Settings › Agents › Add an agent, step 2 of 5: Claude Code picked, RIM starts it (recommended) selected |
+| `howto-project-1-new.webp` | The New project window filled in as on `how-to/`, model Haiku 5.5, before Create project |
+| `howto-project-2-page.webp` | The project's page right after Create project |
+| `howto-project-3-session.webp` | The project's session after the example request: Claude Code's explanation of `node test.mjs` |
+| `howto-project-4-note.webp` | Wrap up's Handoff note draft with Next set to "Add a test for negative numbers", before Save note |
+| `howto-project-5-brief.webp` | Brief me asking to turn on reading ("Turn on and brief me"), with the saved note behind it |
 
 ## The how-to captures
 
@@ -127,4 +148,5 @@ Maya Chen, the workspace Fernhill, its channels and messages, and the repository
 The delivery answered `{"ok":true}` and posted; the macro answered `Macro "Heads down" ran`. The
 webhook URL in `howto-webhook-3-url.webp` belonged to that instance, which was destroyed with its
 volumes after the captures. The agent walkthrough on `how-to/` reuses the four `workflow-*`
-captures above; its step that starts an agent session has no capture.
+captures above; its step that adds the agent and starts a session shows `howto-agent-add.webp`
+from the project walkthrough captures.
