@@ -34,7 +34,7 @@ pages.push({
 <p class="lede">Nothing lives at this address. The pages below are where most things are.</p>
 <ul class="cards">
 <li><a href="/index.html"><b>Home</b><span>What RIM is and how it works.</span></a></li>
-<li><a href="/docs/index.html"><b>Docs</b><span>Operators, client authors, plugin authors, people using it.</span></a></li>
+<li><a href="/docs/index.html"><b>Docs</b><span>Using RIM, running a server, building clients and plugins.</span></a></li>
 <li><a href="/api/index.html"><b>API</b><span>The GraphQL reference and the HTTP contract.</span></a></li>
 <li><a href="/specs/index.html"><b>Specs</b><span>The protocol specifications.</span></a></li>
 </ul>

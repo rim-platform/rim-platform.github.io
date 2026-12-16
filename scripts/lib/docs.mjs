@@ -26,6 +26,14 @@ function uiOut(file) {
   return `docs/client/${path.posix.basename(file, ".md")}.html`;
 }
 
+/** The first links on the docs index, for someone trying RIM for the first time. */
+const NEW_HERE = [
+  { href: "how-to/index.html", title: "How to use RIM", text: "Step-by-step guides: your first workspace, a coding agent, a project with notes and a brief, a GitHub webhook, and a macro." },
+  { href: "docs/client/install.html", title: "Installing RIM", text: "Download the desktop app for Linux or Windows, verify it, and sign in." },
+  { href: "docs/client/agents.html", title: "Connect an AI agent", text: "Let Claude Code, Codex or another agent read the channels you choose and post replies you approve." },
+  { href: "docs/client/getting-started.html", title: "Getting started, in full", text: "The complete reference, from a fresh install to a first conversation: every screen and option." },
+];
+
 /**
  * The docs groups. Each item is `[repo, file]`; `"glob"` items expand to every Markdown file
  * of a directory, and rim-ui docs no group names land in the last subsection of "Using RIM".
@@ -33,6 +41,53 @@ function uiOut(file) {
  * is rendered as a page under it, reached from the index rather than listed in the group.
  */
 const GROUPS = [
+  {
+    key: "using-rim",
+    title: "Using RIM",
+    lede: "The desktop and web client: getting started from a fresh install to a first conversation, making Home your own, connecting an AI agent, posting alerts from other services, commands, keybinds, macros and pipelines, the built-in AI agent, installing it and signing in, building it, the keyboard, plugins, keys and recovery, and linking a device.",
+    subs: [
+      {
+        title: "Start here",
+        items: [
+          ["ui", "docs/getting-started.md"],
+          ["ui", "docs/home.md"],
+          ["ui", "docs/agents.md"],
+          ["ui", "docs/projects.md"],
+          ["ui", "docs/webhooks.md"],
+          ["ui", "docs/commands-and-automation.md"],
+          ["ui", "docs/ai-agent.md"],
+        ],
+      },
+      { title: "Install", items: [["ui", "docs/install.md"]] },
+      {
+        title: "The client",
+        items: [
+          ["ui", "README.md"],
+          ["ui", "docs/keyboard.md"],
+          ["ui", "docs/workspace-moderation.md"],
+          ["ui", "docs/updater.md"],
+          ["ui", "docs/version-skew.md"],
+        ],
+      },
+      {
+        title: "Plugins",
+        items: [
+          ["ui", "docs/plugins.md"],
+          ["ui", "docs/web-plugin-links.md"],
+        ],
+      },
+      {
+        title: "Keys and devices",
+        items: [
+          ["ui", "docs/identity-key-backup.md"],
+          ["ui", "docs/device-linking-desktop.md"],
+          ["ui", "docs/web-linked-device.md"],
+          ["ui", "docs/account-password.md"],
+        ],
+      },
+      { title: "More from the client", items: [], unassigned: true },
+    ],
+  },
   {
     key: "operators",
     title: "Operators",
@@ -97,52 +152,6 @@ const GROUPS = [
       { href: "specs/plugin-protocol-v1.html", title: "Plugin protocol v1", text: "The specification of the plugin protocol." },
       { href: "specs/web-plugins-v1.html", title: "Web plugins v1", text: "The specification of sandboxed web plugins." },
       { href: "specs/workspace-plugins-v1.html", title: "Workspace plugins v1", text: "The specification of the signed workspace registry." },
-    ],
-  },
-  {
-    key: "using-rim",
-    title: "Using RIM",
-    lede: "The desktop and web client: getting started from a fresh install to a first conversation, making Home your own, connecting an AI agent, posting alerts from other services, commands, keybinds, macros and pipelines, the built-in AI agent, installing it and signing in, building it, the keyboard, plugins, keys and recovery, and linking a device.",
-    subs: [
-      {
-        title: "Start here",
-        items: [
-          ["ui", "docs/getting-started.md"],
-          ["ui", "docs/home.md"],
-          ["ui", "docs/agents.md"],
-          ["ui", "docs/webhooks.md"],
-          ["ui", "docs/commands-and-automation.md"],
-          ["ui", "docs/ai-agent.md"],
-        ],
-      },
-      { title: "Install", items: [["ui", "docs/install.md"]] },
-      {
-        title: "The client",
-        items: [
-          ["ui", "README.md"],
-          ["ui", "docs/keyboard.md"],
-          ["ui", "docs/workspace-moderation.md"],
-          ["ui", "docs/updater.md"],
-          ["ui", "docs/version-skew.md"],
-        ],
-      },
-      {
-        title: "Plugins",
-        items: [
-          ["ui", "docs/plugins.md"],
-          ["ui", "docs/web-plugin-links.md"],
-        ],
-      },
-      {
-        title: "Keys and devices",
-        items: [
-          ["ui", "docs/identity-key-backup.md"],
-          ["ui", "docs/device-linking-desktop.md"],
-          ["ui", "docs/web-linked-device.md"],
-          ["ui", "docs/account-password.md"],
-        ],
-      },
-      { title: "More from the client", items: [], unassigned: true },
     ],
   },
   {
@@ -349,8 +358,10 @@ export function renderDocIndexes(sources) {
       footer: renderedFrom(sources),
     });
   }
-  let body = `<h1>Docs</h1>\n<p class="lede">Guides for the people who run RIM, build clients and plugins for it, use it, and work on it. Rendered from the server and client repositories at the commits named below.</p>\n`;
-  const headings = [];
+  let body = `<h1>Docs</h1>\n<p class="lede">Guides for the people who use RIM, run it, build clients and plugins for it, and work on it. Rendered from the server and client repositories at the commits named below.</p>\n`;
+  const out0 = "docs/index.html";
+  body += `<h2 id="new-here">New here?</h2>\n<ul class="cards">\n${NEW_HERE.map((x) => card(out0, x.href, x.title, x.text)).join("\n")}\n</ul>\n`;
+  const headings = [{ id: "new-here", text: "New here?", level: 2 }];
   for (const group of GROUPS) {
     const out = "docs/index.html";
     headings.push({ id: group.key, text: group.title, level: 2 });
@@ -362,7 +373,7 @@ export function renderDocIndexes(sources) {
   pages.push({
     out: "docs/index.html",
     title: "Docs",
-    description: "RIM documentation for operators, client authors, plugin authors, people using it, and contributors.",
+    description: "RIM documentation for people using it, operators, client authors, plugin authors and contributors.",
     content: body,
     headings,
     crumbs: [],
