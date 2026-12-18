@@ -28,7 +28,7 @@ function uiOut(file) {
 
 /** The first links on the docs index, for someone trying RIM for the first time. */
 const NEW_HERE = [
-  { href: "how-to/index.html", title: "How to use RIM", text: "Step-by-step guides: your first workspace, a coding agent, a project with notes and a brief, a GitHub webhook, and a macro." },
+  { href: "how-to/index.html", title: "How to use RIM", text: "Step-by-step guides: your first workspace, a coding agent, a project with notes and a brief, an agent team, a GitHub webhook, and a macro." },
   { href: "docs/client/install.html", title: "Installing RIM", text: "Download the desktop app for Linux or Windows, verify it, and sign in." },
   { href: "docs/client/agents.html", title: "Connect an AI agent", text: "Let Claude Code, Codex or another agent read the channels you choose and post replies you approve." },
   { href: "docs/client/getting-started.html", title: "Getting started, in full", text: "The complete reference, from a fresh install to a first conversation: every screen and option." },
