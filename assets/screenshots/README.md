@@ -124,6 +124,35 @@ converted to lossless WebP without edits.
 | `howto-project-4-note.webp` | Wrap up's Handoff note draft with Next set to "Add a test for negative numbers", before Save note |
 | `howto-project-5-brief.webp` | Brief me asking to turn on reading ("Turn on and brief me"), with the saved note behind it |
 
+## The agent team walkthrough captures
+
+The five `howto-team-*.webp` files on `how-to/` were taken on 2026-12-18 in the same kind of
+isolated sandbox as the project walkthrough captures (a private X display at 1280 × 800, a private
+session bus and keyring, its own network namespace with outbound HTTPS), from a debug-profile
+desktop build of `rim-platform/rim-ui` at `master` (commit `a6d8328`, `tauri build --debug
+--no-bundle --config src-tauri/tauri.release.conf.json`, binary sha256
+`0a79e99e91eb42efc6e2ddca25692a80a3af320a47b986ef8d9b354c340824d0`), against `rim-server` 0.0.15
+(a debug build of `master` at commit `4a59e05`, with a new, dedicated PostgreSQL 17 database,
+`RIM_PROBATION_HOURS=0` and the picture and text art checks off). Claude Code 2.1.347 (adapter
+claude-agent-acp 0.118.1) was installed through the app's own Add an agent window and ran on
+Haiku 5.5, as the lead and as the worker. The account "RIM Demo", the workspace "Demo Team", its
+`#backend` channel and message, the sample folder `rim-agent-test` (with `add()` already fixed and
+committed as "Sample project" in a new git repository), the project "Agent test", the team "Tests"
+and the lead's request are made up and created through the application; the worker's task, its
+branch `rim/tests-negative-number-test-pccrkk` and both agents' answers are what the agents wrote.
+The worker needed no permission answer, so no capture shows one. The captures are the whole
+sandbox display, converted to lossless WebP without edits. The agent's path in the New session
+window reads `com.rim.rim-ui.dev`, the folder name of a debug build; a release build reads
+`com.rim.rim-ui`.
+
+| File | Shows |
+|---|---|
+| `howto-team-1-settings.webp` | Project settings › Agent teams: "Let leads start and direct workers in this project" ticked, the Tests card open with Claude Code allowed, Any model it offers, Haiku 5.5 when the lead names none, Workers at once 1, reports kept in RIM |
+| `howto-team-2-lead.webp` | The "Start a session in Agent test" window with Lead a team ticked and team Tests, before Start lead |
+| `howto-team-3-page.webp` | The project page's Agent teams section: the Tests lead (Ready) and its worker (Done), with Stop team… |
+| `howto-team-4-worker.webp` | The worker's page: its team line with the lead, branch and folder, the task "From Tests's lead…" with the block added by RIM for the Tests team, and the worker's report |
+| `howto-team-5-result.webp` | The lead's session after it reported in two sentences what the worker changed |
+
 ## The how-to captures
 
 The eight `howto-*.webp` files on `how-to/` were taken on 2026-12-09 in the web client of a
