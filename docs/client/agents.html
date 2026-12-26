@@ -46,7 +46,7 @@
 <li><a href="#connect-claude-code">Connect Claude Code</a></li>
 <li><a href="#connect-another-agent">Connect another agent</a><ol><li><a href="#let-rim-add-itself-to-claude-code">Let RIM add itself to Claude Code</a></li></ol></li>
 <li><a href="#for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol</a></li>
-<li><a href="#agents-rim-starts">Agents RIM starts</a></li>
+<li><a href="#agents-rim-starts">Agents RIM starts</a><ol><li><a href="#agent-teams">Agent teams</a></li></ol></li>
 <li><a href="#sessions">Sessions</a></li>
 <li><a href="#ask-agent-about-a-message-or-channel">Ask agent about a message or channel</a><ol><li><a href="#the-reference-an-agent-is-given">The reference an agent is given</a></li></ol></li>
 <li><a href="#cloud-agents">Cloud agents</a></li>
@@ -143,7 +143,7 @@ says how you grant one. The same holds for an agent connected from RIM, below.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -318,7 +318,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -505,6 +505,11 @@ session finds the agent isn&#39;t signed in, it shows <strong>Sign in to</strong
 RIM starting the program and disconnects its agent; the files of one RIM installed stay until
 you choose <strong>Remove files</strong>. Disconnecting that agent in the list above removes the program from
 this list too.</p>
+<h3 id="agent-teams">Agent teams <a class="anchor" href="#agent-teams" aria-label="Link to this section">#</a></h3>
+<p>In a project, a session can lead an agent team: it starts sessions of the programs you added as
+its workers, each in a git worktree of the project&#39;s folder or of the repositories it holds,
+gives them tasks and reads what they did, within what the team&#39;s settings allow. Turning teams
+on, their settings, starting a lead and stopping a team are in Projects, under &quot;Agent teams&quot;.</p>
 <h2 id="sessions">Sessions <a class="anchor" href="#sessions" aria-label="Link to this section">#</a></h2>
 <p>A session is one agent program, started by RIM in a folder you choose, that you direct from RIM.
 Sessions run in the desktop app only; the web app says &quot;Starting agents needs the desktop app&quot;.</p>
@@ -876,7 +881,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/c296b0cccd65ab6cdbca9cbff1b8fcebe3d02854/docs/agents.md">rim-ui/docs/agents.md</a> at <code>c296b0c</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/docs/agents.md">rim-ui/docs/agents.md</a> at <code>1aae2bf</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
