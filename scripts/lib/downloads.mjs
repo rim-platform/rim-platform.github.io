@@ -60,7 +60,7 @@ export function downloadsBlock(release) {
           <li>${link(release, "rpm", "Fedora, openSUSE (.rpm)")}</li>
           <li>${link(release, "appimage", "Linux (.AppImage)")}</li>
         </ul>
-        <p>Needs glibc 2.34 or newer and a running secret service to keep your keys. The AppImage also needs FUSE 2, or its extract-and-run option. <a href="docs/client/install.html#linux">Linux requirements and install commands</a>.</p></div>
+        <p>Needs glibc 2.34 or newer and a running secret service to keep your keys. Make the AppImage executable first; it also needs FUSE 2, or its extract-and-run option. <a href="docs/client/install.html#linux">Linux requirements and install commands</a>.</p></div>
       <div class="card"><span class="tag">source</span><h3>macOS</h3>
         <p>No download until signed and notarized builds exist. <a href="docs/client/install.html#build-from-source">Build it from source</a>; it runs on the Mac that built it.</p></div>
     </div>

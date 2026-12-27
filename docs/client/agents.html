@@ -133,7 +133,7 @@ instead: <code>claude plugin marketplace add /path/to/rim-ui</code>. <code>--spa
 <li>Start Claude Code (<code>claude</code> in a terminal) and type &quot;connect to RIM&quot; in its chat.</li>
 <li>Claude Code shows a code. RIM comes to the front and shows a dialog with a code too.</li>
 <li>Check that the two codes are the same. Then choose <strong>The code matches, connect</strong>.</li>
-<li>RIM says the program is connected and offers <strong>Choose what it can read</strong>.</li>
+<li>RIM says the program is connected and offers <strong>Choose what it reads</strong>.</li>
 <li>Restart Claude Code, or type <code>/mcp</code> in its chat.</li>
 </ol>
 <p>If the codes differ, or you didn&#39;t ask for this, choose <strong>Don&#39;t connect</strong>. Closing the dialog or
@@ -143,7 +143,7 @@ says how you grant one. The same holds for an agent connected from RIM, below.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -318,7 +318,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -646,7 +646,7 @@ once the new session is ready. A session without RIM&#39;s tools says &quot;&lt;
 this session&quot;, with the reason; you can still pick it, since the agent may have other ways.</li>
 <li><strong>Let it read the channel.</strong> When nothing you let that agent read covers the channel, RIM asks
 &quot;&lt;agent&gt; can&#39;t read #channel yet. Let it read #channel?&quot;. <strong>Let it read #channel</strong> adds that
-one channel to what the agent can read, as ticking it in <strong>Choose what it can read</strong> does, and
+one channel to what the agent can read, as ticking it in <strong>Choose what it reads</strong> does, and
 nothing else. <strong>Not now</strong> adds nothing, and the agent will be refused the channel.</li>
 <li><strong>Write your question.</strong> The session opens with &quot;About: #channel&quot; or &quot;About: a message in
 #channel&quot; above the box; × takes it off. Nothing is sent until you press Enter.</li>
@@ -710,8 +710,8 @@ RIM asks GitHub about each active Copilot task every 30 seconds and tells you wh
 you, opens a pull request, finishes or fails. A Claude Code routine shows <strong>Started</strong>: its
 progress is on claude.ai. RIM keeps no copy of the text you sent.</p>
 <h2 id="choose-what-it-can-read">Choose what it can read <a class="anchor" href="#choose-what-it-can-read" aria-label="Link to this section">#</a></h2>
-<p>A new agent can read nothing. In <strong>Settings &gt; Agents</strong>, pick the agent, then <strong>Choose what it can
-read</strong>:</p>
+<p>A new agent can read nothing. In <strong>Settings &gt; Agents</strong>, pick the agent, then <strong>Choose what it
+reads</strong>:</p>
 <ul>
 <li>tick channels of a workspace one by one, or</li>
 <li>tick <strong>All channels you can see</strong> in a workspace. That includes private channels you&#39;re in, and
@@ -881,7 +881,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/1aae2bf6766c5d2b57bfb3550a9a5a08bb13d352/docs/agents.md">rim-ui/docs/agents.md</a> at <code>1aae2bf</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/docs/agents.md">rim-ui/docs/agents.md</a> at <code>b54c388</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
