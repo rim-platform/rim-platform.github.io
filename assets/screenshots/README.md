@@ -6,15 +6,11 @@ generated. Each group below says where and how it was taken.
 
 ## The alerts channel
 
-`channel-alerts.webp` was captured on 2026-11-07 from a disposable local RIM instance, in the web
-client at 1600 × 1000 CSS pixels and device scale factor 1, using Chromium 156 driven by
-playwright-core 1.65.
-
-- **Web client:** `rim-platform/rim-ui` commit `22e3f281` (`feature/agent-workspace`), served by
-  Vite on `localhost:1439` with its real GraphQL backend.
-- **Server:** `rim-platform/rim-server` commit `4111cb89` (`feature/agent-workspace`), a debug
-  build of `rim_server` with a new, dedicated PostgreSQL 17 database and data directory, on port
-  8094.
+`channel-alerts.webp` was captured on 2026-12-27 from a throwaway local RIM instance, in the web
+client at 1600 × 1000 CSS pixels and device scale factor 1, using headless Chromium driven by
+playwright-core. The instance ran the published images `rim-server` 0.0.16 and `rim-web` 0.0.18 with
+`deploy/compose.yml` at `v0.0.16` on `https://localhost`, with `RIM_PROBATION_HOURS=0` and the
+picture and text art checks off.
 
 The workspace Fernhill, the people Maya Chen, Leo Okafor, Priya Raman and Sam Ortiz, and every
 message are made up, created through the application. The GitHub and Grafana posts are real
@@ -26,28 +22,20 @@ beyond what a screen shows of the throwaway local instance.
 
 ### Setting up the scene
 
-1. Start the server with `RIM_KEY_LOGIN_AUDIENCES=localhost,localhost:8094,localhost:1439`,
-   `RIM_CORS_ALLOWED_ORIGIN=http://localhost:1439`, `RIM_PROBATION_HOURS=0` and
-   `RIM_FEATURES_DISABLED=text_art_check,avatar_check`, after `migration up`. Make a server invite
-   with `rim_server invite create --max-uses 10`.
-2. Sign Maya up with the invite, in her own browser profile, with a passphrase and Keep me signed
-   in; choose Continue anyway on "This browser may clear your keys", then I saved it.
-3. As Maya: Add workspace → Create New, `Fernhill`. Create channels `deploys`, `design` and
-   `backups` (Ctrl+Shift+C). Invite member → Generate invite link, and sign Leo, Priya and Sam up
-   with it, each in a profile of their own.
-4. Type the conversation in the composer: in `#general` Maya's release-week note, Leo's reply,
-   Priya's mention of Maya and Sam's support note; in `#design` Priya's request for feedback and
-   Leo's reply; in `#deploys` Leo's staging note. Leo and Sam each start a direct message to Maya
-   with New message (end-to-end encrypted, as the app chose).
-5. As Maya, Settings → Bots → New bot three times: GitHub ("Maya Chen, for the team's
-   repositories"), Grafana ("Leo Okafor, from our Grafana") and Backups ("Sam Ortiz, from the
-   nightly backup script"), each saying it posts only.
-6. New webhook for `#deploys`, bot GitHub, format GitHub. Post three deliveries with
-   `X-GitHub-Event` set: a merged pull request #409, an opened pull request #412 and a published
-   release `v2.4.0-rc.1`. Revoke that webhook, make another for `#deploys` with bot Grafana and
-   format Grafana, and post a `firing` and then a `resolved` alert for `HighLatency`; between them
-   Priya explains the alert, and after them Leo promotes the release. Leo then mentions Maya in
-   `#design`.
+1. Start the instance as above, and make a server invite with
+   `rim-server invite create --max-uses 10` in the `rim` container.
+2. Sign Maya, Leo, Priya and Sam up with it, each in a browser profile of their own, with a display
+   name under More options, a passphrase and Keep me signed in; choose Continue on "This browser may
+   clear what it keeps for RIM", then I saved it and Done.
+3. As Maya: Create workspace, `Fernhill`. Create the channels `deploys`, `design` and `backups`.
+   Invite people → Generate invite link, and the other three join with it.
+4. Settings → Bots & webhooks → New bot three times: GitHub, Grafana and Backups, each with Only
+   posts from webhooks. New webhook for `#deploys`, bot GitHub, format GitHub.
+5. Leo writes the first message in `#deploys`. Post three deliveries with `X-GitHub-Event` set: a
+   merged pull request #409, an opened pull request #412 and a published release `v2.4.0-rc.1`.
+6. Revoke that webhook, make another for `#deploys` with bot Grafana and format Grafana, and post a
+   `firing` and then a `resolved` alert for `HighLatency`; between them Priya explains the alert,
+   and after them Leo promotes the release. Priya and Leo then write in `#design`.
 
 ### The capture
 
@@ -155,13 +143,11 @@ window reads `com.rim.rim-ui.dev`, the folder name of a debug build; a release b
 
 ## The how-to captures
 
-The eight `howto-*.webp` files on `how-to/` were taken on 2026-12-09 in the web client of a
-throwaway local instance: the published images `rim-server` 0.0.13 and `rim-web` 0.0.15, run with
-`deploy/compose.yml` at `v0.0.13` on `https://localhost`, with `RIM_PROBATION_HOURS=0` and the
-picture and text art checks off. Chromium's headless shell, driven by Playwright 1.65.2, at
-1280 × 800 and device scale factor 1, converted to lossless WebP without edits. The account
-Maya Chen, the workspace Fernhill, its channels and messages, and the repository
-`fernhill-demo/app` are made up, created through the application.
+The eight `howto-webhook-*.webp` and `howto-macro-*.webp` files on `how-to/` were taken on
+2026-12-27 in the web client of the same throwaway instance as the alerts channel above (`rim-server`
+0.0.16 and `rim-web` 0.0.18), at 1280 × 800 and device scale factor 1, converted to lossless WebP
+without edits. The account Maya Chen, the workspace Fernhill, its channels and messages, and the
+repository `fernhill-demo/app` are made up, created through the application.
 
 | File | Application steps |
 |---|---|
@@ -170,7 +156,7 @@ Maya Chen, the workspace Fernhill, its channels and messages, and the repository
 | `howto-webhook-3-url.webp` | Create webhook: the dialog that shows the URL once. |
 | `howto-webhook-4-posted.webp` | `#deploys` after the `curl` command on `how-to/` was sent to that URL with `X-GitHub-Event: release`. |
 | `howto-macro-1-command.webp` | Settings → Macros → New macro, title `Heads down`, the description, Choose a command, type `mark all`. |
-| `howto-macro-2-steps.webp` | Pick Mark All Notifications Read, Add step, Pause Notifications, For a set length, 2 hours. |
+| `howto-macro-2-steps.webp` | Pick Mark all notifications read, Add step, Pause notifications, For a set length, 2 hours. |
 | `howto-macro-3-palette.webp` | Save, close Settings, Ctrl+K, type `heads`. |
 | `howto-macro-4-paused.webp` | Enter, then Settings → Notifications. |
 
