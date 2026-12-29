@@ -57,13 +57,13 @@ with the code format, the channel cryptography and the known-answer vectors, is
 it.</p>
 <h2 id="what-lives-where">What lives where <a class="anchor" href="#what-lives-where" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/src-tauri/src/key_identity/device_link.rs"><code>src-tauri/src/key_identity/device_link.rs</code></a>: everything secret. The link code (format and the
+<li><a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src-tauri/src/key_identity/device_link.rs"><code>src-tauri/src/key_identity/device_link.rs</code></a>: everything secret. The link code (format and the
 spec&#39;s reader rules), HKDF-SHA256 per direction, AES-256-GCM seal and open with the AAD rule,
 the fingerprint, the offer and answer plaintexts (<code>serde</code> with <code>deny_unknown_fields</code>; serde&#39;s
 derive refuses a field named twice), and the <code>KeyIdentityState</code> methods behind the
 <code>key_identity_link_*</code> commands. Its tests check appendix A byte for byte; the two-device flow
 tests are in <code>key_identity/tests.rs</code>.</li>
-<li><a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/src/features/key-identity/api/deviceLink.ts"><code>src/features/key-identity/api/deviceLink.ts</code></a>: the GraphQL documents, the command wrappers, and
+<li><a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src/features/key-identity/api/deviceLink.ts"><code>src/features/key-identity/api/deviceLink.ts</code></a>: the GraphQL documents, the command wrappers, and
 the two flows. <code>linkNewDevice</code> is the new device from the code to the session.
 <code>startLinkingDevice</code>, <code>waitForOffer</code>, <code>confirmLink</code> and <code>cancelLink</code> are the old device, driven
 by the settings panel; <code>resumePendingDeviceLinks</code> finishes links an earlier run left open.
@@ -136,7 +136,8 @@ users or on two machines:</p>
 <li>On the second, open the sign-in screen, choose &quot;Link this device&quot;, paste the code, and keep
 the fingerprint in view.</li>
 <li>On the first, compare the fingerprint, adjust the name, and confirm. The second signs in; the
-first says the device is linked and lists it under Devices.</li>
+first says the device is linked and lists it under Devices. The newly linked desktop app opens on
+Home.</li>
 </ol>
 <p>To try the restart path, quit the first app after confirming and before the second signs in;
 the next start finishes the link, or revokes the device if the link expired meanwhile.</p>
@@ -158,7 +159,7 @@ non-extractable key in IndexedDB and signs in with it, through the same <code>li
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b54c3883262e706e78c76c9195505aaac3d58c4d/docs/device-linking-desktop.md">rim-ui/docs/device-linking-desktop.md</a> at <code>b54c388</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/device-linking-desktop.md">rim-ui/docs/device-linking-desktop.md</a> at <code>129e70d</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
