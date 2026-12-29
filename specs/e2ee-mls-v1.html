@@ -64,7 +64,7 @@
 </details></aside>
     <main id="content" class="prose">
 <h1 id="end-to-end-encryption-with-mls-v1">End-to-end encryption with MLS v1</h1>
-<p class="status"><span><b>End-to-end encryption with MLS v1</b></span><span>version 1</span><span>status: implemented, normative</span><span><a href="https://github.com/rim-platform/rim-server/blob/bf7183ae07b3ecc102a05d9f5cb51932d470ca70/docs/specs/e2ee-mls-v1.md">rim-server/docs/specs/e2ee-mls-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/bf7183ae07b3ecc102a05d9f5cb51932d470ca70">bf7183a</a></span></p>
+<p class="status"><span><b>End-to-end encryption with MLS v1</b></span><span>version 1</span><span>status: implemented, normative</span><span><a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/specs/e2ee-mls-v1.md">rim-server/docs/specs/e2ee-mls-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/0dfdd326511bef980fe5729faf3a09929ad1553b">0dfdd32</a></span></p>
 <p><em>Status: implemented, normative. Read <a href="key-identity-v1.html"><code>key-identity-v1.md</code></a> (keys, tagged encodings, statements)
 and <a href="device-linking-v1.html"><code>device-linking-v1.md</code></a> first. This document is the contract between the server
 (<code>E2eeService</code>), the <code>rim_mls</code> crate in rim-ui, the desktop client and the web client. Labels of
@@ -290,9 +290,11 @@ still accepts it). Capabilities: suite 0x004F, basic credentials. (OpenMLS check
 added package&#39;s lifetime when a device processes the Commit, so a package must outlive the
 Commit retention a catching-up device may need.)</li>
 <li><strong>Rotation</strong>: on start and every 12 hours while running, a device tops up to 20 when fewer than
-10 remain, uploads a new last-resort package when the current one expires within 7 days or was
-claimed more than 5 times (<code>MlsKeyPackageStatus.lastResortClaims</code>), and deletes private keys of
-its packages that expired or were replaced more than 7 days ago. Uploading is also the device&#39;s MLS-activity signal.</li>
+10 remain, uploads a new last-resort package when the current one expires within 60 days (about
+30 days after its upload) or was claimed more than 5 times
+(<code>MlsKeyPackageStatus.lastResortClaims</code>), and deletes private keys of its packages that expired
+or were replaced more than 7 days ago. Uploading is also the device&#39;s MLS-activity signal, so a
+device in use must upload well within the 60 days a device stays MLS-active without one.</li>
 <li><strong>Server validation at upload</strong>: the bytes decode as an <code>MLSMessage</code> carrying a <code>KeyPackage</code>; the
 suite is in the server&#39;s accepted list (<code>[0x004F]</code>); OpenMLS validation passes (signature, protocol
 version); the credential is a basic credential whose <code>mls-key</code> statement verifies under <strong>the
@@ -1630,7 +1632,7 @@ ed25519:UNry-YBfbQv1nUxStNVtA9jirfxTM5rLE-JA40KZGS9c-tCyl90KEq4W1OxmoxL0msvG62Gc
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/bf7183ae07b3ecc102a05d9f5cb51932d470ca70/docs/specs/e2ee-mls-v1.md">rim-server/docs/specs/e2ee-mls-v1.md</a> at <code>bf7183a</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/specs/e2ee-mls-v1.md">rim-server/docs/specs/e2ee-mls-v1.md</a> at <code>0dfdd32</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
