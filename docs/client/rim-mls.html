@@ -40,6 +40,7 @@
     <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ol>
 <li><a href="#versions">Versions</a></li>
+<li><a href="#what-differs-from-openmls">What differs from OpenMLS</a></li>
 <li><a href="#api">API</a><ol><li><a href="#leaf-verification">Leaf verification</a></li></ol></li>
 <li><a href="#storage">Storage</a></li>
 <li><a href="#in-the-browser">In the browser</a></li>
@@ -50,7 +51,7 @@
 </details></aside>
     <main id="content" class="prose">
 <h1 id="rim_mls">rim_mls</h1>
-<p><a href="https://github.com/rim-platform/rim-ui/tree/129e70d3c55b07033ba31709048c4c78c273fba3/src-tauri/crates/rim_mls"><code>src-tauri/crates/rim_mls</code></a> is the end-to-end encryption engine of encrypted DMs and groups: MLS
+<p><a href="https://github.com/rim-platform/rim-ui/tree/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src-tauri/crates/rim_mls"><code>src-tauri/crates/rim_mls</code></a> is the end-to-end encryption engine of encrypted DMs and groups: MLS
 (RFC 9420) through OpenMLS, behind RIM&#39;s own types. It is the only code that names OpenMLS types;
 the app passes conversation ids, device ids, message content and <code>MLSMessage</code> bytes in and out.
 The contract it implements is rim-server <code>docs/specs/e2ee-mls-v1.md</code>. The library is OpenMLS,
@@ -68,31 +69,59 @@ the tests compare it with), and every group uses the cipher suite
 </thead>
 <tbody><tr>
 <td><code>openmls</code></td>
-<td><code>=0.9.1</code></td>
+<td><code>=0.10.0</code></td>
 <td>MLS</td>
 </tr>
 <tr>
 <td><code>openmls_traits</code></td>
-<td><code>=0.6.0</code>, feature <code>draft-ietf-mls-pq-ciphersuites</code></td>
+<td><code>=0.7.0</code>, feature <code>draft-ietf-mls-pq-ciphersuites</code>, vendored (below)</td>
 <td>the provider and storage traits</td>
 </tr>
 <tr>
 <td><code>openmls_libcrux_crypto</code></td>
-<td><code>=0.4.0</code>, feature <code>draft-ietf-mls-pq-ciphersuites</code></td>
+<td><code>=0.5.0</code>, feature <code>draft-ietf-mls-pq-ciphersuites</code></td>
 <td>the crypto provider clients use</td>
 </tr>
 <tr>
+<td><code>hpke-rs-crypto</code>, <code>hpke-rs-libcrux</code></td>
+<td><code>=0.8.1</code>, <code>=0.8.3</code></td>
+<td>the provider&#39;s HPKE implementation, for the key derivation (below)</td>
+</tr>
+<tr>
+<td><code>libcrux-sha3</code></td>
+<td><code>=0.0.13</code></td>
+<td>SHAKE256, for the key derivation</td>
+</tr>
+<tr>
 <td><code>openmls_rust_crypto</code></td>
-<td><code>=0.6.0</code> (dev)</td>
+<td><code>=0.7.0</code> (dev)</td>
 <td>the named fallback; the second implementation the cross-provider tests compare</td>
 </tr>
 </tbody></table></div>
 <p>The post-quantum feature is enabled on <code>openmls_traits</code> and the provider rather than on <code>openmls</code>:
 <code>openmls</code>&#39;s feature also names <code>openmls_sqlite_storage?/…</code>, and cargo then counts that crate&#39;s
-<code>rusqlite</code> 0.37 in the <code>links = &quot;sqlite3&quot;</code> check against the app&#39;s <code>rusqlite</code> 0.40, which fails
+<code>rusqlite</code> 0.37 in the <code>links = &quot;sqlite3&quot;</code> check against the app&#39;s <code>rusqlite</code> 0.44, which fails
 to resolve. In <code>openmls</code> itself the feature only changes the default capabilities, which RIM sets
 explicitly. Every group uses <code>MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519</code> (0x004F): X-Wing
 (X25519 + ML-KEM-768) key agreement, AES-128-GCM, SHA-256, Ed25519.</p>
+<h2 id="what-differs-from-openmls">What differs from OpenMLS <a class="anchor" href="#what-differs-from-openmls" aria-label="Link to this section">#</a></h2>
+<p>Groups made with OpenMLS 0.9 go on with 0.10 and the other way round: a client on either version
+reads, commits and invites in the same group. OpenMLS 0.10 on its own could not do that. It changed
+two things about the suite, and RIM keeps both as they are in 0.9:</p>
+<ul>
+<li><strong>The number 0x004F.</strong> OpenMLS 0.10 numbers the suite 0x0010, after a later draft of
+draft-ietf-mls-pq-ciphersuites. MLS signs the number into every message, so clients with
+different numbers refuse each other. <a href="https://github.com/rim-platform/rim-ui/tree/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src-tauri/vendor/openmls_traits"><code>src-tauri/vendor/openmls_traits</code></a> is the published crate
+with the number changed back in two lines (its <code>RIM.md</code> lists them), and
+<a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src-tauri/Cargo.toml"><code>src-tauri/Cargo.toml</code></a> uses it through <code>[patch.crates-io]</code>.</li>
+<li><strong>The key derivation.</strong> Members derive the X-Wing key pairs of a Commit&#39;s path and of a Welcome
+from shared secrets. OpenMLS 0.10 derives the X-Wing seed with the labelled SHAKE256 of
+draft-ietf-hpke-pq; the groups use <code>SHAKE256(ikm, 32)</code>. <code>SuiteCrypto</code> in <code>provider.rs</code> wraps the
+crypto provider and replaces this one operation for this one configuration. The wrapped
+provider&#39;s own HPKE implementation expands the seed to the key pair.</li>
+</ul>
+<p>A new OpenMLS version keeps both, or every existing conversation has to start a new group.
+<code>earlier_version</code> in the tests fails when either is lost.</p>
 <h2 id="api">API <a class="anchor" href="#api" aria-label="Link to this section">#</a></h2>
 <p><code>Mls::new()</code> builds the libcrux engine. Every operation takes the store it runs on:</p>
 <div class="tablewrap"><table>
@@ -210,6 +239,12 @@ what the other sealed). The vector files are in <code>src/tests/vectors/</code>.
 (<code>src/tests/fixtures/appendix_a.json</code>): one key package of the A.2 device with its
 <code>KeyPackageRef</code>, and one PrivateMessage of the A.4 application data with the receiving device&#39;s
 group state, which also shows that state written by this OpenMLS release still loads.</li>
+<li><code>earlier_version</code>: group state, messages, Commits, Welcomes and key packages recorded by a build
+on OpenMLS 0.9.2 (<code>src/tests/fixtures/openmls-0.9.2/recorded.json</code>). This build loads the state,
+reads the messages (also those of past epochs), merges the Commits (also one that was pending),
+joins from the Welcomes, adds the key packages (one-time, last-resort and for a re-add) and goes
+on in the group. It also holds the suite&#39;s number and a fixed key derivation vector. The recorded
+key packages are valid until 2036. A build on another version must not replace the file.</li>
 <li><code>simulation</code> (against <code>sequencer</code>, an in-process server with the spec&#39;s rules, including its
 claims: never a package within 14 days of expiry, and for a re-add the newest one-time package
 uploaded after the request, so the device uploads after asking): 3 users × 3
@@ -266,7 +301,7 @@ no other dependency compiles C.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/rim-mls.md">rim-ui/docs/rim-mls.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/rim-mls.md">rim-ui/docs/rim-mls.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

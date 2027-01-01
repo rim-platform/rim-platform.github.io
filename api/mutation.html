@@ -57,12 +57,12 @@
 <li><a href="#group-key">Key (7)</a></li>
 <li><a href="#group-device">Device (7)</a></li>
 <li><a href="#group-relay">Relay (2)</a></li>
-<li><a href="#group-other">Other (67)</a></li>
+<li><a href="#group-other">Other (69)</a></li>
 </ol>
 </details></aside>
     <main id="content" class="prose">
 <h1>Mutation</h1>
-<p class="lede">154 mutations, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
+<p class="lede">156 mutations, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
 <input id="filter" class="search" type="search" placeholder="Filter fields by name" aria-label="Filter fields by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <section data-group>
@@ -532,8 +532,9 @@ only with a new invite or the public link.</p>
 <ul>
 <li><code>UNAUTHENTICATED</code>: no session.</li>
 <li><code>FORBIDDEN</code>: the caller is not a member.</li>
-<li><code>VALIDATION</code>: the direct space, the server&#39;s default workspace, or the caller is the
-owner, who transfers ownership or deletes the workspace instead.</li>
+<li><code>VALIDATION</code>: the direct space; the server&#39;s default workspace, for an account of this
+server; or the caller is the owner, who transfers ownership or deletes the workspace
+instead.</li>
 </ul>
 </div>
 
@@ -869,7 +870,7 @@ contacts and blocks on this relay.</p>
 </section>
 </section>
 <section data-group>
-<h2 id="group-other">Other <span class="faint">67</span></h2>
+<h2 id="group-other">Other <span class="faint">69</span></h2>
 <section class="entry" id="logout" data-name="logout">
 <h3><code>logout</code></h3>
 <div class="sig">logout: <a href="scalars.html#Boolean">Boolean</a>!</div>
@@ -908,6 +909,19 @@ Notifications already read stay read.</p>
 <h3><code>markAllAsRead</code></h3>
 <div class="sig">markAllAsRead(input: <a href="inputs.html#MarkAllAsReadInput">MarkAllAsReadInput</a>!): <a href="scalars.html#Boolean">Boolean</a>!</div>
 <div class="desc"><p class="faint">No description in the schema.</p></div>
+
+</section>
+<section class="entry" id="sendReadReceipt" data-name="sendReadReceipt">
+<h3><code>sendReadReceipt</code></h3>
+<div class="sig">sendReadReceipt(input: <a href="inputs.html#SendReadReceiptInput">SendReadReceiptInput</a>!): <a href="scalars.html#Boolean">Boolean</a>!</div>
+<div class="desc"><p>Tells the other member of a direct conversation that the viewer has read the messages sent
+up to <code>readUpTo</code>. The receipt stops at the other member&#39;s newest top-level message in that
+range and never moves back; the read marker stays as it is. Answers whether it moved: not
+while the viewer has not accepted the message request, or while either member blocks the
+other. The server does not check <code>MyDmSettings.readReceipts</code>, which is kept on the
+viewer&#39;s own server: a client sends a receipt only when it is true. <code>VALIDATION</code> for a
+channel or group. Listed in <code>serverInfo.capabilities</code> as <code>read_receipts</code>.</p>
+</div>
 
 </section>
 <section class="entry" id="startTyping" data-name="startTyping">
@@ -1277,14 +1291,21 @@ principal. Instance operators only; anyone else gets <code>FORBIDDEN</code>.</p>
 </div>
 
 </section>
+<section class="entry" id="setMyReadReceipts" data-name="setMyReadReceipts">
+<h3><code>setMyReadReceipts</code></h3>
+<div class="sig">setMyReadReceipts(on: <a href="scalars.html#Boolean">Boolean</a>!): <a href="objects.html#MyDmSettings">MyDmSettings</a>!</div>
+<div class="desc"><p>Set whether the caller sends and sees read receipts in direct conversations. Listed in
+<code>serverInfo.capabilities</code> as <code>read_receipts</code>.</p>
+</div>
+
+</section>
 <section class="entry" id="updatePublicJoinLink" data-name="updatePublicJoinLink">
 <h3><code>updatePublicJoinLink</code></h3>
 <div class="sig">updatePublicJoinLink(input: <a href="inputs.html#UpdatePublicJoinLinkInput">UpdatePublicJoinLinkInput</a>!): <a href="objects.html#PublicJoinLink">PublicJoinLink</a>!</div>
 <div class="desc"><p>Change the workspace&#39;s public link: on or off, <code>mode</code>, <code>role</code> (<code>MEMBER</code> or <code>GUEST</code>) and
 <code>allowRemote</code>. Turning it on for the first time issues its token; turning it off makes
 every lookup of it answer <code>NOT_FOUND</code> until it is turned on again. Owner only
-(<code>FORBIDDEN</code>); <code>VALIDATION</code> for the direct space, the server&#39;s default workspace and any
-other role.</p>
+(<code>FORBIDDEN</code>); <code>VALIDATION</code> for the direct space and any other role.</p>
 </div>
 
 </section>
@@ -1573,7 +1594,7 @@ it. <code>FORBIDDEN</code> for a person from another server.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>129e70d</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 <script>
 (() => {

@@ -65,13 +65,13 @@ a new surface, and always wire <code>resetKeys</code> correctly — a boundary w
 <td>App</td>
 <td><code>AppErrorBoundary</code></td>
 <td>Whole app, full-screen fallback</td>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src/app/AppErrorBoundary.tsx"><code>src/app/AppErrorBoundary.tsx</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src/app/AppErrorBoundary.tsx"><code>src/app/AppErrorBoundary.tsx</code></a></td>
 </tr>
 <tr>
 <td>Surface</td>
 <td><code>SurfaceErrorBoundary</code></td>
 <td>One pane inside <code>WorkspaceShell</code></td>
-<td><a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src/shared/ui/SurfaceErrorBoundary.tsx"><code>src/shared/ui/SurfaceErrorBoundary.tsx</code></a></td>
+<td><a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src/shared/ui/SurfaceErrorBoundary.tsx"><code>src/shared/ui/SurfaceErrorBoundary.tsx</code></a></td>
 </tr>
 </tbody></table></div>
 <p><strong><code>AppErrorBoundary</code></strong> sits at the app root. If it catches an error, the entire UI is
@@ -82,8 +82,8 @@ providers, or a bug in the shell chrome itself).</p>
 Conversation, Thread, Tool panel, Settings, Audit log, and the Pinned messages
 side-panel. A crash in one pane shows a contained, in-pane fallback (surface name, error message,
 Retry/Report buttons) while the rest of the shell — including the WebSocket
-subscription and <code>KeybindProvider</code>, which live above these boundaries in
-<code>WorkspaceShell</code> — stays mounted and functional. This is the default choice for any
+subscriptions (<code>LiveWorkspacesRuntime</code>) and <code>KeybindProvider</code>, which live above
+<code>WorkspaceShell</code> in <code>UnlockedShell</code> — stays mounted and functional. This is the default choice for any
 new top-level pane added to the shell.</p>
 <p>Plugin panels (<code>PluginSlotContainer</code>) are not wrapped in <code>SurfaceErrorBoundary</code>: a plugin
 runs in its own process or sandboxed frame, and the plugin host reports its health (running,
@@ -93,7 +93,7 @@ crashed, timed out) in Settings → Plugins, where it is disabled or re-enabled.
 panel. Do not wrap:</p>
 <ul>
 <li>Side-effect-only hooks (<code>useWorkspaceEvents</code>, <code>useHeartbeat</code>, etc.) — these live in
-<code>WorkspaceShell</code> itself, above any boundary, so a pane crash never tears down the
+<code>LiveWorkspacesRuntime</code>, above any boundary, so a pane crash never tears down a
 WS subscription.</li>
 <li><code>KeybindProvider</code> — global keybind handling must survive a pane crash.</li>
 <li>Plugin panels — the plugin host reports their health in Settings → Plugins.</li>
@@ -116,7 +116,7 @@ render while a conversation is selected, and their content is scoped to that
 conversation.</li>
 </ul>
 <h2 id="current-wiring">Current wiring <a class="anchor" href="#current-wiring" aria-label="Link to this section">#</a></h2>
-<p><code>WorkspaceShell</code> (<a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src/shell/layouts/AppShell.tsx"><code>src/shell/layouts/AppShell.tsx</code></a>) wraps six surfaces — the
+<p><code>WorkspaceShell</code> (<a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src/shell/layouts/AppShell.tsx"><code>src/shell/layouts/AppShell.tsx</code></a>) wraps six surfaces — the
 conversation surface&#39;s list is complete:</p>
 <ul>
 <li>Tool panel — <code>resetKeys={[selectedConversationId]}</code></li>
@@ -144,7 +144,7 @@ heading (&quot;<code>{surface} failed to load</code>&quot;).</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/error-boundaries.md">rim-ui/docs/error-boundaries.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/error-boundaries.md">rim-ui/docs/error-boundaries.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

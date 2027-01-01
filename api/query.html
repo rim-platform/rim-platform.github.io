@@ -58,12 +58,12 @@
 <li><a href="#group-relay">Relay (2)</a></li>
 <li><a href="#group-report">Report (1)</a></li>
 <li><a href="#group-user">User (2)</a></li>
-<li><a href="#group-other">Other (27)</a></li>
+<li><a href="#group-other">Other (28)</a></li>
 </ol>
 </details></aside>
     <main id="content" class="prose">
 <h1>Query</h1>
-<p class="lede">81 queries, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
+<p class="lede">82 queries, grouped by the domain their name starts with or names, in the order the schema lists them.</p>
 <input id="filter" class="search" type="search" placeholder="Filter fields by name" aria-label="Filter fields by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <section data-group>
@@ -641,7 +641,7 @@ built-in id, another user&#39;s command and an unknown one all answer null.</p>
 </section>
 </section>
 <section data-group>
-<h2 id="group-other">Other <span class="faint">27</span></h2>
+<h2 id="group-other">Other <span class="faint">28</span></h2>
 <section class="entry" id="thread" data-name="thread">
 <h3><code>thread</code></h3>
 <div class="sig">thread(
@@ -662,6 +662,16 @@ built-in id, another user&#39;s command and an unknown one all answer null.</p>
 <h3><code>unreadCounts</code></h3>
 <div class="sig">unreadCounts(workspaceId: <a href="scalars.html#ID">ID</a>!): [<a href="objects.html#UnreadCount">UnreadCount</a>!]!</div>
 <div class="desc"><p class="faint">No description in the schema.</p></div>
+
+</section>
+<section class="entry" id="directReadReceipt" data-name="directReadReceipt">
+<h3><code>directReadReceipt</code></h3>
+<div class="sig">directReadReceipt(workspaceId: <a href="scalars.html#ID">ID</a>!, conversationId: <a href="scalars.html#ID">ID</a>!): <a href="objects.html#DirectReadReceipt">DirectReadReceipt</a>!</div>
+<div class="desc"><p>Both members&#39; read receipts in a direct conversation; both null while it stays out of the
+viewer&#39;s list, as a message request they have not accepted or because they blocked the
+other member. <code>VALIDATION</code> for a channel or group; other errors as for <a href="query.html#conversation"><code>conversation</code></a>.
+Listed in <code>serverInfo.capabilities</code> as <code>read_receipts</code>.</p>
+</div>
 
 </section>
 <section class="entry" id="registrationMode" data-name="registrationMode">
@@ -768,8 +778,8 @@ floors are taken in, with where a refusing floor comes from.</p>
 <h3><code>publicJoinLink</code></h3>
 <div class="sig">publicJoinLink(serverId: <a href="scalars.html#ID">ID</a>!): <a href="objects.html#PublicJoinLink">PublicJoinLink</a>!</div>
 <div class="desc"><p>The workspace&#39;s public link, its settings and how it is used, for its Owner (<code>FORBIDDEN</code>
-for anyone else; <code>VALIDATION</code> for the direct space and the server&#39;s default workspace).
-A workspace that never had a link answers with <code>enabled</code> false and a null <code>token</code>.</p>
+for anyone else; <code>VALIDATION</code> for the direct space). A workspace that never had a link
+answers with <code>enabled</code> false and a null <code>token</code>.</p>
 </div>
 
 </section>
@@ -882,7 +892,7 @@ own server.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>129e70d</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 <script>
 (() => {

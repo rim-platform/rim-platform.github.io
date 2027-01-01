@@ -749,6 +749,12 @@ there.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>workspace.open_in_window</code></td>
+<td>Open in new window</td>
+<td>View</td>
+<td>Desktop only; the open conversation or agent session, in a small window of its own</td>
+</tr>
+<tr>
 <td><code>workspace.back_to_workspace</code></td>
 <td>Back to workspace</td>
 <td>Navigation</td>
@@ -787,6 +793,18 @@ there.</p>
 <tr>
 <td><code>workspace.open_agent_sessions</code></td>
 <td>Open agent sessions</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>workspace.open_agent_sessions_menu</code></td>
+<td>Open the agent sessions menu</td>
+<td>Agents</td>
+<td>Desktop only</td>
+</tr>
+<tr>
+<td><code>workspace.toggle_agent_session</code></td>
+<td>Switch between chat and agent session</td>
 <td>Agents</td>
 <td>Desktop only</td>
 </tr>
@@ -1577,6 +1595,24 @@ there.</p>
 <td>Desktop only</td>
 </tr>
 <tr>
+<td><code>agents.cancel_turn</code></td>
+<td>Cancel the agent&#39;s turn</td>
+<td>Agents</td>
+<td>Desktop only; ends what the open session&#39;s agent is doing and keeps the session</td>
+</tr>
+<tr>
+<td><code>agents.toggle_background</code></td>
+<td>Show or hide background commands</td>
+<td>Agents</td>
+<td>Desktop only; the list of what the open session&#39;s agent runs in the background</td>
+</tr>
+<tr>
+<td><code>agents.stop_background_command</code></td>
+<td>Stop background command…</td>
+<td>Agents</td>
+<td>Desktop only; goes to the open session&#39;s list, to stop one of them</td>
+</tr>
+<tr>
 <td><code>agents.ask_about_message</code></td>
 <td>Ask agent about message…</td>
 <td>Agents</td>
@@ -1646,7 +1682,7 @@ there.</p>
 <td><code>agents.stop_team</code></td>
 <td>Stop an agent team…</td>
 <td>Agents</td>
-<td>Desktop only; stops one team&#39;s lead and workers</td>
+<td>Desktop only; stops one team&#39;s leads and workers</td>
 </tr>
 <tr>
 <td><code>plugins.discover</code></td>
@@ -1659,7 +1695,7 @@ there.</p>
 tab&#39;s key with every run of characters other than <code>a</code>-<code>z</code> and <code>0</code>-<code>9</code> turned into <code>_</code>, and the
 title is <code>Settings: </code> and the tab&#39;s label. They are offered where the tab is shown. The tabs of
 the Workspace section are in category Workspace, the others in App.</p>
-<p>A new app command is added to this table, to the server&#39;s list of app command ids and to <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/app-command-ids.txt"><code>docs/app-command-ids.txt</code></a>, in the
+<p>A new app command is added to this table, to the server&#39;s list of app command ids and to <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/app-command-ids.txt"><code>docs/app-command-ids.txt</code></a>, in the
 same release that ships it in the client. Until a server knows an id it refuses keybinds to it,
 and the client keeps them on the device.</p>
 <h4 id="agent-approval-commands">Agent approval commands <a class="anchor" href="#agent-approval-commands" aria-label="Link to this section">#</a></h4>
@@ -1726,9 +1762,11 @@ arguments it asks for when the macro runs (<code>ask</code>). The step&#39;s com
 <code>agents.refuse_pairing</code>, <code>agents.disconnect</code>, <code>agents.choose_reads</code>,
 <code>agents.choose_plugin_commands</code>, <code>agents.open_runs</code>, <code>agents.open_record</code>,
 <code>agents.clear_record</code>, <code>agents.connect_agent</code>, <code>agents.start_session</code>, <code>agents.stop_session</code>,
+<code>agents.cancel_turn</code>, <code>agents.toggle_background</code>, <code>agents.stop_background_command</code>,
 <code>agents.ask_about_message</code>, <code>agents.ask_about_conversation</code>, <code>agents.brief_project</code>,
-<code>agents.wrap_up_project</code>, <code>agents.start_lead_session</code>, <code>agents.stop_team</code> and
-<code>workspace.open_agent_sessions</code></li>
+<code>agents.wrap_up_project</code>, <code>agents.start_lead_session</code>, <code>agents.stop_team</code>,
+<code>workspace.open_agent_sessions</code>, <code>workspace.open_agent_sessions_menu</code> and
+<code>workspace.toggle_agent_session</code></li>
 <li>a plugin command, <code>plugin.&lt;pluginId&gt;.&lt;command&gt;</code>: the plugin id has at least three segments
 of ASCII letters, digits and hyphens (<a href="../specs/plugin-protocol-v1.html"><code>specs/plugin-protocol-v1.md</code></a>, section 2), the command&#39;s
 own id one or more segments of ASCII letters, digits, <code>_</code> and <code>-</code>, all joined by <code>.</code>. The
@@ -2439,7 +2477,7 @@ still need a fresh invite after unban.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>0dfdd32</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/command_model.md">rim-server/docs/command_model.md</a> at <code>8529596</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

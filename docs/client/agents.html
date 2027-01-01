@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect an agent · RIM</title>
-<meta name="description" content="An agent is a program on your computer that works with its own AI model, such as Claude Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve each message before it posts. This …">
+<meta name="description" content="An agent is a program on your computer that works with its own AI model, such as Claude Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve each message before it posts, or …">
 <link rel="icon" href="../../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -51,7 +51,7 @@
 <li><a href="#ask-agent-about-a-message-or-channel">Ask agent about a message or channel</a><ol><li><a href="#the-reference-an-agent-is-given">The reference an agent is given</a></li></ol></li>
 <li><a href="#cloud-agents">Cloud agents</a></li>
 <li><a href="#choose-what-it-can-read">Choose what it can read</a></li>
-<li><a href="#when-it-wants-to-post">When it wants to post</a></li>
+<li><a href="#when-it-wants-to-post">When it wants to post</a><ol><li><a href="#posting-without-asking">Posting without asking</a></li></ol></li>
 <li><a href="#rim-commands">RIM commands</a></li>
 <li><a href="#plugin-commands">Plugin commands</a></li>
 <li><a href="#see-what-it-was-given">See what it was given</a></li>
@@ -65,7 +65,8 @@
 <h1 id="connect-an-agent">Connect an agent</h1>
 <p>An agent is a program on your computer that works with its own AI model, such as Claude
 Code. You can connect it to the RIM desktop app, choose which channels it may read, and approve
-each message before it posts. This page shows how. It is for the person using RIM.</p>
+each message before it posts, or let it post in channels you choose without asking. This page shows
+how. It is for the person using RIM.</p>
 <h2 id="the-short-way">The short way <a class="anchor" href="#the-short-way" aria-label="Link to this section">#</a></h2>
 <p>This is the quickest route, with an agent RIM starts itself; the rest of the page is the detail
 and the other ways.</p>
@@ -143,7 +144,7 @@ says how you grant one. The same holds for an agent connected from RIM, below.</
 <p>The name in the dialog is what the program calls itself. RIM can&#39;t check it, so the code is what
 tells you it&#39;s the program you started.</p>
 <p>Claude Code keeps its token in <code>~/.claude.json</code>, which any program running as you can read. The
-<a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/integrations/claude-code/README.md">plugin&#39;s README</a> has the details.</p>
 <p><strong>Other agents.</strong> Any other program that speaks the Model Context Protocol connects from RIM
 instead: see the next section.</p>
 <h2 id="connect-another-agent">Connect another agent <a class="anchor" href="#connect-another-agent" aria-label="Link to this section">#</a></h2>
@@ -318,7 +319,7 @@ connection on this device. See
 <h2 id="for-tool-authors-the-pairing-protocol">For tool authors: the pairing protocol <a class="anchor" href="#for-tool-authors-the-pairing-protocol" aria-label="Link to this section">#</a></h2>
 <p>A program can also ask to connect itself, the way RIM&#39;s Claude Code plugin does. The person
 compares a code and approves in RIM, and the program collects its token once.
-<a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/integrations/claude-code/scripts/pair.sh"><code>pair.sh</code></a> is a working example.</p>
 <p>Every request is a <code>POST</code> to <code>http://127.0.0.1:47821</code> with <code>Content-Type: application/json</code>, a
 <code>Host</code> of <code>127.0.0.1:47821</code> or <code>localhost:47821</code>, no <code>Origin</code> header, and a body of at most 1 MiB.
 Answers are JSON.</p>
@@ -427,7 +428,8 @@ GitHub Copilot, one row each, with what RIM finds for it on this computer:</p>
 <ul>
 <li><strong>Install</strong>, with the version and licence RIM would install, how big it is and where it comes
 from, when it isn&#39;t installed and isn&#39;t on your <code>PATH</code>. The size is the download for Claude
-Code, opencode and Goose, and what npm puts on disk for Codex, Gemini CLI and GitHub Copilot.</li>
+Code, opencode and Goose, and what npm puts on disk for Codex, Gemini CLI, GitHub Copilot and,
+on Windows, Claude Code.</li>
 <li><strong>Installed by RIM</strong> and its version, with what its files use, <strong>Update to</strong> a newer version
 when there is one, and <strong>Remove files</strong>.</li>
 <li><strong>Found on this computer</strong>, when it&#39;s on your <code>PATH</code> because you installed it yourself.</li>
@@ -441,13 +443,14 @@ it is and what Node.js adds. Only <strong>Install</strong> goes on:</p>
 <ul>
 <li>RIM takes the version from the Agent Client Protocol registry, and downloads only from the
 source fixed for each agent: the agent&#39;s own release on GitHub for Claude Code, opencode and
-Goose, the npm package for Codex, Gemini CLI and GitHub Copilot. A registry entry that points
-elsewhere is refused.</li>
+Goose, the npm package for Codex, Gemini CLI and GitHub Copilot. Claude Code comes from its npm
+package where the registry has no release for the computer, as on Windows. A registry entry that
+points elsewhere is refused.</li>
 <li>It checks each download against its checksum before it unpacks it, and npm checks its packages
 itself.</li>
-<li>Codex, Gemini CLI and GitHub Copilot run on Node.js. RIM downloads its own Node.js once, from
-nodejs.org, and uses it even when your computer has its own. Their packages install without
-running their install scripts.</li>
+<li>Codex, Gemini CLI, GitHub Copilot and a Claude Code from npm run on Node.js. RIM downloads its own
+Node.js once, from nodejs.org, and uses it even when your computer has its own. Their packages
+install without running their install scripts.</li>
 <li>Everything goes into RIM&#39;s own folder; nothing is installed for the whole computer. RIM keeps
 no download cache: each download and npm&#39;s cache are deleted once the install ends.</li>
 <li>RIM may then start the program it installed, so no second dialog asks. RIM adds it to
@@ -467,7 +470,8 @@ while one of its sessions runs.</p>
 <li><strong>Custom…</strong> asks for a name, the program (a full path, or a name found on your <code>PATH</code>) and
 its arguments, one per line.</li>
 <li>Each can have a default folder, the full path of the folder its sessions start in. Write it,
-or choose <strong>Browse…</strong> to pick it in your system&#39;s folder dialog.</li>
+or choose <strong>Browse…</strong> to pick it in your system&#39;s folder dialog. Without one, sessions start
+in your home folder.</li>
 </ul>
 </li>
 <li>Choose <strong>Add</strong>. A system dialog asks whether RIM may start that program with exactly those
@@ -506,39 +510,70 @@ RIM starting the program and disconnects its agent; the files of one RIM install
 you choose <strong>Remove files</strong>. Disconnecting that agent in the list above removes the program from
 this list too.</p>
 <h3 id="agent-teams">Agent teams <a class="anchor" href="#agent-teams" aria-label="Link to this section">#</a></h3>
-<p>In a project, a session can lead an agent team: it starts sessions of the programs you added as
-its workers, each in a git worktree of the project&#39;s folder or of the repositories it holds,
-gives them tasks and reads what they did, within what the team&#39;s settings allow. Turning teams
-on, their settings, starting a lead and stopping a team are in Projects, under &quot;Agent teams&quot;.</p>
+<p>In a project, a session can lead an agent team: it starts sessions of the programs you added as its
+workers, gives them tasks and reads what they did, within what the team&#39;s settings allow. A team can
+have several leads at once. Each lead and each worker works in a git worktree of the project&#39;s
+folder, or of the repositories it holds. Turning teams on, their settings, starting a lead and
+stopping a team are in Projects, under &quot;Agent teams&quot;.</p>
 <h2 id="sessions">Sessions <a class="anchor" href="#sessions" aria-label="Link to this section">#</a></h2>
 <p>A session is one agent program, started by RIM in a folder you choose, that you direct from RIM.
 Sessions run in the desktop app only; the web app says &quot;Starting agents needs the desktop app&quot;.</p>
 <p><strong>Start one.</strong> Open <strong>Agent sessions</strong>: the <strong>Open agent sessions</strong> button in <strong>Settings &gt; Agents</strong>,
 or <strong>Open agent sessions</strong> in the command palette. Choose <strong>Start a session</strong>, or run <strong>Start
 agent session…</strong>. Pick one of your agent programs (one RIM can&#39;t find is shown but can&#39;t be
-picked) and the full path of the folder it works in, which starts as the program&#39;s default folder.
+picked) and the full path of the folder it works in, which starts as the program&#39;s default folder,
+or as your home folder when it has none.
 Write the path, or choose <strong>Browse…</strong> to pick the folder in your system&#39;s folder dialog.
 RIM doesn&#39;t sandbox the agent: it runs as you in that folder, with its own tools and permission
 settings. The session says so under its header.</p>
 <p><strong>Tell it what to do.</strong> Write in the box at the bottom and press Enter; Shift+Enter adds a line.
 Only what you write there is sent to the agent: nothing it reads in RIM, no message from someone
-else, no macro, plugin or command, and nothing the agent itself sends becomes a prompt. The box
-waits while the agent starts, and says so.</p>
-<p><strong>Queued messages.</strong> While the agent works or waits for your answer, you can keep writing: Enter
-adds the message to a <strong>Queued</strong> list above the box, with the &quot;About:&quot; chip you attached. When the
-turn ends, RIM sends everything queued as one prompt, the messages in order with a blank line
-between them. After <strong>Cancel turn</strong>, or a turn that ended with an error or a request to sign in,
-the queue is held instead, and <strong>Send</strong> sends it; pressing Enter then sends the queue with your
-new message at its end. <strong>Edit</strong> puts a queued message, and its chip, back in the box, once the
-box is empty; <strong>Remove</strong> drops it. The queue lives only while the session runs: stopping the
-session drops it, and the Stop dialog says so.</p>
+else, no macro, plugin or command, and nothing the agent itself sends becomes a prompt. The one
+exception is a fixed note RIM sends Codex when a command it ran in the background has ended, which
+names that command and nothing else (see <strong>Commands in the background</strong> below). The box waits while
+the agent starts, and says so.</p>
+<p><strong>Messages while it works.</strong> While Claude Code or Codex works or waits for your answer, <strong>Enter</strong>
+sends your message right away, and the agent reads it at its next step. The transcript shows it as
+&quot;You, while it worked&quot;. <strong>Ctrl+Enter</strong> (<strong>Cmd+Enter</strong> on macOS) or <strong>Send when it finishes</strong> queues
+it for the end of the turn instead. Other agents queue as below, unless they say they can take a
+message mid-turn. One of the agent&#39;s own commands, such as <code>/compact</code>, and a project&#39;s unchanged
+Wrap up request are always queued, since they need a turn of their own. If you cancel the turn
+before the agent has read your message, the message may be lost, and Codex can also miss one sent
+just as a turn ends.</p>
+<p><strong>Commands in the background.</strong> Claude Code and Codex can leave a long command, such as a build or a
+test run, running in the background and end their turn, so you can send the next message meanwhile.
+RIM asks them to do so for a command that takes more than a few seconds, but the agent decides;
+other agents don&#39;t do this in RIM. A list above the box, <strong>Running in the background</strong>, shows each
+command and how long it has run. Choose a command to go to its card in the transcript, where it says
+&quot;In the background&quot;. <strong>Stop</strong> ends that command only. <strong>Hide</strong> folds the list away, and the count
+beside the session&#39;s status, such as &quot;2 commands&quot;, shows it again; the lists of sessions show the
+count too. The commands <strong>Show or hide background commands</strong> (<code>agents.toggle_background</code>) and <strong>Stop
+background command…</strong> (<code>agents.stop_background_command</code>), which goes to the first <strong>Stop</strong> in the
+list, can be bound to keys.</p>
+<p>When a command ends, the transcript says whether it finished or failed, and the agent goes on by
+itself with the result: Claude Code does so on its own, and RIM sends Codex a short note that the
+command has ended, once the agent is idle and nothing is queued. This turn nobody prompted uses your
+plan like any other, can ask for your approval, and can be cancelled. Nothing goes on by itself after
+a command you stopped. <strong>Cancel turn</strong> leaves commands in the background running. Stopping the
+session, or quitting RIM, ends them, and the Stop dialog names them.</p>
+<p><strong>Queued messages.</strong> While the agent works or waits for your answer, you can keep writing and
+keep a message for the end of the turn: with Enter for an agent that takes no message mid-turn,
+with Ctrl+Enter or <strong>Send when it finishes</strong> otherwise. It goes to a <strong>Queued</strong> list above the box,
+with the &quot;About:&quot; chip you attached. When the turn ends, RIM sends everything queued as one prompt,
+the messages in order with a blank line between them. With Claude Code and Codex, <strong>Send now</strong> on a
+queued message sends that one into the running turn instead. After <strong>Cancel turn</strong> (or Escape), or
+a turn that ended with an error or a request to sign in, the queue is held instead, and <strong>Send</strong>
+sends it; pressing Enter then sends the queue with your new message at its end. <strong>Edit</strong> puts a
+queued message, and its chip, back in the box, once the box is empty; <strong>Remove</strong> drops it. The
+queue lives only while the session runs: stopping the session drops it, and the Stop dialog says
+so.</p>
 <p><strong>Follow it.</strong> The agent&#39;s answer appears as it writes it. Its thinking is folded under
 <strong>Thinking</strong>. Each tool call is a card with its kind, title and status (pending, running, done,
-failed or cancelled). Two or more actions in a row fold into one line with their count and
-kinds, such as &quot;14 actions · 8 commands, 4 reads, 2 edits&quot;, or with what is running now; open it
-to show each action, and a failed action or a wait for your answer shows on the line. Open a
-card to see the files it changed, as removed and added lines, the text it
-returned, the files it touched and what it was called with. A plan shows as a checklist. All of it
+failed, cancelled, in the background or stopped). Two or more actions in a row fold into one line
+with their count and kinds, such as &quot;14 actions · 8 commands, 4 reads, 2 edits&quot;, or with what is
+running now; open it to show each action, and a failed action or a wait for your answer shows on
+the line. Open a card to see the files it changed, as removed and added lines, the text it returned,
+the files it touched and what it was called with. A plan shows as a checklist. All of it
 is shown as plain text: nothing the agent sends runs in RIM.</p>
 <p><strong>Approve or refuse.</strong> When the agent asks before a step, a card shows what it wants to do and a
 button for each answer it offers, such as <strong>Allow once</strong>, <strong>Always allow</strong> or <strong>Reject</strong>. Only
@@ -547,10 +582,14 @@ to the agent and its own settings. When the request names a RIM workspace or cha
 card, and later the tool call&#39;s card, also says which one it is, such as &quot;In RIM: #backend in Demo
 Team&quot;, above what the agent sent.</p>
 <p><strong>Cancel or stop.</strong> <strong>Cancel turn</strong> stops what the agent is doing now and refuses its waiting
-requests; the session stays open for your next prompt. <strong>Stop</strong> ends the agent program, after
-asking while a turn is running; <strong>Stop agent session</strong> does the same for the session that&#39;s open.
-Quitting RIM stops every session. Closing the window to the tray keeps them running, and signing
-out stops them.</p>
+requests; the session stays open for your next prompt. <kbd>Escape</kbd> on the session&#39;s page does
+the same while the agent works or waits for you, and leaves the page only when nothing runs. A held
+key, or a second press within a second, does nothing more. A menu, a panel or a field that answers
+Escape itself takes it first, and in Vim mode the first Escape leaves the prompt field. The command
+is <strong>Cancel the agent&#39;s turn</strong> (<code>agents.cancel_turn</code>), which you can bind to other keys. <strong>Stop</strong>
+ends the agent program, after asking while a turn or a command in the background is running; <strong>Stop
+agent session</strong> does the same for the session that&#39;s open. Quitting RIM stops every session. Closing
+the window to the tray keeps them running, and signing out stops them.</p>
 <p><strong>Name it.</strong> A session is listed by the title its agent gives it, or by your first prompt until
 it does. To give it a name of your own, write it in <strong>Name (optional)</strong> when you start the
 session, or later choose the pencil beside the title in the session&#39;s header, <strong>Rename</strong> on its row in <strong>Agent sessions</strong>, or run <strong>Rename agent session…</strong> while its
@@ -559,6 +598,10 @@ The name is one line of at most 120 characters, and it is shown everywhere the t
 lists, the page, notifications and the chooser of <strong>Ask agent</strong>. Saving an empty name brings back
 the agent&#39;s title. It is kept on this device with the session&#39;s entry in the recent list, and the
 agent never sees it.</p>
+<p><strong>Find one.</strong> <kbd>Ctrl+K</kbd> and the search field in the top bar find running sessions by
+title, agent or project, and <kbd>Enter</kbd> opens one. With an empty <kbd>Ctrl+K</kbd> field, up
+to three head the list, the ones waiting for you first. Sessions that don&#39;t run aren&#39;t listed there
+(<a href="search-ui.html#the-search-box">Search UI</a>).</p>
 <p><strong>Projects in the lists.</strong> In the short lists, Home&#39;s <strong>Agent sessions</strong> box and the top bar&#39;s
 menu, a session of a project shows the project&#39;s name beside the agent&#39;s. A project&#39;s own page
 leaves it out, since every session there belongs to it.</p>
@@ -569,7 +612,22 @@ turn runs. See <a href="projects.html#handoff-notes">Projects</a>.</p>
 name goes to <strong>Agent sessions</strong>. <strong>Back</strong> in the top bar goes to where you were before: the list
 for a session opened from it, the channel for one opened with <strong>Ask agent about</strong>. Home, <strong>Direct
 messages</strong> or a workspace on the rail opens that place, a workspace with its conversations
-(<a href="navigation.html#the-top-bar">Navigation</a>).</p>
+(<a href="navigation.html#the-top-bar">Navigation</a>). <kbd>Ctrl+J</kbd> switches between the session and
+where you were. What you typed and haven&#39;t sent, the cursor and the scroll position are kept
+while the app runs, and never stored.</p>
+<p><strong>A session in its own window.</strong> <strong>Open in new window</strong>, the button in the session&#39;s bar, moves the
+session&#39;s page into a small window beside RIM&#39;s main one. So does the same item in the right-click
+menu of a session in <strong>Agent sessions</strong> and in the top bar&#39;s menu of sessions. The small window has
+the whole page: the transcript, the agent&#39;s requests, the settings and the prompt with what you had
+typed. Its title says so when the agent waits for you. <kbd>Escape</kbd> there cancels the turn and
+never closes the window. A keybind that minimizes, maximizes or closes a window acts on the small
+one there, and one for anything else but that session brings the main window forward first. A link to the session&#39;s project, or to the lead of a worker, opens in the main window too.</p>
+<p>A session is in one place at a time. Meanwhile its page in the main window says &quot;This session is in
+its own window&quot;, with <strong>Show window</strong>, and <strong>Bring it back here</strong>, which closes the small window. In
+the lists such a session has a small icon, and opening it brings its window forward. Closing the
+small window never stops the session. Leaving the workspace open in the main window keeps the small
+windows open; signing out, locking the account and quitting RIM close every one. A chat can have a
+window of its own too (<a href="navigation.html#a-chat-in-its-own-window">Navigation</a>).</p>
 <p><strong>The agent&#39;s settings.</strong> Under the header, the session shows the settings the agent offers, such
 as its model, reasoning effort or mode, each as a list with the agent&#39;s name for it, the model
 first. Changing one asks the agent, which answers with all its settings as they now are; when it
@@ -598,13 +656,20 @@ sessions. <strong>Show plan limits</strong> in <strong>Settings &gt; Agents &gt;
 <p><strong>RIM&#39;s tools.</strong> When <strong>Let agents on this computer connect</strong> is on and the agent can reach an
 MCP server over HTTP, the session gets RIM&#39;s tools under the agent RIM connected for the program,
 with what you granted it and nothing more. Otherwise the session says that RIM&#39;s tools are off, or
-that the agent can&#39;t use them, and the agent works with its own tools only.</p>
+that the agent can&#39;t use them, and the agent works with its own tools only. The server they come
+from is called <code>rim-session</code>, so a server named <code>rim</code> in the agent&#39;s own settings, which has its own
+grants, is never used in its place. In Claude Code it is called <code>rim</code> and takes that server&#39;s place.</p>
 <p><strong>Notifications.</strong> When an agent starts waiting for your answer, or finishes a turn, while the RIM
 window isn&#39;t in front, the desktop shows &quot;&lt;agent&gt; is waiting for you&quot; or &quot;&lt;agent&gt; finished&quot;, with
 the session&#39;s title and nothing else from the session. While RIM is in front but you&#39;re not on
 that session, the same words show as a notice in the app with <strong>Open</strong> instead, never both. On
 the session itself nothing shows. They follow your notification settings, and the open
-workspace&#39;s pause and quiet hours. Choosing one opens the session.</p>
+workspace&#39;s pause and quiet hours. Choosing one opens the session, or brings forward the small
+window it is in. RIM is in front when its main window or a small one is, and the notice shows in the
+one you used last.</p>
+<p>The same sessions show on the workspace rail as round buttons under <strong>Direct messages</strong>: up to four
+that wait for your answer or finished or ended since you last had them open, without the one whose
+page is shown (<a href="navigation.html">Navigation</a>). Choosing one opens the session.</p>
 <p><strong>Running and recent.</strong> <strong>Agent sessions</strong> lists the sessions running now, as Working, Needs
 you, Ready or Failed, and the recent ones (up to 20 for each project and 20 outside projects, so
 a busy project doesn&#39;t push out the rest), with the agent, the title, the folder and when
@@ -613,7 +678,11 @@ first prompt. A dot marks a session that finished or started waiting since you l
 The <strong>Agent sessions</strong> box on Home shows the same, up to six, with <strong>New session</strong> and <strong>All
 sessions</strong> (<a href="home.html">Home</a>). So does the <strong>Agent sessions</strong> button in the top bar, once you&#39;ve
 added an agent program: it shows how many sessions wait for you, or a dot while one is working,
-and opens that list under the bar.</p>
+and opens a menu under the bar. The menu lists every running session, then recent ones up to six
+rows in all. <kbd>Ctrl+Shift+J</kbd> opens it too. It opens on the session you had open last, or,
+on a session&#39;s page, the one before. <kbd>ArrowUp</kbd> and <kbd>ArrowDown</kbd> move among the
+sessions, <kbd>Enter</kbd> opens one, and <kbd>Escape</kbd> or the same keystroke closes the
+menu.</p>
 <p><strong>Transcripts aren&#39;t kept.</strong> RIM keeps a session&#39;s transcript in memory while the app runs, and
 never stores it. The recent list keeps only the agent, the folder, the agent&#39;s id for the session,
 the title, the times and the project it belongs to, sealed with your account on this device. The agent may keep its own
@@ -734,8 +803,9 @@ you can: a channel you leave or lose access to closes for it too, within about 3
 <p><strong>Text people wrote is marked as untrusted</strong> when RIM hands it to the agent. That makes it harder
 for a message to steer the agent. It can&#39;t make it impossible.</p>
 <h2 id="when-it-wants-to-post">When it wants to post <a class="anchor" href="#when-it-wants-to-post" aria-label="Link to this section">#</a></h2>
-<p>An agent can ask to post a message in a channel you let it read, and nowhere else. RIM then comes
-to the front with an approval card:</p>
+<p>An agent can ask to post a message in a channel you let it read, and nowhere else. Unless you let it
+<a href="#posting-without-asking">post there without asking</a>, RIM then comes to the front with an approval
+card:</p>
 <ul>
 <li>the agent&#39;s name, &quot;wants to: send a message&quot;, and an <strong>Agent outside RIM</strong> label;</li>
 <li>a warning that the request came from a program outside RIM, which may have read text meant to
@@ -752,12 +822,50 @@ something else can&#39;t send it.</li>
 <li>If you don&#39;t answer within 60 seconds, the card closes and nothing is sent.</li>
 </ul>
 <p>After you throw a message away, or let it expire, the same agent can&#39;t ask again for 10 seconds.</p>
-<p>The message goes out under your name. On a server that supports it, the message shows a small ✦
-mark next to its time, and hovering or focusing the mark says &quot;Sent by an agent, approved by&quot; and
-your name. The mark stays when the message is edited. It is what the app shows, so a modified app
-could leave it out. The workspace&#39;s audit log records that an agent started it, and the
-workspace&#39;s Owner and Moderators can read that log.</p>
+<p>The message goes out under your name. On a server that supports it, the message shows a small ✦ mark
+next to its time, and hovering or focusing the mark says whose agent sent it, such as &quot;Sent by Ada&#39;s
+agent.&quot; The mark is the same whether or not you were asked, and stays when the message is edited. It
+is what the app shows, so a modified app could leave it out. The workspace&#39;s audit log records that
+an agent started it, and the workspace&#39;s Owner and Moderators can read that log.</p>
 <p>On a server whose operator switched off AI commands, posting is refused before you&#39;re asked.</p>
+<h3 id="posting-without-asking">Posting without asking <a class="anchor" href="#posting-without-asking" aria-label="Link to this section">#</a></h3>
+<p>You can let an agent post without confirming each message. It is off until you turn it on, and only
+you can: no command, macro, plugin or agent changes it.</p>
+<ul>
+<li>For an agent of its own, right-click it in <strong>Settings &gt; Agents</strong>, or open its <strong>⋯</strong> menu, and
+choose <strong>Choose where it posts…</strong>. The same button is in its detail, under <strong>Posts without
+asking</strong>. When it can&#39;t read anything yet, RIM asks you to choose that first.</li>
+<li>For the agents of a project, use <strong>Posting without asking</strong> in the project&#39;s settings
+(<a href="projects.html#posting-without-asking">Projects</a>).</li>
+</ul>
+<p>There are three ways:</p>
+<ul>
+<li><strong>Ask me before every message</strong>, as it starts.</li>
+<li><strong>Post without asking in the channels I choose.</strong> Only channels the agent can read are listed.
+Letting it read another channel later doesn&#39;t let it post there.</li>
+<li><strong>Post without asking in every channel it can read.</strong> That includes private channels, and channels
+added later.</li>
+</ul>
+<p><strong>You won&#39;t see these messages before your team does.</strong> They carry your name. Anything the agent
+reads, including private channels and text meant to trick it, can end up in a channel you allow. RIM
+says so and asks once more before it saves a choice that lets the agent post in more places. A
+choice that lets it post in fewer is saved at once.</p>
+<p>RIM still asks you:</p>
+<ul>
+<li>when the message contains <code>@channel</code> or <code>@here</code>;</li>
+<li>for each message once the agent has posted 10 without asking in the last 10 minutes;</li>
+<li>for every message of an agent team&#39;s worker.</li>
+</ul>
+<p>Everything else stays as it is. The agent posts only where it can read, never in direct messages,
+groups or encrypted conversations, and its RIM commands still wait for you.</p>
+<p><strong>You&#39;re told of each one.</strong> In the session that sent it, a line says &quot;Posted in #dev without
+asking&quot;, with <strong>Open message</strong> and <strong>Ask me again in #dev</strong>, which turns it off for that channel at
+once. When the agent posts for every channel, the button is <strong>Ask me again</strong> and turns it off
+everywhere. When no session in RIM sent it, or RIM can&#39;t tell which one did, a notice says the same
+with the same two buttons. A running session&#39;s page also says where its agent posts without asking.</p>
+<p>A change applies to the agent&#39;s next message. A channel the agent can no longer read leaves the
+choice, and doesn&#39;t come back to it when you let the agent read it again. The choice stays on this
+device, sealed with your account.</p>
 <h2 id="rim-commands">RIM commands <a class="anchor" href="#rim-commands" aria-label="Link to this section">#</a></h2>
 <p>An agent can ask to run RIM&#39;s own commands, such as pinning a message or setting a channel&#39;s
 topic, but only the ones you tick. Pick the agent, then <strong>Choose its commands</strong>: the <strong>RIM
@@ -808,7 +916,7 @@ show more:</p>
 <ul>
 <li><strong>What it was given</strong>: every request, with the time, the tool, the channel, the message ids,
 what it asked to post or run, RIM&#39;s or a plugin&#39;s command, and how that ended, and what RIM
-refused. It never holds message
+refused. A message you weren&#39;t asked about says <strong>Posted without asking</strong>. It never holds message
 text, search text, or a command&#39;s arguments or results.</li>
 <li><strong>Its runs</strong>: the same record, grouped. A run is that agent&#39;s requests with no more than 15
 minutes between them. It&#39;s a grouping by time: RIM can&#39;t see where the agent&#39;s task starts or
@@ -830,11 +938,11 @@ an agent RIM starts, which also removes its program. RIM asks first. From then o
 RIM.</p>
 <p><strong>Agents in projects.</strong> An agent program has a separate identity in each project it ran in
 (<a href="projects.html"><code>docs/projects.md</code></a>, &quot;What agents can read in a project&quot;). These are not rows of their own: the
-program&#39;s row says <strong>Also reads for projects:</strong>, with each project&#39;s name, which opens its
-settings, and <strong>Disconnect</strong>. Disconnecting one
-ends only that identity, at once and with a toast that says so, and the program&#39;s next session in
-the project makes a new one. An identity whose project is gone is disconnected when RIM loads your
-account&#39;s data.</p>
+program&#39;s row says <strong>Also reads for projects:</strong>, with each project&#39;s name, which opens its settings,
+and <strong>Disconnect</strong>. Disconnecting one ends only that identity, at once and with a toast that says
+so, and the program&#39;s next session in the project makes a new one. Leads and workers of agent teams
+have identities of their own, which end with their sessions and aren&#39;t listed here. An identity
+whose project is gone is disconnected when RIM loads your account&#39;s data.</p>
 <p>Disconnecting can&#39;t take anything back. What the agent already read stays with it.</p>
 <p>Removing RIM from Claude Code, or the setup from any other tool, doesn&#39;t end its access, and neither does connecting it again: the
 older entry keeps working. <strong>Disconnect</strong> in RIM is what ends it.</p>
@@ -881,7 +989,7 @@ screens.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/agents.md">rim-ui/docs/agents.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/agents.md">rim-ui/docs/agents.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

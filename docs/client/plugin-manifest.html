@@ -56,8 +56,8 @@
 <h1 id="the-plugin-manifest">The plugin manifest</h1>
 <p>Every plugin carries <code>rim-plugin.json</code> at the root of its folder or bundle. This page lists each
 field the desktop parser accepts, in the order of <code>PluginManifest</code> in <code>manifest.rs</code>, with the
-install rules of <code>validation.rs</code>, both in <a href="https://github.com/rim-platform/rim-ui/tree/129e70d3c55b07033ba31709048c4c78c273fba3/src-tauri/src/plugin_host"><code>src-tauri/src/plugin_host/</code></a>. The web app installs by
-their port in the SDK, <code>manifestRules.ts</code>; both pass <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/protocol/manifest-vectors.json"><code>protocol/manifest-vectors.json</code></a>, and a
+install rules of <code>validation.rs</code>, both in <a href="https://github.com/rim-platform/rim-ui/tree/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src-tauri/src/plugin_host"><code>src-tauri/src/plugin_host/</code></a>. The web app installs by
+their port in the SDK, <code>manifestRules.ts</code>; both pass <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/protocol/manifest-vectors.json"><code>protocol/manifest-vectors.json</code></a>, and a
 plugin&#39;s tests run them with <code>validateManifest</code> (<a href="plugin-sdk.html">the SDK</a>).</p>
 <h2 id="reading-and-checking">Reading and checking <a class="anchor" href="#reading-and-checking" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -355,8 +355,10 @@ without listing them. Install refuses, with <code>INVALID_RUNS_COMMANDS</code> a
 <code>agents.refuse_request</code>, <code>agents.approve_pairing</code>, <code>agents.refuse_pairing</code>,
 <code>agents.disconnect</code>, <code>agents.choose_reads</code>, <code>agents.choose_plugin_commands</code>,
 <code>agents.open_runs</code>, <code>agents.open_record</code>, <code>agents.clear_record</code>, <code>agents.connect_agent</code>,
-<code>agents.start_session</code>, <code>agents.stop_session</code>, <code>agents.rename_session</code>,
+<code>agents.start_session</code>, <code>agents.stop_session</code>, <code>agents.cancel_turn</code>,
+<code>agents.toggle_background</code>, <code>agents.stop_background_command</code>, <code>agents.rename_session</code>,
 <code>agents.ask_about_message</code>, <code>agents.ask_about_conversation</code>, <code>workspace.open_agent_sessions</code>,
+<code>workspace.toggle_agent_session</code>, <code>workspace.open_agent_sessions_menu</code>,
 <code>agents.send_message_to_cloud</code>, <code>agents.send_conversation_to_cloud</code>,
 <code>agents.new_cloud_task</code>, <code>agents.brief_project</code>, <code>agents.wrap_up_project</code>,
 <code>agents.start_lead_session</code> and <code>agents.stop_team</code>.</li>
@@ -463,7 +465,7 @@ plugin with a network permission, a tool panel and a secret setting, verbatim:</
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/plugin-manifest.md">rim-ui/docs/plugin-manifest.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/plugin-manifest.md">rim-ui/docs/plugin-manifest.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

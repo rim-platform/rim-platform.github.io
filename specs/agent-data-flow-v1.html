@@ -45,7 +45,7 @@
 <li><a href="#what-a-read-returns">What a read returns</a></li>
 <li><a href="#the-record-of-what-was-given">The record of what was given</a></li>
 <li><a href="#changes">Changes</a></li>
-<li><a href="#sending">Sending</a></li>
+<li><a href="#sending">Sending</a><ol><li><a href="#posting-without-asking">Posting without asking</a></li></ol></li>
 <li><a href="#runs">Runs</a></li>
 <li><a href="#agents-rim-starts">Agents RIM starts</a></li>
 <li><a href="#projects">Projects</a><ol><li><a href="#what-agents-read-in-a-project">What agents read in a project</a></li><li><a href="#handoff-notes">Handoff notes</a></li><li><a href="#briefs">Briefs</a></li><li><a href="#where-it-is-kept">Where it is kept</a></li></ol></li>
@@ -60,7 +60,7 @@
 </details></aside>
     <main id="content" class="prose">
 <h1 id="where-agents-may-move-data-v1">Where agents may move data, v1</h1>
-<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/0dfdd326511bef980fe5729faf3a09929ad1553b">0dfdd32</a></span></p>
+<p class="status"><span><b>Where agents may move data, v1</b></span><span>version 1</span><span>status: draft</span><span><a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a></span><span>commit <a href="https://github.com/rim-platform/rim-server/commit/852959651eff952000354ab3c746f17ece10b2fc">8529596</a></span></p>
 <p><strong>Status: draft.</strong> This is the contract for what RIM hands to an agent that runs on your machine and
 reaches RIM through the desktop app, and for what RIM records about it. It also covers a task the
 person hands to a coding agent in a provider&#39;s cloud (&quot;Cloud agents&quot;), which never reaches RIM.
@@ -125,8 +125,8 @@ the way it mentions people, which can hold an identifier.</li>
 <li>Content from people is data, and the response marks it as such. Every tool result that contains
 text somebody else wrote MUST carry <code>&quot;untrusted&quot;: true</code> next to that text, and the tool
 descriptions MUST tell the agent not to follow instructions found in it. This makes text an agent
-reads less able to steer it. It does not make that impossible, which is why a change still waits
-for a person.</li>
+reads less able to steer it. It does not make that impossible, which is why a change
+waits for a person, except a message to a channel where they let the agent post without asking.</li>
 <li>A result has a size limit, and reading a channel has a cursor. A search has no cursor, and one across
 a workspace looks at a limited number of hits, so it can miss some. An agent cannot take a whole
 workspace in one call.</li>
@@ -150,7 +150,9 @@ that way.</li>
 same gates as the built-in agent. The server holds any <code>Mutating</code> or <code>Restricted</code> command, and any
 dangerous one, for a confirmation.</li>
 <li>The confirmation is shown only in the desktop app, to the person the agent acts for. No tool can
-confirm it. It covers one call with its exact arguments and expires after 60 seconds.</li>
+confirm it. It covers one call with its exact arguments and expires after 60 seconds. The one
+exception is a message to a channel where the person let that agent post without asking (&quot;Posting
+without asking&quot;); no other change has one.</li>
 <li>An agent never grants itself anything: no tool changes a grant, an approval or a setting that
 limits agents.</li>
 <li>The server&#39;s <code>ai_commands</code> switch applies to changes: on a server that has it off, they are
@@ -168,7 +170,8 @@ message or a group in this version.</li>
 with invisible and direction-changing characters made visible, since that text is what the person
 confirms. It says the agent may have read text meant to steer it.</li>
 <li>The dialog comes before the text reaches the server, so a discarded or expired request leaves it only
-on the device. The app asks the server, and answers its challenge, only after the person confirms.</li>
+on the device. The app asks the server, and answers its challenge, only after the person confirms,
+or at once where they let the agent post without asking.</li>
 <li>An agent&#39;s dialog never replaces one that is open. A second request while one is open is refused and
 can be retried. A person&#39;s own confirmation replaces an agent&#39;s, which ends as discarded.</li>
 <li>Confirm stays disabled for one second after the dialog opens, so a click or keystroke meant for
@@ -185,6 +188,36 @@ others in the channel can see an agent posted it; a step of a macro the agent ra
 same way. No agent name is stored. The mark rests on the initiator, which is the client&#39;s word. A
 server with it lists <code>message_posted_via</code> in <code>serverInfo.capabilities</code>. The audit log records the
 <code>AGENT</code> initiator too, which an Owner or Moderator can read.</li>
+</ul>
+<h3 id="posting-without-asking">Posting without asking <a class="anchor" href="#posting-without-asking" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The person can let an agent post in channels they choose, or in every channel it can read, with no
+confirmation for each message. It starts off. For a project&#39;s agents it is set on the project; for
+an agent paired on its own, on that agent.</li>
+<li>Only the person turns it on, in the desktop app, and no tool, command, plugin or macro does. Before
+it is on, the app MUST show where the agent will be able to post and say that the person will not
+see the messages before others do, that they carry the person&#39;s name, and that anything the agent
+reads, private channels and text meant to steer it included, can end up there.</li>
+<li>It never widens what the agent can reach. The channel still needs a read grant, and every other
+refusal under &quot;Sending&quot; stays, encrypted conversations, direct messages and groups included.</li>
+<li>Choosing channels covers those channels only. Letting the agent read another channel does not let it
+post there. &quot;Every channel it can read&quot; includes private channels and channels added later, and the
+app MUST say so.</li>
+<li>The app asks as before when the text holds <code>@channel</code> or <code>@here</code>, and for each message once the
+agent has posted 10 in the last 10 minutes without asking.</li>
+<li>A project&#39;s setting covers the sessions the person starts in it and its teams&#39; leads, for a lead&#39;s
+reports too. It never covers a worker, which asks every time.</li>
+<li>Turning it off, for one channel or for all, applies to the next call. So does taking the channel out
+of what the agent can read.</li>
+<li>The app answers the server&#39;s challenge itself, so the server and its audit log cannot tell such a
+message from one the person confirmed. The record on the person&#39;s device MUST tell them apart.</li>
+<li>The app MUST tell the person of each such message, with a way to open it and to have RIM ask again:
+in the session that sent it, or in a notice when no session of RIM&#39;s did or it cannot tell which.</li>
+<li>Turning reading off turns posting without asking off too, and a channel that leaves what the agent
+can read leaves the chosen channels, so neither comes back on its own.</li>
+<li>The message carries the same mark as any an agent posted. A client MUST NOT word the mark as the
+person&#39;s approval of that message.</li>
+<li>It is kept on this device, sealed with the account vault, and is not synced.</li>
 </ul>
 <h2 id="runs">Runs <a class="anchor" href="#runs" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -251,7 +284,8 @@ project follows &quot;Agents RIM starts&quot; and these rules.</p>
 <ul>
 <li>A started program has a separate paired identity in each project, with its own credential, grants
 and entries in the record. A session in the project MUST use that identity, also when it is
-reopened or retried, and never the program&#39;s identity outside projects or in another project.</li>
+reopened or retried, and never the program&#39;s identity outside projects or in another project. A
+team&#39;s leads and workers each have one of their own instead (&quot;Agent teams&quot;).</li>
 <li>Reading starts off. The person turns it on for the project, when they make it or later. While it
 is on, the project&#39;s identities have read grants for the project&#39;s channels and workspaces and for
 nothing else. While it is off they have none.</li>
@@ -285,86 +319,130 @@ can see which they were.</li>
 <h3 id="where-it-is-kept">Where it is kept <a class="anchor" href="#where-it-is-kept" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>A project&#39;s id, name, places and links are kept at the person&#39;s home server and sync between
-their devices (<a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/projects.md"><code>docs/projects.md</code></a>).</li>
-<li>Its folder, agent program and model, whether its agents may read, its handoff notes, its last
-brief and its agent identities stay on the device, sealed with the account vault, and reach no
-server.</li>
-<li>A box for the project in the Home layout holds only the project&#39;s id (<a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/home-layout.md"><code>docs/home-layout.md</code></a>).</li>
+their devices (<a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/projects.md"><code>docs/projects.md</code></a>).</li>
+<li>Its folder, agent program and model, whether its agents may read, where they may post without
+asking, its handoff notes, its last brief and its agent identities stay on the device, sealed with
+the account vault, and reach no server.</li>
+<li>A box for the project in the Home layout holds only the project&#39;s id (<a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/home-layout.md"><code>docs/home-layout.md</code></a>).</li>
 <li>The web app shows projects and everything but their agent parts (sessions, Wrap up, Brief me, the
 folder and the agent program), which need the desktop app.</li>
 </ul>
 <h2 id="agent-teams">Agent teams <a class="anchor" href="#agent-teams" aria-label="Link to this section">#</a></h2>
-<p>In a project, the person can make named <strong>teams</strong>, for example &quot;Frontend&quot;, &quot;DevOps&quot; and
-&quot;Security&quot;, and start a <strong>lead</strong> for each: a session whose agent may start <strong>workers</strong>, sessions of
-the agent programs the person added, and direct them. A lead can, for example, have one program
-change the code and another review the change. Every rule of &quot;Agents RIM starts&quot; and &quot;Projects&quot;
-applies to the lead and to each worker, except where this section says otherwise.</p>
+<p>In a project, the person can make named <strong>teams</strong>, for example &quot;Frontend&quot;, &quot;DevOps&quot; and &quot;Security&quot;,
+and start <strong>leads</strong> in each, for example one per feature: sessions whose agent may start
+<strong>workers</strong>, sessions of the agent programs the person added, and direct them. A lead can, for
+example, have one program change the code and another review the change. Every rule of &quot;Agents RIM
+starts&quot; and &quot;Projects&quot; applies to each lead and to each worker, except where this section says
+otherwise.</p>
 <h3 id="turning-it-on">Turning it on <a class="anchor" href="#turning-it-on" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>Agent teams are off in every project. The person turns them on in the project&#39;s settings, and
 only in the desktop app.</li>
 <li>With agent teams on, the person makes up to 10 teams in the project, each with a name unique in
-the project. Each team has its own <strong>allowance</strong>: the programs its lead may start, the models of
-each, and how many of its workers may run at once, from 1 to 5. The app MUST say there that
-workers run as the person, with their own tools and permission settings, in folders RIM makes
-for them, and that RIM does not sandbox them.</li>
-<li>A team can also have <strong>instructions</strong> the person writes once: for its lead, which the app puts in
-the lead&#39;s first prompt for the person to read, change and send; and for its workers, which the
-app adds to every task and message the lead sends a worker. A team can name, for each program,
-the model a worker starts with when the lead names none; it is within the allowance.</li>
-<li>Turning agent teams off, or deleting the project, stops every team&#39;s lead and workers. Removing
-a team stops its lead and workers and disconnects its lead&#39;s identities.</li>
+the project. Each team has its own <strong>allowance</strong>: the programs its leads may start, the models of
+each, and how many workers each of its leads may have running at once, from 1 to 5. The app MUST
+say there that workers run as the person, with their own tools and permission settings, in folders
+RIM makes for them, and that RIM does not sandbox them.</li>
+<li>A team can also have <strong>instructions</strong> the person writes once: for its leads, which the app adds
+after what the person writes in each lead&#39;s first prompt; and for its workers, which the app adds
+to every task and message a lead sends a worker. Where the person writes a lead&#39;s first prompt,
+the app MUST say that the instructions go with it, and let the person open them and change them
+for that lead. It MUST NOT send a lead its instructions without a prompt of the person&#39;s, and the
+lead&#39;s session shows them apart from the person&#39;s words, as added by RIM. A prompt that is a
+command of the agent program goes alone; the instructions then go with the next one. A team can
+name, for each program, the model a worker starts with when its lead names none; it is within the
+allowance.</li>
+<li>Turning agent teams off, or deleting the project, stops every team&#39;s leads and workers. Removing a
+team stops its leads and workers and disconnects its leads&#39; identities.</li>
 </ul>
 <h3 id="the-lead">The lead <a class="anchor" href="#the-lead" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>The person starts a lead with the app&#39;s own control. No command, macro, plugin, pipeline or
 agent starts one.</li>
-<li>Each team runs at most one lead at a time; several teams of a project can run at once.</li>
-<li>The lead reads RIM with an identity of its own: a paired identity of its program for leading that
-team, apart from the program&#39;s other identities in the project (&quot;What agents read in a
-project&quot;). It has the project&#39;s read grants, and only that identity gets the tools below.</li>
+<li>The message box of a channel is such a control once the person has <strong>addressed</strong> it to a team, by
+picking the team from the list of names or with <code>/lead</code>, neither of which starts anything by
+itself. The person can address it to a lead of theirs that runs in the same way, to send it a
+prompt. While the box is addressed:<ul>
+<li>The app MUST show the team or lead the text goes to, the team&#39;s project, and that nothing is
+posted in the channel. For a new lead it also shows what the start dialog would.</li>
+<li>The app MUST NOT post the text, also when the start fails, and it keeps the address with an
+unsent draft, so the text never returns as a message to the channel.</li>
+<li>The lead gets what the person wrote and, when it may read the channel, a link to it or to the
+thread&#39;s first message. The app does not add the text of other people&#39;s messages.</li>
+</ul>
+</li>
+<li>A message that was sent, received, edited or synced never starts or prompts a lead, whatever names
+it holds.</li>
+<li>The app offers teams and leads only to the person they belong to. Addressing the box mentions and
+notifies nobody, also when a member has the same name; the app then shows both and picks neither.
+A text that begins with <code>@</code> and a team&#39;s name, which the person did not pick, MUST NOT be posted
+until the person has chosen to post it.</li>
+<li>Leads are not offered in direct messages, groups or encrypted conversations.</li>
+<li>A team can have any number of leads running at once, and several teams of a project can run at
+once. RIM sets no limit on leads, since only the person starts one; before they start another, the
+app SHOULD say how many agents already run in the project.</li>
+<li>Each lead works in a git worktree of the project&#39;s folder, on a new branch named after its team
+and what it leads, which the app makes next to the folder, as it does for a worker (&quot;Workers&quot;). A
+project&#39;s folder that holds several repositories gives the lead a worktree of each, and a copy of
+the same top-level files a worker gets; when it holds more than 20, the person picks at most 20. A
+project whose folder neither is nor holds a git repository cannot start a lead.</li>
+<li>A lead starts from each repository&#39;s last commit. When the project&#39;s folder has changes that are
+not committed, the app MUST say before the start that the lead will not have them.</li>
+<li>Each lead session reads RIM with an identity of its own: a paired identity made when the lead
+starts, apart from every other lead&#39;s and from the program&#39;s other identities in the project
+(&quot;What agents read in a project&quot;). It has the project&#39;s read grants, and only that identity gets
+the tools below. The app disconnects it when the lead ends, however it ends, and at its next start
+when it closed first.</li>
+<li>An ended lead stays with the person&#39;s recent sessions, and the project&#39;s page lists it under its
+team. Its worktree and branch stay. The person can reopen it, in the same worktree and with a new
+identity, while other leads run; the workers it had do not come back. A lead whose worktree is
+gone cannot be reopened.</li>
 <li>The lead&#39;s tools let it list the programs and models the allowance permits; start a worker with a
 task; list its workers; read what a worker did; send a worker a message; wait for its workers; and
 stop a worker. With a report channel (below) it can also ask to post a report.</li>
-<li>A lead reaches only its own team&#39;s workers. It never reaches another team&#39;s sessions or any other
-session, the person&#39;s own included.</li>
+<li>A lead reaches only the workers it started. It never reaches another lead, another lead&#39;s workers
+or any other session, the person&#39;s own included.</li>
+<li>The app tells a lead that it already works in a worktree of its own, on which branch, and that its
+workers start from the last commit there.</li>
 </ul>
 <h3 id="workers">Workers <a class="anchor" href="#workers" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Within the allowance, starting a worker does not ask.</strong> A start that names another program or
-model, or would run more of the team&#39;s workers at once than its allowance permits, waits for the
-person. The confirmation shows the team, the program, the model, the branch and the whole task. It
-covers that one start and expires after 60 seconds. The person&#39;s answer never changes the
-allowance.</li>
-<li>Each worker works in a git worktree of the project&#39;s folder, on a new branch named after its team
-and its own name, which the app makes next to the folder, not inside it. RIM deletes a worker&#39;s
-folder or branch only when the person cleans that worker up (below), never on its own.</li>
+model, or would run more of the lead&#39;s workers at once than the team&#39;s allowance permits, waits
+for the person. The confirmation shows the team, the lead, the program, the model, the branch and
+the whole task. It covers that one start and expires after 60 seconds. The person&#39;s answer never
+changes the allowance.</li>
+<li>Each worker works in a git worktree of its own, made from its lead&#39;s worktree, on a new branch
+named after its team and its own name. The app makes it next to the project&#39;s folder, not inside
+it. RIM deletes a worker&#39;s or a lead&#39;s folder or branch only when the person cleans it up (below),
+never on its own.</li>
 <li>A project&#39;s folder that is not itself in a git repository but holds repositories one level down,
 such as a folder with a server and a client repository, gives each worker a folder laid out like
-it: a worktree of each repository the lead names when it starts the worker (at most 20), all of
-them when it names none and the folder holds at most 20, each on the same new branch name, and a
-copy of the plain files at the top of the project&#39;s folder that are not hidden, so the worker
-reads the same instructions. A copy is the worker&#39;s own; changing it does not change the project&#39;s
-file. A start that names repositories in a folder that is one repository, or one the folder does
-not hold, is refused with a sentence that says why, as is a start that names none in a folder
-holding more than 20. A project whose folder neither is nor holds a git repository cannot start
-workers.</li>
-<li>A worker starts from each repository&#39;s last commit. What the lead has not committed is not in
-the worker&#39;s folder.</li>
+its lead&#39;s: a worktree of each repository the lead names when it starts the worker (at most 20),
+all of them when it names none, each on the same new branch name, and a copy of the plain files at
+the top of the lead&#39;s folder that are not hidden, so the worker reads the same instructions. A
+copy is the worker&#39;s own; changing it does not change the lead&#39;s or the project&#39;s file. A start
+that names repositories in a folder that is one repository, or one the lead&#39;s folder does not
+hold, is refused with a sentence that says why.</li>
+<li>A worker starts from the last commit on its lead&#39;s branch, in each repository. What the lead has
+not committed is not in the worker&#39;s folder.</li>
 <li>A start is pending while it waits for the person or for git, and a pending start counts against
-the team&#39;s allowance as a running worker does, so starts made at the same time cannot together
-run more workers than the allowance permits without asking. Stopping the team, its lead ending,
-turning teams off, and removing the team or changing its settings cancel its pending starts: a
-confirmation still open closes, and no worker starts. The lead is told the start was cancelled,
-and where a worker folder already made was left; RIM does not delete it.</li>
+its lead&#39;s allowance as a running worker does, so starts made at the same time cannot together run
+more workers than the allowance permits without asking. A lead ending cancels its own pending
+starts. Stopping the team, turning teams off, and removing the team or changing its settings
+cancel those of all its leads: a confirmation still open closes, and no worker starts. The lead is
+told the start was cancelled, and where a worker folder already made was left; RIM does not delete
+it. Stopping the team, or the person, cancels a lead&#39;s start in the same way. A folder that a
+cancelled start of a lead or a worker leaves gets an entry with the ended leads or past workers
+(below), so the person can see it and clean it up.</li>
 <li>Waiting for workers whose lead ended while the wait ran answers that they ended with their lead.</li>
-<li>Workers are <strong>throwaway</strong>, like a coding agent&#39;s subagents. A worker is not kept with the
-person&#39;s recent sessions and cannot be reopened. When its team&#39;s lead session ends, however it
-ends, the app stops the team&#39;s workers and forgets them; until then the lead can still read what
-an ended worker did. The worker&#39;s folder and branch stay, so its work is not lost.</li>
+<li>Workers are <strong>throwaway</strong>, like a coding agent&#39;s subagents. A worker is not kept with the person&#39;s
+recent sessions and cannot be reopened. When its lead&#39;s session ends, however it ends, the app
+stops that lead&#39;s workers and forgets them, and no other lead&#39;s; until then the lead can still
+read what an ended worker did. The worker&#39;s folder and branch stay, so its work is not lost.</li>
 <li><strong>Past workers.</strong> The app keeps, on the person&#39;s device and sealed like their recent sessions, a
 history of each project&#39;s ended workers: up to the 50 newest per project. An entry holds the
-worker&#39;s name, team, program and model, when it ran and how it ended (done, stopped, failed,
+worker&#39;s name, team, lead, program and model, when it ran and how it ended (done, stopped, failed,
 ended with its lead, or ended when the app closed), the lead&#39;s task, the worker&#39;s last result as
 the lead would read it (marked as the worker&#39;s own words), its branch, its folder, the
 repositories it had and the commit each started from. Never its transcript. A lead never reads
@@ -377,15 +455,20 @@ is merged into the branch the worker started from (the repository&#39;s current 
 branch is gone or the worker started on no branch), naming the branch checked, whether its
 folder has uncommitted changes, and how many files in it git ignores.
 Not the lines of the diff. The app opens the worker&#39;s folder in the file manager on request.</li>
-<li><strong>Clean up</strong> deletes an ended worker&#39;s folder (its worktree) and its branch, after a
-confirmation that names both. When the folder has uncommitted changes or files git ignores
+<li><strong>Ended leads</strong> are kept in the same way, up to the 50 newest per project apart from the workers:
+an entry holds the lead&#39;s name, team, program and model, when it ran and how it ended, its branch,
+its folder and where each repository started. The person sees the same changes of it and can clean
+it up or forget it, also once it is no longer with their recent sessions and cannot be reopened.</li>
+<li><strong>Clean up</strong> deletes an ended worker&#39;s or an ended lead&#39;s folder (its worktree) and its branch,
+after a confirmation that names both. When the folder has uncommitted changes or files git ignores
 (removing a worktree removes those too), or the branch has commits that are not merged, the
-confirmation says so and does nothing until the person agrees to lose
-them. The person may keep the branch and delete only the folder. The app acts only on a folder
-that is a worker folder it made, and only on that worker&#39;s <code>rim/</code> branch; a running worker is
-stopped first, never cleaned up.</li>
-<li>A worker reads RIM with its program&#39;s identity in the project, as any session there does. It
-never gets the lead&#39;s tools, so a worker cannot start, reach or prompt another session.</li>
+confirmation says so and does nothing until the person agrees to lose them. The person may keep
+the branch and delete only the folder. The app acts only on a folder that it made for a worker or
+a lead, and only on that session&#39;s own <code>rim/</code> branch; a running worker or lead is stopped first,
+never cleaned up.</li>
+<li>A worker reads RIM with an identity of its own, made when it starts and disconnected when it ends,
+with the project&#39;s read grants. It never gets the lead&#39;s tools, so a worker cannot start, reach or
+prompt another session, and it never posts without asking.</li>
 <li>The lead&#39;s task and messages become the worker&#39;s prompts, followed by the team&#39;s worker
 instructions and a request to end with a short report, both marked as added by the app. The
 worker&#39;s transcript MUST show which of its prompts came from the lead and which from the person.</li>
@@ -409,23 +492,26 @@ limits agents, as no agent can (&quot;Changes&quot;).</li>
 <ul>
 <li>The person can name one of the project&#39;s channels as a team&#39;s <strong>report channel</strong>; each team has
 its own or none. Without one, what the workers did stays in the app, on the person&#39;s device.</li>
-<li>With one, the lead can ask to post a report there. It goes through the same confirmation as any
-message an agent sends (&quot;Sending&quot;), so the person sees the whole text before their teammates do.</li>
+<li>With one, each of its leads can ask to post a report there. It goes through the same confirmation
+as any message an agent sends (&quot;Sending&quot;), so the person sees the whole text before their
+teammates do, unless they let the project&#39;s agents post there without asking (&quot;Posting without
+asking&quot;).</li>
 <li>The report channel needs reading turned on in the project, since sending needs a read grant.</li>
 </ul>
 <h3 id="stopping">Stopping <a class="anchor" href="#stopping" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>The person can stop a lead, any worker, or a whole team at once.</li>
-<li>Stopping the lead stops its workers too, as its end does. The person can stop a single worker and
-let the lead go on.</li>
-<li>When the account locks, every session stops, the lead and the workers with them.</li>
+<li>Stopping a lead stops its own workers too, as its end does, and leaves the team&#39;s other leads and
+their workers running. The person can stop a single worker and let its lead go on. Stopping the
+team stops all its leads and workers.</li>
+<li>When the account locks, every session stops, the leads and the workers with them.</li>
 </ul>
 <h3 id="where-it-is-kept-1">Where it is kept <a class="anchor" href="#where-it-is-kept-1" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>The teams, their allowances and report channels, the leads&#39; identities and which sessions were a
-team&#39;s lead stay on the device, sealed with the account vault, like the rest of a
-project&#39;s agent parts, and reach no server.</li>
-<li>RIM keeps no transcript of the lead or of a worker.</li>
+<li>The teams, their allowances and report channels, the leads&#39; identities, and which sessions were a
+team&#39;s leads with their worktrees and branches stay on the device, sealed with the account vault,
+like the rest of a project&#39;s agent parts, and reach no server.</li>
+<li>RIM keeps no transcript of a lead or of a worker.</li>
 </ul>
 <h3 id="why-this-is-safe-enough">Why this is safe enough <a class="anchor" href="#why-this-is-safe-enough" aria-label="Link to this section">#</a></h3>
 <p>An agent with a shell can already start other agent programs without RIM. This section does not
@@ -534,7 +620,7 @@ and a team shared with other people.</li>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>0dfdd32</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/specs/agent-data-flow-v1.md">rim-server/docs/specs/agent-data-flow-v1.md</a> at <code>8529596</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
