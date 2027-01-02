@@ -41,6 +41,8 @@
 <ol>
 <li><a href="#window-widths">Window widths</a></li>
 <li><a href="#the-top-bar">The top bar</a></li>
+<li><a href="#a-chat-in-its-own-window">A chat in its own window</a></li>
+<li><a href="#read-ticks-in-direct-messages">Read ticks in direct messages</a></li>
 <li><a href="#ways-in">Ways in</a><ol><li><a href="#settings-search">Settings search</a></li></ol></li>
 </ol>
 </details></aside>
@@ -107,6 +109,22 @@ there. The arrow
 beside an agent&#39;s name in a session goes to Agent sessions; when the list came just before the
 session, it steps back to it, so <strong>Back</strong> then goes on to the place before the list and not to the
 session just left.</p>
+<p>New things show on the rail as round buttons under <strong>Direct messages</strong>, or under Projects on a relay
+without them, only while there is something new. First come up to four direct messages and groups
+with unread messages, in the order of the conversation list, each with the person&#39;s picture or the
+group&#39;s initial and the number of unread messages. Muted conversations, ones you are only invited to
+and the one you have open show none. In the desktop app up to four agent sessions follow: those that
+need you, marked <strong>!</strong>, then those that finished or ended since you last had them open, marked with
+a dot. Choosing a button opens the conversation or the session, and reading it takes the button
+away. The arrow keys that move along the rail reach them too.</p>
+<p>In the desktop app, <kbd>Ctrl+J</kbd> (<code>workspace.toggle_agent_session</code>) switches between chat
+and your agent session. From any other page, the Agent sessions list included, it opens the
+session you had open last; after a restart, or once you closed or removed that one, the session
+listed first; with no session, the dialog that starts one. From a session&#39;s page it goes back to
+the place you were last outside the sessions, or Home. A session that is waiting for you never
+changes where it goes. <kbd>Ctrl+Shift+J</kbd> (<code>workspace.open_agent_sessions_menu</code>) opens the
+menu of the <strong>Agent sessions</strong> button in the top bar; in zen mode, or before an agent program is
+added, it opens the Agent sessions page instead.</p>
 <p>In the desktop app the top bar is the title bar: its empty areas drag the window. On Windows and
 Linux the app draws its own window frame, with the window controls at the top bar&#39;s far right. On
 macOS the window keeps the system&#39;s close, minimize and zoom buttons, which sit over the window&#39;s
@@ -115,6 +133,51 @@ sign-in screens and the workspace picker keep the plain title bar, as high as th
 macOS.</p>
 <p>These are narrow windows. The web app has no phone layout: there are no
 gestures and no bottom bar.</p>
+<h2 id="a-chat-in-its-own-window">A chat in its own window <a class="anchor" href="#a-chat-in-its-own-window" aria-label="Link to this section">#</a></h2>
+<p>In the desktop app a channel, a direct message or a group can have a small window of its own
+beside the main one, so you can read and write in it while the main window shows something else,
+also another workspace. <strong>Open in new window</strong> moves it there: the button in its header, or the
+item in the right-click menu of its row in the conversation list, of its round button on the rail,
+and under <strong>…</strong> in its header. The command <code>workspace.open_in_window</code> does the same with the chat
+or the agent session on the page; it has no default keystroke. An invitation has to be accepted
+first, and a new message needs its first message sent.</p>
+<p>The window has the whole chat: the messages, the message box, and a thread, the members, the
+pinned messages, the bots or the search over the messages, one at a time. <kbd>Escape</kbd> closes
+those and never the window. Its title names the chat and how many messages came while the window
+was behind. A keystroke for something in the chat works there, and one that minimizes, maximizes or
+closes a window acts on this one; any other brings the main window forward first. Commands and macros run with the window&#39;s own workspace, whichever one the main
+window has open.</p>
+<p>A chat is in one place at a time. Meanwhile the main window says &quot;This chat is in its own window&quot;
+where it would show it, with <strong>Show window</strong>, and <strong>Bring it back here</strong>, which closes the small
+window. In the lists such a chat has a small icon, and choosing it there, in the search, in the
+command palette or from a notification brings its window forward. When RIM opens a conversation by
+itself, it picks one that has no window.</p>
+<p>Messages count as read only in the window that is in front, and the main window&#39;s note marks
+nothing read. The workspaces of such windows stay up to date, and a notification about a chat
+whose workspace only a small window shows names the workspace.</p>
+<p>The window closes when you leave the chat or its workspace, are removed from it, block the person,
+or the chat is deleted, and the main window says why when you didn&#39;t do it yourself. An archived
+channel stays open to read. When another group continues a direct message or a group, the same
+window shows it. Leaving the workspace open in the main window keeps the window; signing out,
+locking the account and quitting RIM close every one. For a session&#39;s window, see <a href="agents.html#sessions">Connect an
+agent</a>.</p>
+<p>After a restart or an unlock the chats that had a window then get it back at the size it had, up to
+ten of them, without taking focus from the main window. One you closed stays closed, and signing
+out forgets them all. A chat on a server RIM cannot reach yet follows once it can.</p>
+<h2 id="read-ticks-in-direct-messages">Read ticks in direct messages <a class="anchor" href="#read-ticks-in-direct-messages" aria-label="Link to this section">#</a></h2>
+<p>Each message you send in a one-to-one direct message has ticks at its right. One grey tick means
+the server has it, and two blue ones mean the other person has read it. Groups, channels and
+threads have none, and RIM never shows when a message was read.</p>
+<p>They see the same for what you read, so RIM asks you first: a notice above the message box, once,
+with <strong>Got it</strong> and <strong>Turn off</strong>. Nothing is sent before you answer. <strong>Show when messages are read</strong>
+in <strong>Settings &gt; Direct messages</strong> changes it later. With it off nobody sees what you have read, and
+you see one tick on everything you send.</p>
+<p>You have read a message when the end of the conversation was on screen for a second, in the window
+that has focus and with no lens on, or when you press <strong>Mark as read</strong> on the <strong>New messages</strong> line.
+Marking conversations as read from a menu or with a command, and an agent doing so, tells nobody.
+Neither does a message request you have not accepted, or a message RIM could not decrypt or verify.</p>
+<p>One tick can also mean that the other person turned this off, or that their app or a server is older.
+RIM does not say which. Both your server and the one the conversation is on have to support it.</p>
 <h2 id="ways-in">Ways in <a class="anchor" href="#ways-in" aria-label="Link to this section">#</a></h2>
 <div class="tablewrap"><table>
 <thead>
@@ -128,6 +191,16 @@ gestures and no bottom bar.</p>
 <td>A conversation</td>
 <td>Conversation list</td>
 <td><code>workspace.navigate_to_channel</code>, <code>workspace.next_channel</code>, <code>workspace.previous_channel</code>, <code>workspace.next_unread_channel</code>, <code>workspace.previous_unread_channel</code></td>
+</tr>
+<tr>
+<td>The chat or agent session on the page, in a window of its own</td>
+<td><strong>Open in new window</strong> in its header and its menus; desktop app</td>
+<td><code>workspace.open_in_window</code></td>
+</tr>
+<tr>
+<td>Something new: a direct message, or an agent session in the desktop app</td>
+<td>Its round button on the workspace rail, under Direct messages</td>
+<td>none</td>
 </tr>
 <tr>
 <td>Settings and its tabs</td>
@@ -225,6 +298,21 @@ gestures and no bottom bar.</p>
 <td><code>workspace.toggle_member_directory</code></td>
 </tr>
 <tr>
+<td>The last agent session, and back</td>
+<td>The <strong>Agent sessions</strong> button in the top bar, whose tooltip says where the keystroke goes; desktop app</td>
+<td><code>workspace.toggle_agent_session</code></td>
+</tr>
+<tr>
+<td>The menu of agent sessions</td>
+<td>The <strong>Agent sessions</strong> button in the top bar; desktop app</td>
+<td><code>workspace.open_agent_sessions_menu</code></td>
+</tr>
+<tr>
+<td>A running agent session</td>
+<td>The command palette or the search field, by title, agent or project; desktop app</td>
+<td>none</td>
+</tr>
+<tr>
 <td>Command palette</td>
 <td>The search field in the top bar, then <kbd>&gt;</kbd></td>
 <td><code>workspace.open_command_palette</code></td>
@@ -271,7 +359,7 @@ automation (Keyboard &amp; shortcuts, Commands, Macros, Pipelines); Tools &amp; 
 Agents); Workspace (Workspace, Moderation, Bots &amp; webhooks); Instance (Instance moderation);
 Advanced (State, Relay &amp; identity, Plugin development), folded until opened; About. Some are
 shown only to a role, a server feature or the desktop app, as the Settings page decides;
-<a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/src/shell/reachable.test.tsx"><code>src/shell/reachable.test.tsx</code></a> checks that every tab is listed for someone who may see it.</p>
+<a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/src/shell/reachable.test.tsx"><code>src/shell/reachable.test.tsx</code></a> checks that every tab is listed for someone who may see it.</p>
 <h3 id="settings-search">Settings search <a class="anchor" href="#settings-search" aria-label="Link to this section">#</a></h3>
 <p>The field at the top of the Settings navigation (<code>settings.find</code>, <strong>Find a setting</strong>) finds a tab or
 a section of a tab, such as Password under Security. It matches word by word: every typed word must
@@ -292,7 +380,7 @@ page shown).</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/navigation.md">rim-ui/docs/navigation.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/navigation.md">rim-ui/docs/navigation.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

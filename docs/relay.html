@@ -179,10 +179,10 @@ members&quot;).</p>
 <p>Every event of a space with remote members becomes a signed host event (<code>host-event</code>) on a stream:
 <code>c:&lt;conversationId&gt;</code> for a conversation&#39;s events, <code>u:&lt;principalId&gt;</code> for one person&#39;s (their
 notifications, mentions, read states, Welcomes, DM invites, and for a guest the directory events
-about them), <code>w</code> for other space-wide events, <code>e</code> for typing and presence. Each stream&#39;s <code>seq</code>
-counts from 1 without gaps; <code>e</code> has none. The host appends one outbox row per relay that should
-get the event (for a workspace, the relays holding an active delegation of the person; for the
-direct space, the relays the person&#39;s newest card lists, else the relay that served their
+about them), <code>w</code> for other space-wide events, <code>e</code> for typing, presence and read receipts. Each
+stream&#39;s <code>seq</code> counts from 1 without gaps; <code>e</code> has none. The host appends one outbox row per relay
+that should get the event (for a workspace, the relays holding an active delegation of the person;
+for the direct space, the relays the person&#39;s newest card lists, else the relay that served their
 identity) and a sender delivers each relay&#39;s rows in order (<code>POST /s2s/v1/deliver</code>), backing off
 from 1 second to 5 minutes. Outbox rows are kept 7 days, delivered or not. A relay that refuses a
 person as unknown is not sent their events for 24 hours. Each server process keeps that refusal in
@@ -264,8 +264,10 @@ started it (in any space here, for DMs and groups: &quot;What a blocked person s
 nothing into it either: the same mutations answer <code>FORBIDDEN</code> (&quot;they do not take direct messages
 from you&quot;), so nothing they write while blocked is stored here. This server enforces it for the
 conversations it hosts; a reply to a request for a conversation hosted elsewhere goes to that host
-through the forward path, which leaves it to the client. This needs server-to-server traffic to be
-on; with it off, conversations in the direct space are live at once.</p>
+through the forward path, which leaves it to the client. A read receipt is held back the same way
+(<code>sendReadReceipt</code> answers <code>false</code>), here by this server and, for a DM hosted elsewhere, by the
+reader&#39;s client. This needs server-to-server traffic to be on; with it off, conversations in the
+direct space are live at once.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -421,8 +423,8 @@ for a user&#39;s unblock, <code>server</code> for an operator&#39;s, with <code>
 with the sessions and delegations they ended); <code>host.remote_join</code> and <code>host.delegation_accepted</code> are
 also written to <code>command_audit_log</code> (initiator <code>s2s</code>).</p>
 <h3 id="the-public-relay">The public relay <a class="anchor" href="#the-public-relay" aria-label="Link to this section">#</a></h3>
-<p>A relay anyone may sign up on runs with the settings of <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/deploy/compose.relay.yml"><code>deploy/compose.relay.yml</code></a> on top of
-<a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/deploy/compose.yml"><code>deploy/compose.yml</code></a>, as <code>RIM_ROLE=relay</code>, or <code>both</code> to host workspaces as well, as the
+<p>A relay anyone may sign up on runs with the settings of <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/deploy/compose.relay.yml"><code>deploy/compose.relay.yml</code></a> on top of
+<a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/deploy/compose.yml"><code>deploy/compose.yml</code></a>, as <code>RIM_ROLE=relay</code>, or <code>both</code> to host workspaces as well, as the
 project&#39;s relay does. This section says how its registration and blocks behave;
 <a href="operations/relay-public.html"><code>docs/operations/relay-public.md</code></a> has its quotas, the operator&#39;s commands and the abuse policy.</p>
 <p><strong>Registration.</strong> <code>RIM_REGISTRATION_POW_BITS</code> (1 to 40; 24 on the public relay) turns on <code>pow</code>
@@ -601,7 +603,7 @@ mutations are refused on it (<code>FORBIDDEN</code>), as through the relay.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/relay.md">rim-server/docs/relay.md</a> at <code>0dfdd32</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/relay.md">rim-server/docs/relay.md</a> at <code>8529596</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

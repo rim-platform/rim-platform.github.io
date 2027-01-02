@@ -43,6 +43,7 @@
 <li><a href="#the-projects-page">The project's page</a></li>
 <li><a href="#sessions-in-a-project">Sessions in a project</a></li>
 <li><a href="#what-agents-can-read-in-a-project">What agents can read in a project</a></li>
+<li><a href="#posting-without-asking">Posting without asking</a></li>
 <li><a href="#handoff-notes">Handoff notes</a></li>
 <li><a href="#brief-me">Brief me</a></li>
 <li><a href="#agent-teams">Agent teams</a></li>
@@ -125,11 +126,12 @@ other session. What it can read in RIM is the project&#39;s, below.</p>
 <p>Each agent program has an identity of its own in each project: its own connection to RIM, with its
 own token, its own grants and its own entries in what agents were given. RIM makes it when the
 program&#39;s first session in the project starts, and every session of that program in the project
-reads with it, also when you reopen the session or start it again after signing in. A session in a
-project never reads with the program&#39;s own identity from Settings &gt; Agents, or with its identity in
-another project. RIM&#39;s tools are called <code>rim-project</code> in a project session, so they never share a
-name with a RIM server in the agent&#39;s own settings. When the project is deleted while a session
-starts, the session has no RIM tools at all.</p>
+reads with it, but for an agent team&#39;s leads and workers, which have their own, also when you reopen
+the session or start it again after signing in. A session in a project never reads with the
+program&#39;s own identity from Settings &gt; Agents, or with its identity in another project. RIM&#39;s tools
+are called <code>rim-project</code> in a project session, so they never share a name with a RIM server in the
+agent&#39;s own settings. When the project is deleted while a session starts, the session has no RIM
+tools at all.</p>
 <p><strong>Let this project&#39;s agents read these channels</strong>, in New project and in the project&#39;s settings
 under <strong>What agents can read</strong>, is off at first. While it is on, the project&#39;s identities can read
 the project&#39;s channels and workspaces, and nothing else; while it is off, they can read nothing.
@@ -160,6 +162,18 @@ other agents&#39; settings are not read.</p>
 <p><strong>Other agents&#39; own connections.</strong> An agent connected to RIM by its own settings, as in Connect an
 agent, keeps the grants you gave it there in every session, and a project does not limit it. When
 Settings &gt; Agents has one, the project&#39;s settings say so, with <strong>See that connection</strong>.</p>
+<h2 id="posting-without-asking">Posting without asking <a class="anchor" href="#posting-without-asking" aria-label="Link to this section">#</a></h2>
+<p>RIM asks you before every message an agent sends. <strong>Posting without asking</strong> in the project&#39;s
+settings lets the project&#39;s agents post without that, in the channels you choose or in every channel
+they can read. It is off at first, belongs to this project only, and needs <strong>What agents can read</strong>
+to be on: agents can only post where they can read. Turning reading off turns this off too, and a
+channel you take out of the project leaves the choice; neither comes back on its own.</p>
+<p>Before you save a choice that lets them post in more places, RIM shows where and asks once more. You
+won&#39;t see these messages before your team does, they carry your name, and anything the agents read
+can end up in them. The choice covers the sessions you start in the project and its teams&#39; leads,
+with the leads&#39; reports. Workers always ask, and so does any message with <code>@channel</code> or <code>@here</code>, and
+each one after 10 messages in 10 minutes. What else to know is in <a href="agents.html#posting-without-asking">Connect an
+agent</a>.</p>
 <h2 id="handoff-notes">Handoff notes <a class="anchor" href="#handoff-notes" aria-label="Link to this section">#</a></h2>
 <p>A handoff note says where you stopped in a project: what is <strong>Done</strong>, what is still <strong>Open</strong> and
 what comes <strong>Next</strong>. Any of the three may be empty. The project&#39;s page shows the newest under
@@ -231,92 +245,164 @@ an ordinary prompt: no note and no messages are attached, and its answer is not 
 Only the Brief me button attaches them. Off a project&#39;s page the command says &quot;Open a project to
 brief you on it&quot;. Like every command that manages agents, no agent or plugin can run it.</p>
 <h2 id="agent-teams">Agent teams <a class="anchor" href="#agent-teams" aria-label="Link to this section">#</a></h2>
-<p>An agent team is a named group in a project, such as &quot;Backend&quot; or &quot;Security&quot;, with a <strong>lead</strong> you
-start and <strong>workers</strong> the lead starts. The lead is an agent session that can start sessions of the
+<p>An agent team is a named group in a project, such as &quot;Backend&quot; or &quot;Security&quot;, with <strong>leads</strong> you
+start and <strong>workers</strong> each lead starts. A lead is an agent session that can start sessions of the
 agent programs you added as its workers, give them tasks, read what they did and stop them: for
-example, one program changes the code and another reviews the change. Agent teams are in the
-desktop app only.</p>
-<p><strong>Turn them on</strong> in the project&#39;s settings under <strong>Agent teams</strong>, with <strong>Let leads start and
-direct workers in this project</strong>. They are off in every project at first, and need the project&#39;s
-folder: each worker works in a git worktree of it, on a branch of its own, in a folder RIM makes
-next to the project&#39;s folder. A project&#39;s folder that isn&#39;t a repository but holds repositories
-one level down, such as a folder with a server and a client repository, works too: a worker gets a
-folder laid out like it, with a worktree of each repository its lead names (all of them when it
-names none) and a copy of the plain files at the folder&#39;s top, such as instructions for agents.
-A worker gets at most 20 repositories, so in a folder holding more the lead must name them.
-A worker starts from each repository&#39;s last commit, so what isn&#39;t committed isn&#39;t in its folder.
-Workers run as you, with their own tools and permission settings; RIM doesn&#39;t sandbox them and
-deletes their folders and branches only when you clean a worker up.</p>
+example, one program changes the code and another reviews the change. A team can have several leads
+at once, for example one for each feature; a lead reaches only the workers it started, never another
+lead&#39;s. Agent teams are in the desktop app only.</p>
+<p><strong>Turn them on</strong> in the project&#39;s settings under <strong>Agent teams</strong>, with <strong>Let leads start and direct
+workers in this project</strong>. They are off in every project at first, and need the project&#39;s folder:
+each lead and each worker works in a git worktree of it, on a branch of its own, in a folder RIM
+makes next to the project&#39;s folder. A project&#39;s folder that isn&#39;t a repository but holds
+repositories one level down, such as a folder with a server and a client repository, works too: a
+lead gets a folder laid out like it, with a worktree of each repository, and a worker one with a
+worktree of each repository its lead names (all of them when it names none), both with a copy of the
+plain files at the folder&#39;s top, such as instructions for agents. A lead or worker gets at most 20
+repositories; when the folder holds more, you choose the lead&#39;s when you start it. A lead starts
+from each repository&#39;s last commit, and its workers from the last commit on the lead&#39;s branch, so
+what isn&#39;t committed isn&#39;t in their folders. Leads and workers run as you, with their own tools and
+permission settings; RIM doesn&#39;t sandbox them, and deletes a worker&#39;s or a lead&#39;s folder and branch
+only when you clean it up.</p>
 <p>A project has up to 10 teams, each with a name of 1 to 40 characters that no other team of the
-project has, in any case. Add one with <strong>New team&#39;s name</strong> and <strong>Add team</strong>. Each team&#39;s card
-folds to a line with what it allows, how many workers run at once and where its reports go; open
-it to change:</p>
+project has, in any case. Add one with <strong>New team&#39;s name</strong> and <strong>Add team</strong>. Each team&#39;s card folds
+to a line with what it allows, how many workers each lead runs at once and where its reports go;
+open it to change:</p>
 <ul>
 <li><strong>Name</strong>, kept when you leave the field or press <strong>Enter</strong>.</li>
-<li><strong>What its lead may start without asking</strong>: for each agent program you added, whether the lead
-may start it, with <strong>Any model it offers</strong> or <strong>Only the models I choose</strong> among the models the
-program listed in its latest session, and <strong>When the lead names none</strong>, the model a worker
-starts with when the lead names none, or the program&#39;s own default.</li>
-<li><strong>Workers at once</strong>, from 1 to 5. A start outside this allowance (another program or model, or
-one worker too many) waits for you to confirm it, for that start only. A start still waiting for
-you or for git counts as a running worker.</li>
+<li><strong>What its leads may start without asking</strong>: for each agent program you added, whether a lead may
+start it, with <strong>Any model it offers</strong> or <strong>Only the models I choose</strong> among the models the
+program listed in its latest session, and <strong>When the lead names none</strong>, the model a worker starts
+with when the lead names none, or the program&#39;s own default.</li>
+<li><strong>Workers per lead</strong>, from 1 to 5: how many workers each lead of the team runs at once. A start
+outside this allowance (another program or model, or one worker too many) waits for you to confirm
+it, for that start only. A start still waiting for you or for git counts as a running worker.
+There is no limit on leads, since only you can start one.</li>
 <li><strong>Reports</strong>: keep them in RIM, on the project&#39;s page, or let the lead ask to post them to one of
-the project&#39;s channels. A report is posted only after you confirm it, as every agent post, and
-only while the project&#39;s agents may read its channels.</li>
-<li><strong>Instructions for its lead</strong>, put in the lead&#39;s first prompt when you start it, for you to read
-and change before sending; and <strong>Instructions for its workers</strong>, which RIM adds to every task and
-message the lead sends a worker, with a request to end with a short report, so the lead reads a
-short result and spends fewer tokens. Each is up to 4,000 characters, kept when you leave the
-field.</li>
+the project&#39;s channels. A report is posted only after you confirm it, unless you let the project&#39;s
+agents <a href="#posting-without-asking">post there without asking</a>, and only while the project&#39;s agents may
+read its channels. The team&#39;s settings say which of the two it is.</li>
+<li><strong>Instructions for its leads</strong>, which RIM adds after the first message you send each lead. A line
+above the lead&#39;s prompt box says so, and <strong>Read or change</strong> there lets you read them or change them
+for that lead only. They are never sent on their own, and the conversation shows them folded, as
+added by RIM. A command of the agent goes alone; the instructions then go with your next message.</li>
+<li><strong>Instructions for its workers</strong>, which RIM adds to every task and message the lead sends a
+worker, with a request to end with a short report, so the lead reads a short result and spends
+fewer tokens.</li>
+<li>Each of the two instructions is up to 4,000 characters, kept when you leave the field.</li>
 <li><strong>Remove team…</strong>, after a confirmation.</li>
 </ul>
-<p><strong>Start a lead</strong> from the start dialog of a session in the project: tick <strong>Lead a team</strong>, choose
-the team and <strong>Start lead</strong>. The lead works in the project&#39;s folder, and the dialog says which
-programs it can start as the team&#39;s workers and how many at once. Each team runs one lead at a
-time; a team whose lead is running is shown as such and can&#39;t be chosen. <strong>Start a team lead…</strong>
-(<code>agents.start_lead_session</code>) works anywhere. On a project&#39;s page, or in one of its sessions, it
-opens the same dialog with the first team whose lead isn&#39;t running; on a project without teams it
-opens the project&#39;s settings. Anywhere else the dialog opens with <strong>Lead a team</strong> ticked and you
-pick the project, already picked when only one project has teams. No command, macro, plugin or
-agent starts a lead itself.</p>
+<p>To start a lead, press <strong>Start a lead…</strong> on the project&#39;s page, or tick <strong>Lead a team</strong> in the start
+dialog of any session in the project. Choose the team, say <strong>What it leads</strong> if you want to name it,
+choose the agent and press <strong>Start lead</strong>. Any team can be chosen, however many leads it has. The
+dialog reads the project&#39;s folder first, then says which branch the lead gets and what it starts
+from: the branch is named after the team and what it leads. It also says when files in the project&#39;s
+folder have uncommitted changes, which the lead won&#39;t have, and how many agents already run in the
+project. When git can&#39;t read the folder, it says why and offers <strong>Check again</strong>; a lead can&#39;t start
+until it can. When the folder holds more than 20 repositories, tick the 1 to 20 the lead gets.</p>
+<p>RIM then makes the lead&#39;s worktree and opens its session, where the lead waits for your first
+message: write the task and press <strong>Enter</strong>. <strong>Cancel</strong>, or closing the dialog, while the worktree
+is being made cancels the start; a folder already made stays, listed under <strong>Ended leads</strong>, where
+you can clean it up.
+Each lead has an identity of its own in RIM, disconnected when its session ends; a lead you reopen
+goes on in its folder with a new one. A lead you started before leads had worktrees goes on in the
+project&#39;s folder when you reopen it.</p>
+<p><strong>Start a team lead…</strong> (<code>agents.start_lead_session</code>) works anywhere. On a project&#39;s page, or in one
+of its sessions, it opens the same dialog with the project&#39;s first team; on a project without teams
+it opens the project&#39;s settings. Anywhere else the dialog opens with <strong>Lead a team</strong> ticked and you
+pick the project, already picked when only one project has teams. No command, macro, plugin or agent
+starts a lead itself.</p>
+<p><strong><code>/lead</code> in a channel&#39;s message box</strong>, or in a thread&#39;s reply box, starts a lead without leaving the
+channel. Pick one of your teams from the list, or write its name, and the message box becomes a box
+for a new lead of that team. What you write there goes only to the lead: nothing is posted, nobody is
+notified, and it is not kept as a message&#39;s draft. The box says which team and project it is for,
+which agent starts and from which branch, whether the lead gets a link to the channel, and what the
+start dialog would warn about; the team&#39;s instructions are folded, to read or change for that lead.
+A lead started in a thread gets a link to the thread&#39;s first message, and can&#39;t read the replies yet.
+<strong>Enter</strong> starts the lead and sends it the task, with the team&#39;s instructions after it; a task that
+is a command of the agent goes alone. A message then offers to open the lead&#39;s session. When the
+start fails, the box keeps your text and says why. <strong>Escape</strong> cancels a start that is running;
+otherwise it, or the box&#39;s <strong>X</strong>, puts the text back in the message box, unsent. When the project&#39;s
+folder holds more than 20 repositories, the start dialog opens to choose them, and the text waits in
+the lead&#39;s prompt box for you to send, the instructions going with it. Leads can&#39;t start from direct
+messages, groups or encrypted conversations, and <code>/lead</code> there, or in a browser, sends nothing and
+says so. With the list open, <strong>Escape</strong> closes it and makes the line ordinary text, as for any <code>/</code>
+command.</p>
+<p><strong><code>@</code> at the start of a message</strong> also offers your agent teams and the leads that run now, up to three
+of them under the people. Picking a team opens the same box as <code>/lead</code>; picking a running lead opens
+one that writes to that lead. They are offered where <code>/lead</code> works, only as the first thing in the
+message, and a team or lead called <code>here</code> or <code>channel</code> is not offered, as that name notifies everyone.</p>
+<p><strong>A message that starts with the name of a team or a running lead</strong>, and that you did not pick from
+the list as a person, is not sent at once. RIM asks whether to post it, start a lead with it or write
+to the lead; when somebody in the workspace has that name too, it asks who is meant. Until you answer,
+nothing is sent and your text stays. The answer is for that message only. Direct messages, groups,
+encrypted conversations and the browser never ask.</p>
+<p><strong>The box of a running lead</strong> says which lead gets the text, what it does now and whether it waits for
+your answer. <strong>Enter</strong> sends the message as the lead&#39;s own page does: as its next prompt when it is
+ready, into its running turn when the agent can take it, and queued for when it finishes otherwise. A
+link to the channel goes along when the project&#39;s agents may read it. Nothing is posted there either,
+and <strong>Escape</strong> or <strong>X</strong> puts the text back in the message box. When the lead has ended, the box keeps
+your text and offers to start a new lead of the team with it.</p>
+<p><strong>Leads started from a channel</strong> are listed above its message box while they run, those started in its
+threads too; a thread lists its own. Each shows what it does, with <strong>Answer</strong> when it waits for you
+and <strong>Open</strong> otherwise; more than two fold into one line. A lead that failed stays until you dismiss
+it. The list is kept only while the app runs, and never shows what a lead asks for.</p>
 <p><strong>Workers are throwaway</strong>, like a coding agent&#39;s subagents: they are not kept with your recent
-sessions and can&#39;t be reopened. When the lead&#39;s session ends, its workers stop; their folders and
-branches stay, so their work is not lost. Only you answer what a worker asks for permission; the
+sessions and can&#39;t be reopened. Each has an identity of its own in RIM, which reads what the
+project&#39;s agents may read, asks you before every message, and is disconnected when the worker ends.
+When a lead&#39;s session ends, its own workers stop, and those of the team&#39;s other leads go on; folders
+and branches stay, so their work is not lost. Only you answer what a worker asks for permission; the
 lead only sees that the worker is waiting for you. You can send a worker a prompt of your own, or
 stop it, at any time.</p>
 <p><strong>Past workers</strong> under each team on the project&#39;s page lists the team&#39;s workers that ended, newest
-first, folded until you open it. The past workers of a team you removed stay listed under <strong>Past
+first, folded until you open it. This device keeps them sealed with your recent sessions, the last
+50 per project: each worker&#39;s name, program and model, when it ran and how it ended, the lead that
+gave it its task, the task, its last result as the worker wrote it, its branch and its folder; never
+its transcript. <strong>Show changes</strong> reads git when you open it: the commits on the worker&#39;s branch
+since it started, the files changed with lines added and removed, whether the branch is merged into
+the branch the worker started from (or into the repository&#39;s current branch when that one is gone),
+whether the folder has uncommitted changes, and how many files and folders in it git ignores; not
+the diff&#39;s lines, which stay in your editor or git tool. <strong>Open folder</strong> opens the worker&#39;s folder
+in your file manager. <strong>Clean up…</strong> removes the worker&#39;s folder and its branch after you confirm.
+When the folder has uncommitted changes or files git ignores, such as build output or local data, or
+the branch has commits that aren&#39;t merged, it says so, naming the first ignored files, and waits
+until you tick that you agree to lose them; <strong>Keep the branch, remove only the folder</strong> keeps the
+branch and its commits. For a worker of several repositories, Clean up keeps the folder when the
+worker wrote or changed files at its top, and says so; when git can&#39;t read a folder&#39;s status, Clean
+up says so and asks before removing whatever is in it. <strong>Forget</strong> removes the entry from the list,
+not its folder or branch.</p>
+<p><strong>Ended leads</strong> under each team lists the team&#39;s leads that ended in the same way, apart from its
+workers, with the last 50 of each project kept. <strong>Reopen</strong> starts a lead again in its folder, while
+it is one of your recent sessions, you sent it a prompt and its agent can reopen sessions. <strong>Show changes</strong> and <strong>Clean
+up…</strong> do what they do for a worker, and the arrow opens the rest: its folder, <strong>Open</strong> for its
+session, <strong>Copy branch name</strong>, <strong>Open folder</strong> and <strong>Forget</strong>. A lead that runs can&#39;t be cleaned up,
+and one cleaned up can&#39;t be reopened, also when you kept its branch. A lead from before leads had
+worktrees shows <strong>Open</strong> and <strong>Reopen</strong> only.</p>
+<p>The past workers and ended leads of a team you removed stay listed together under <strong>Past leads and
 workers of removed teams</strong>, and while teams are off the project&#39;s page lists all of them under
-<strong>Past workers</strong>, each with its team&#39;s name, as their folders and branches stay. This device keeps
-them sealed with your recent sessions, the last 50 per project: each worker&#39;s name, program and
-model, when it ran and how it ended, the lead&#39;s task, its last result as the worker wrote it, its
-branch and its folder; never its transcript. <strong>Show changes</strong> reads git when you open it: the
-commits on the worker&#39;s branch since it started, the files changed with lines added and removed,
-whether the branch is merged into the branch the worker started from (or into the repository&#39;s
-current branch when that one is gone), whether the folder has uncommitted changes, and how many
-files and folders in it git ignores; not the diff&#39;s lines, which stay in your editor or git tool.
-<strong>Open folder</strong> opens the worker&#39;s folder in your file manager. <strong>Clean up…</strong> removes the worker&#39;s
-folder and its branch after you confirm. When the folder has uncommitted changes or files git
-ignores, such as build output or local data, or the branch has commits that aren&#39;t merged, it says
-so, naming the first ignored files, and waits until you tick that you agree to lose them; <strong>Keep
-the branch, remove only the folder</strong> keeps the branch and its commits. For a worker of several
-repositories, Clean up keeps the folder when the worker wrote or changed files at its top, and says
-so; when git can&#39;t read a folder&#39;s status, Clean up says so and asks before removing whatever is
-in it. <strong>Forget</strong> removes the entry from the list, not its folder or branch.</p>
-<p><strong>On the project&#39;s page</strong>, <strong>Agent teams</strong> lists each team with its lead and workers: what each
-is doing, its program, model and branch, and <strong>Answer</strong> when one waits for you. Each team folds to
-one line, and this device keeps it folded or open. A team&#39;s line also shows its workers running
-against its limit, its report channel and the context its sessions use. A worker&#39;s page names its
-team, its lead, its branch and its folder, and shows which prompts came from the lead, with what
-RIM added to them in a block of its own. A start outside the team&#39;s allowance asks you in the same
-dialog as an agent&#39;s message, showing the team, program, model, branch and the whole task; it
-expires after 60 seconds.</p>
-<p><strong>Stop a team</strong> to stop its lead and workers at once. Starts still waiting for you or for git are
-cancelled too; a folder already made stays, and the lead is told where. <strong>Stop an agent team…</strong>
-(<code>agents.stop_team</code>) on a team&#39;s lead or worker session stops that team, and on a project&#39;s page
-stops the one team that is running there, after a confirmation. Turning agent teams off stops every
-team; removing a team stops its lead and workers. Like every command that manages agents, no agent
-or plugin can run these two.</p>
+<strong>Past leads and workers</strong>, each with its team&#39;s name, as their folders and branches stay.</p>
+<p><strong>On the project&#39;s page</strong>, <strong>Agent teams</strong> lists each team with its running leads: each lead&#39;s
+program and model, how many of its workers run against its limit, what it is doing, the branch it
+works on and what that started from, and its own workers under it, each with its program, model and
+branch, and <strong>Answer</strong> when it waits for you. A team&#39;s line shows how many leads and workers run,
+how many leads are starting, how many workers each lead may run, its report channel and the context
+its sessions use. Each team folds to one line that says what each lead is doing, how many workers it
+runs and how many wait for you, and this device keeps it folded or open.</p>
+<p><strong>On its own page</strong>, a lead says which team it leads, how many workers it runs, where it works and
+which identity it reads RIM as. A worker&#39;s page names its team, its lead, its branch, the lead&#39;s
+branch it started from and the identity it reads RIM as, and shows which prompts came from the lead,
+with what RIM added to them in a block of its own. A start outside the team&#39;s allowance asks you in
+the same dialog as an agent&#39;s message, showing the team, the lead and how many workers it runs, the
+program, model, branch, the branch it starts from and the whole task; it expires after 60 seconds.</p>
+<p><strong>Stop…</strong> on a lead, on the project&#39;s page or on its own page, stops it and its workers after you
+confirm; the question says how many workers stop with it and which leads go on. <strong>Stop team…</strong> stops
+a team&#39;s leads and workers at once. Starts still waiting for you or for git are cancelled too, of
+leads as of workers; a folder already made stays, listed under <strong>Ended leads</strong> or <strong>Past
+workers</strong>. <strong>Stop an
+agent team…</strong> (<code>agents.stop_team</code>) on a lead&#39;s or worker&#39;s session stops its whole team, and on a
+project&#39;s page stops the one team that is running there, after a confirmation. Turning agent teams
+off stops every team; removing a team stops its leads and workers. Like every command that manages
+agents, no agent or plugin can run these two.</p>
 <h2 id="switch-projects">Switch projects <a class="anchor" href="#switch-projects" aria-label="Link to this section">#</a></h2>
 <p>A project&#39;s name, on its page and at the top of its settings, has a small arrow: choose it to open a
 menu of your projects. Type to narrow the list by name; the first match is ready, so <strong>Enter</strong> opens
@@ -338,11 +424,10 @@ others show it the next time they read the list: when you sign in or unlock RIM,
 connection to the server comes back, when you open Projects or a project&#39;s page, and when RIM&#39;s
 window comes to the front, at most once a minute.</p>
 <p>What stays on each device: the project&#39;s folder, its agent and model, whether its agents may read,
-its handoff notes, its last brief, what Brief me asks, its agent teams, and the identities its
-agents read with. A
-project made on another device starts on this one with none of them; set them in its settings.
-Deleting a project on any device deletes it on all of them, and each device disconnects the
-identities it made for it and takes its boxes off Home.</p>
+where they post without asking, its handoff notes, its last brief, what Brief me asks, its agent
+teams, and the identities its agents read with. A project made on another device starts on this one
+with none of them; set them in its settings. Deleting a project on any device deletes it on all of
+them, and each device disconnects the identities it made for it and takes its boxes off Home.</p>
 <p><strong>Newest edit wins.</strong> Each change carries the time you made it. A change made while the server
 could not be reached waits on the device, and is sent with that time once it can be. When two
 devices changed the same project, the later change is kept and the other device shows it; a
@@ -373,7 +458,7 @@ assistant is told that a project is open, never its name.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/docs/projects.md">rim-ui/docs/projects.md</a> at <code>129e70d</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/docs/projects.md">rim-ui/docs/projects.md</a> at <code>b80d928</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>

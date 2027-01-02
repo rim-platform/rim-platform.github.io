@@ -40,7 +40,7 @@
 
     <main id="content" class="prose">
 <h1>API</h1>
-<p class="lede">Everything a client does goes through one GraphQL endpoint, <code>POST /api</code>; subscriptions arrive over <code>/api/ws</code>. The server publishes its schema at <code>/api/sdl</code>. This reference is generated from it: 311 types, 81 queries, 154 mutations and 3 subscriptions.</p>
+<p class="lede">Everything a client does goes through one GraphQL endpoint, <code>POST /api</code>; subscriptions arrive over <code>/api/ws</code>. The server publishes its schema at <code>/api/sdl</code>. This reference is generated from it: 313 types, 82 queries, 156 mutations and 3 subscriptions.</p>
 <input id="filter" class="search" type="search" placeholder="Filter the whole schema by name" aria-label="Filter the whole schema by name" autocomplete="off">
 <p id="filter-none" class="muted" hidden>Nothing matches.</p>
 <div data-search-only><ul class="hits">
@@ -137,6 +137,7 @@
 <li data-name="markAsRead"><a href="mutation.html#markAsRead"><code>markAsRead</code></a><span class="kind">mutation</span></li>
 <li data-name="markAsUnread"><a href="mutation.html#markAsUnread"><code>markAsUnread</code></a><span class="kind">mutation</span></li>
 <li data-name="markAllAsRead"><a href="mutation.html#markAllAsRead"><code>markAllAsRead</code></a><span class="kind">mutation</span></li>
+<li data-name="sendReadReceipt"><a href="mutation.html#sendReadReceipt"><code>sendReadReceipt</code></a><span class="kind">mutation</span></li>
 <li data-name="startTyping"><a href="mutation.html#startTyping"><code>startTyping</code></a><span class="kind">mutation</span></li>
 <li data-name="heartbeat"><a href="mutation.html#heartbeat"><code>heartbeat</code></a><span class="kind">mutation</span></li>
 <li data-name="updateMyProfile"><a href="mutation.html#updateMyProfile"><code>updateMyProfile</code></a><span class="kind">mutation</span></li>
@@ -169,6 +170,7 @@
 <li data-name="instanceUnblockIp"><a href="mutation.html#instanceUnblockIp"><code>instanceUnblockIp</code></a><span class="kind">mutation</span></li>
 <li data-name="instanceClearProfile"><a href="mutation.html#instanceClearProfile"><code>instanceClearProfile</code></a><span class="kind">mutation</span></li>
 <li data-name="setMyDmSettings"><a href="mutation.html#setMyDmSettings"><code>setMyDmSettings</code></a><span class="kind">mutation</span></li>
+<li data-name="setMyReadReceipts"><a href="mutation.html#setMyReadReceipts"><code>setMyReadReceipts</code></a><span class="kind">mutation</span></li>
 <li data-name="updatePublicJoinLink"><a href="mutation.html#updatePublicJoinLink"><code>updatePublicJoinLink</code></a><span class="kind">mutation</span></li>
 <li data-name="reissuePublicJoinLink"><a href="mutation.html#reissuePublicJoinLink"><code>reissuePublicJoinLink</code></a><span class="kind">mutation</span></li>
 <li data-name="joinByPublicLink"><a href="mutation.html#joinByPublicLink"><code>joinByPublicLink</code></a><span class="kind">mutation</span></li>
@@ -255,6 +257,7 @@
 <li data-name="thread"><a href="query.html#thread"><code>thread</code></a><span class="kind">query</span></li>
 <li data-name="me"><a href="query.html#me"><code>me</code></a><span class="kind">query</span></li>
 <li data-name="unreadCounts"><a href="query.html#unreadCounts"><code>unreadCounts</code></a><span class="kind">query</span></li>
+<li data-name="directReadReceipt"><a href="query.html#directReadReceipt"><code>directReadReceipt</code></a><span class="kind">query</span></li>
 <li data-name="registrationMode"><a href="query.html#registrationMode"><code>registrationMode</code></a><span class="kind">query</span></li>
 <li data-name="myMlsWelcomes"><a href="query.html#myMlsWelcomes"><code>myMlsWelcomes</code></a><span class="kind">query</span></li>
 <li data-name="mlsCommits"><a href="query.html#mlsCommits"><code>mlsCommits</code></a><span class="kind">query</span></li>
@@ -315,6 +318,7 @@
 <li data-name="DeletedMemberMessages"><a href="objects.html#DeletedMemberMessages"><code>DeletedMemberMessages</code></a><span class="kind">object</span></li>
 <li data-name="DeviceKey"><a href="objects.html#DeviceKey"><code>DeviceKey</code></a><span class="kind">object</span></li>
 <li data-name="DeviceLink"><a href="objects.html#DeviceLink"><code>DeviceLink</code></a><span class="kind">object</span></li>
+<li data-name="DirectReadReceipt"><a href="objects.html#DirectReadReceipt"><code>DirectReadReceipt</code></a><span class="kind">object</span></li>
 <li data-name="DmFloorSource"><a href="objects.html#DmFloorSource"><code>DmFloorSource</code></a><span class="kind">object</span></li>
 <li data-name="DmRequest"><a href="objects.html#DmRequest"><code>DmRequest</code></a><span class="kind">object</span></li>
 <li data-name="DndWindow"><a href="objects.html#DndWindow"><code>DndWindow</code></a><span class="kind">object</span></li>
@@ -513,6 +517,7 @@
 <li data-name="SearchMessagesInput"><a href="inputs.html#SearchMessagesInput"><code>SearchMessagesInput</code></a><span class="kind">input</span></li>
 <li data-name="SendEncryptedMessageInput"><a href="inputs.html#SendEncryptedMessageInput"><code>SendEncryptedMessageInput</code></a><span class="kind">input</span></li>
 <li data-name="SendMessageInput"><a href="inputs.html#SendMessageInput"><code>SendMessageInput</code></a><span class="kind">input</span></li>
+<li data-name="SendReadReceiptInput"><a href="inputs.html#SendReadReceiptInput"><code>SendReadReceiptInput</code></a><span class="kind">input</span></li>
 <li data-name="SetWorkspaceStateInput"><a href="inputs.html#SetWorkspaceStateInput"><code>SetWorkspaceStateInput</code></a><span class="kind">input</span></li>
 <li data-name="SignedStatementInput"><a href="inputs.html#SignedStatementInput"><code>SignedStatementInput</code></a><span class="kind">input</span></li>
 <li data-name="SignupWithKeyInput"><a href="inputs.html#SignupWithKeyInput"><code>SignupWithKeyInput</code></a><span class="kind">input</span></li>
@@ -605,11 +610,11 @@
 </ul></div>
 <ul class="cards">
 <li><a href="../docs/api.html"><b>Talking to a server</b><span>The endpoints, the session cookie and CSRF, origins, limits, error codes and pagination: the contract around the schema.</span></a></li>
-<li><a href="query.html"><b>Query</b><span>81 fields, grouped by domain.</span></a></li>
-<li><a href="mutation.html"><b>Mutation</b><span>154 fields, grouped by domain.</span></a></li>
+<li><a href="query.html"><b>Query</b><span>82 fields, grouped by domain.</span></a></li>
+<li><a href="mutation.html"><b>Mutation</b><span>156 fields, grouped by domain.</span></a></li>
 <li><a href="subscription.html"><b>Subscription</b><span>3 fields, grouped by domain.</span></a></li>
-<li><a href="objects.html"><b>Objects</b><span>159 objects.</span></a></li>
-<li><a href="inputs.html"><b>Inputs</b><span>94 inputs.</span></a></li>
+<li><a href="objects.html"><b>Objects</b><span>160 objects.</span></a></li>
+<li><a href="inputs.html"><b>Inputs</b><span>95 inputs.</span></a></li>
 <li><a href="enums.html"><b>Enums</b><span>56 enums.</span></a></li>
 <li><a href="scalars.html"><b>Scalars</b><span>7 scalars.</span></a></li>
 <li><a href="directives.html"><b>Directives</b><span>4 directives.</span></a></li>
@@ -619,7 +624,7 @@
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/129e70d3c55b07033ba31709048c4c78c273fba3/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>129e70d</code></p>
+<p class="source-provenance container">Generated from <a href="https://github.com/rim-platform/rim-ui/blob/b80d9281bd7cbdc0c72431460411f3b8cade00fe/schema.graphql">rim-ui/schema.graphql</a>, the committed copy of the server's <code>/api/sdl</code>, at <code>b80d928</code></p>
 <script>
 (() => {
   const q = document.getElementById("filter");

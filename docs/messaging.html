@@ -43,6 +43,7 @@
 <li><a href="#conversation-types">Conversation Types</a></li>
 <li><a href="#channel-visibility-and-membership">Channel Visibility And Membership</a></li>
 <li><a href="#who-may-start-a-dm">Who May Start A DM</a></li>
+<li><a href="#read-receipts-in-direct-messages">Read Receipts In Direct Messages</a></li>
 <li><a href="#archived-channels">Archived Channels</a></li>
 <li><a href="#roles-and-moderation">Roles And Moderation</a><ol><li><a href="#roles">Roles</a></li><li><a href="#workspace-invites">Workspace invites</a></li><li><a href="#public-join-link-and-join-requests">Public join link and join requests</a></li><li><a href="#guest-restrictions-enforced-in-the-services">Guest restrictions (enforced in the services)</a></li><li><a href="#kick-ban-timeout">Kick, ban, timeout</a></li><li><a href="#slow-mode">Slow mode</a></li><li><a href="#posting-permissions">Posting permissions</a></li><li><a href="#deleting-messages">Deleting messages</a></li><li><a href="#flagged-messages">Flagged messages</a></li><li><a href="#reports">Reports</a></li><li><a href="#audit">Audit</a></li><li><a href="#realtime-events">Realtime events</a></li></ol></li>
 <li><a href="#reactions">Reactions</a></li>
@@ -268,6 +269,48 @@ name). <code>setWorkspaceDmPolicy</code> is the Owner&#39;s alone (<code>FORBIDD
 and <code>Server.dmMemberDefault</code> are null in the direct space. A person whose relay is another server
 sets their choices there; both personal mutations are refused through the forward path.</li>
 </ul>
+<h2 id="read-receipts-in-direct-messages">Read Receipts In Direct Messages <a class="anchor" href="#read-receipts-in-direct-messages" aria-label="Link to this section">#</a></h2>
+<p>In a one-to-one DM each person can see how far the other has read. A read receipt says &quot;I have
+read up to this message&quot; and carries no time of reading. Groups, channels and thread replies have
+none.</p>
+<ul>
+<li><strong>Reading and sending.</strong> <code>directReadReceipt(workspaceId, conversationId)</code> answers both members&#39;
+receipts: <code>peerReadUpTo</code> (the other member&#39;s) and <code>myReadUpTo</code> (the caller&#39;s), each the <code>sentAt</code>
+of a message, or null while there is none. A message counts as read when its <code>sentAt</code> is at or
+before <code>peerReadUpTo</code>. <code>sendReadReceipt(input: { workspaceId, conversationId, readUpTo })</code> moves
+the caller&#39;s receipt to the newest top-level message by the other member sent at or before
+<code>readUpTo</code>, and answers whether it moved. A receipt never moves back. Both answer <code>VALIDATION</code>
+for a channel or group, and refuse someone who is not a member as <code>markAsRead</code> does.</li>
+<li><strong>Apart from the read marker.</strong> The read marker is the person&#39;s own and moves back with
+<code>markAsUnread</code> and forward with bulk marks and commands, so it says nothing to anyone else.
+<code>markAsRead</code>, <code>markAllAsRead</code>, <code>markAsUnread</code> and the commands never send or change a receipt,
+and a receipt never changes the marker, the unread counts or notifications.</li>
+<li><strong>When a client sends one.</strong> Only when the person has read the message, which is one of two
+things. By staying: for one second without a break the DM is open, its timeline is at the
+bottom, the window has focus, no lens filters the timeline and the person does not mark messages
+read only by hand. Or by hand: they press &quot;Mark as read&quot; on the &quot;New messages&quot; line in the
+timeline. Nothing else sends one: not &quot;Mark as read&quot; in a conversation&#39;s menu, &quot;Mark all as
+read&quot;, the Unreads page, <code>chat.mark_as_read</code>, an agent, a macro, a pipeline, a notification, or
+the &quot;New messages&quot; line fading by itself. While the newest message from the other person cannot
+be decrypted, nothing is sent; a later readable message sends as usual and covers it.</li>
+<li><strong>The setting.</strong> <code>myDmSettings.readReceipts</code> is the person&#39;s one choice for every DM, set with
+<code>setMyReadReceipts(on)</code>: null until they answered, then true or false. A client sends a receipt
+only when it is true: not when it is false, null or could not be read. It covers both
+directions, so a client whose person did not turn it on shows no receipts either. The setting is
+kept at the person&#39;s own server, and <code>setMyReadReceipts</code> is refused through the forward path.</li>
+<li><strong>The host does not check the setting.</strong> A DM may be hosted by a server that does not know the
+person&#39;s choice, so <code>sendReadReceipt</code> stores what it is sent and <code>directReadReceipt</code> answers
+whoever may read the DM. The client decides, and a modified one can do otherwise.</li>
+<li><strong>Requests and blocks.</strong> <code>sendReadReceipt</code> answers <code>false</code>, stores nothing and tells nobody while
+the reader&#39;s message request for the DM is undecided or ignored, or while either member blocks
+the other. It does not accept a cleared request, as posting does. <code>directReadReceipt</code> answers
+null for both while the DM stays out of the caller&#39;s list. A host knows only the requests and
+blocks of its own people: for a reader whose relay is another server, their client holds the
+receipt back.</li>
+<li><strong>Encrypted DMs</strong> work the same way: receipts and their times are not encrypted.</li>
+</ul>
+<p>Listed in <code>serverInfo.capabilities</code> as <code>read_receipts</code>. For a DM on another server, a client looks
+at the host&#39;s capabilities for the receipts, and at its own server&#39;s for the setting.</p>
 <h2 id="archived-channels">Archived Channels <a class="anchor" href="#archived-channels" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Owner/Moderator archive and unarchive channels (<code>setConversationArchived</code>); other roles get
@@ -405,10 +448,11 @@ link, <code>rim_inv_</code> a workspace invite, <code>rim_iinv_</code> an instan
 recognise a link. It adds no guessable structure to the random part. Lookups go by the SHA-256
 of the whole string; a copy of the token is sealed under the server&#39;s link key (<code>RIM_LINK_KEY_FILE</code>, default
 <code>&lt;RIM_DATA_DIR&gt;/link-key.json</code>), so the Owner can read the link again and a database dump alone
-yields no working link. Neither the direct space nor the server&#39;s default workspace has a link:
-everyone joins the default workspace anyway.</p>
+yields no working link. The direct space has no link. The server&#39;s default workspace can have
+one: every account of the server is in it already, so there the link is for people from other
+servers.</p>
 <p><strong>The Owner&#39;s settings</strong> (only the Owner; <code>FORBIDDEN</code> for everyone else, Moderators included;
-<code>VALIDATION</code> for the direct space and the server&#39;s default workspace):</p>
+<code>VALIDATION</code> for the direct space):</p>
 <ul>
 <li><code>publicJoinLink(serverId)</code>: <code>enabled</code> (off by default), <code>mode</code> (<code>DIRECT</code> or <code>REQUESTS</code>), <code>role</code>
 (<code>MEMBER</code>, the default, or <code>GUEST</code>), <code>allowRemote</code> (whether accounts of other servers may join
@@ -532,8 +576,8 @@ longer a member may be targeted by the Owner or any Moderator (a ban, deleting t
 <li><code>kickMember</code>: removes the member from the workspace and from every conversation of it, deletes
 their macros and pipelines there, emits <code>MemberLeft</code>. They can re-join with a new invite.</li>
 <li><code>leaveWorkspace</code>: a member&#39;s own way out, removed as by a kick (<code>MemberLeft</code> cause <code>left</code>);
-not for the Owner, the direct space or the default workspace (<a href="api.html"><code>docs/api.md</code></a>, &quot;Leaving or
-renaming a workspace&quot;).</li>
+not for the Owner or the direct space, nor, in the default workspace, for an account of this
+server (<a href="api.html"><code>docs/api.md</code></a>, &quot;Leaving or renaming a workspace&quot;).</li>
 <li><code>banMember(reason, expiresAt)</code>: records a ban (<code>server_ban</code>), then removes the member like a
 kick. A user who is not a member can be banned pre-emptively. While a ban is active (no
 <code>expiresAt</code>, or <code>expiresAt</code> in the future) accepting an invite, joining by invite and being
@@ -776,6 +820,11 @@ reads the conversation, like the message events: a private channel&#39;s to its 
 person alone, on each of their clients. It carries no counts: a client reads <code>unreadCounts</code>
 again. It is not recovered offline, so a client also reads <code>unreadCounts</code> when it reconnects or
 opens the workspace. Listed in <code>serverInfo.capabilities</code> as <code>read_marker</code>.</li>
+<li><code>{&quot;type&quot;: &quot;ReadReceiptAdvanced&quot;, &quot;workspace_id&quot;: &quot;…&quot;, &quot;conversation_id&quot;: &quot;…&quot;, &quot;user_id&quot;: &quot;…&quot;, &quot;read_up_to&quot;: &quot;…&quot;}</code>: <code>user_id</code> has read a direct conversation up to the message sent at
+<code>read_up_to</code>. Delivered to its two members, <code>user_id</code>&#39;s own other clients included, and nobody
+else. A client only moves a receipt forward. It is not recovered offline, so a client reads
+<code>directReadReceipt</code> again when it reconnects or opens the DM. Listed in
+<code>serverInfo.capabilities</code> as <code>read_receipts</code>.</li>
 <li><code>{&quot;type&quot;: &quot;MessagesDeleted&quot;, &quot;workspace_id&quot;: &quot;…&quot;, &quot;conversation_id&quot;: &quot;…&quot;, &quot;conversation_type&quot;: &quot;Channel&quot;, &quot;message_ids&quot;: [&quot;…&quot;], &quot;thread_ids&quot;: [&quot;…&quot;]}</code>: <code>deleteMemberMessages</code> deleted these
 messages of one channel; <code>thread_ids</code> are the distinct threads of the deleted replies. Same
 visibility as <code>MessageDeleted</code>. A client marks the messages deleted and refreshes the counts of
@@ -1043,7 +1092,7 @@ and the next query, without a scheduled event.</p>
   </div>
 </div>
 <footer class="site-footer container"><span class="footer-brand"><img src="../assets/rim-lockup-glow-inverse.svg" alt="RIM" width="46" height="27"> · Apache-2.0</span><span>Open source. Decentralized. Yours to shape.</span><a href="https://github.com/rim-platform">Explore the source ↗</a></footer>
-<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/0dfdd326511bef980fe5729faf3a09929ad1553b/docs/messaging.md">rim-server/docs/messaging.md</a> at <code>0dfdd32</code></p>
+<p class="source-provenance container">Rendered from <a href="https://github.com/rim-platform/rim-server/blob/852959651eff952000354ab3c746f17ece10b2fc/docs/messaging.md">rim-server/docs/messaging.md</a> at <code>8529596</code></p>
 <script>if(matchMedia('(max-width: 900px)').matches){for(const d of document.querySelectorAll('.toc details'))d.open=false}</script>
 </body>
 </html>
